@@ -62,9 +62,9 @@ Pure logic in `src/level/`, without Vue and without the browser; a lint zone kee
     the noise floor;
   - a **clipping** is a run of blocks with a sample at 0.999 or above, counted once however long it
     lasts.
-- **Verdict** (`verdict.ts`), the most urgent first: no signal (nothing above −80 dBFS), no speech,
-  clipping, too high, too low, noise too high (signal-to-noise ratio below 30 dB), in the target
-  range. Only the speech peak is judged against the target range (speech: −12 to −6 dBFS); the mean
+- **Verdict** (`verdict.ts`), the most urgent first: no signal (nothing above −80 dBFS), measurement
+  not reliable (the browser processes the signal), no speech, clipping, too high, too low, noise too
+  high (signal-to-noise ratio below 30 dB), in the target range. Only the speech peak is judged against the target range (speech: −12 to −6 dBFS); the mean
   range (−24 to −16 dBFS) is shown, not judged. The noise only counts once the level is right.
 - **Adjustment:** peaks outside the target move to its middle, in whole dB, as a guide value
   because no control is marked in dB. A clipped signal drops at least by the reserve above the
@@ -76,3 +76,31 @@ Windows speech synthesizer (voice Hedda, 48 kHz, 21 s) with added uniform noise:
 stable over the whole text; the noise floor came out within 0.1 dB of the added −60, −50 and
 −35 dBFS. A synthesized voice has steadier pauses than a person; the values are checked again on a
 real microphone once the app measures one.
+
+## 5. Microphone
+
+`src/microphone/`, after the camera of cam_gradr: a thin adapter of the browser, its own error
+class, a store with swappable parts and a switch in the header. A lint zone keeps the folder free of
+imports from the components.
+
+- **Adapter** (`browser-microphone.ts`): asks `getUserMedia` for the signal without echo
+  cancellation, noise suppression and automatic gain control, and reads from `getSettings()` what the
+  browser really delivers (a named mode such as `"all"` counts as on). Measured with the fake
+  microphones of Chrome 158 and Firefox 159: both switch the three off and report it; Chrome also
+  reports sample rate, sample size and latency, Firefox only the channels. The browser's error names
+  become codes with a text each (`microphone-error.ts`).
+- **Reading the levels** (`level-tap.ts`): an `AnalyserNode` of 4096 samples (85 ms at 48 kHz) is read
+  once per frame of the screen. Two frames lay at most 21 ms (Chrome) and 40 ms (Firefox) apart, so
+  every sample is read; the blocks overlap, and each stands for the audio time since the one before,
+  so that the meter counts every second once. In 7 of 182 frames no audio time had passed; such a
+  frame is skipped, or its samples would count twice. An `AudioWorklet` would deliver every sample
+  exactly once, but needs a module of its own in the worklet scope; the analyser is enough for peaks
+  and levels.
+- **Store** (`microphone-store.ts`): idle, starting, live or error. Each start begins a new meter. A
+  start that a stop or a newer start overtook closes what it opened and reports nothing. When the
+  browser ends the track (the device was unplugged), the measurement ends with "disconnected". After
+  "no microphone found", connecting a device starts the measurement by itself, as the stage promises.
+  If the browser processes the signal anyway, the verdict is "measurement not reliable".
+- **Acceptance tests** replace `getUserMedia` with a tone in syllables of 300 ms
+  (`e2e/support/microphone-stub.ts`), the same in Chrome and Firefox; the fake microphones of the
+  browsers differ (a file in Chrome, a steady tone in Firefox).

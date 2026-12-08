@@ -1,13 +1,19 @@
 import { createI18n } from 'vue-i18n';
 
+import deAdjust from './de/adjust.json' with { type: 'json' };
 import deApp from './de/app.json' with { type: 'json' };
 import deLanguage from './de/language.json' with { type: 'json' };
+import deLevel from './de/level.json' with { type: 'json' };
+import deMicrophone from './de/microphone.json' with { type: 'json' };
 import deNotes from './de/notes.json' with { type: 'json' };
 import deOverview from './de/overview.json' with { type: 'json' };
 import deSettings from './de/settings.json' with { type: 'json' };
 import deTheme from './de/theme.json' with { type: 'json' };
+import enAdjust from './en/adjust.json' with { type: 'json' };
 import enApp from './en/app.json' with { type: 'json' };
 import enLanguage from './en/language.json' with { type: 'json' };
+import enLevel from './en/level.json' with { type: 'json' };
+import enMicrophone from './en/microphone.json' with { type: 'json' };
 import enNotes from './en/notes.json' with { type: 'json' };
 import enOverview from './en/overview.json' with { type: 'json' };
 import enSettings from './en/settings.json' with { type: 'json' };
@@ -21,6 +27,9 @@ const en = {
   settings: enSettings,
   language: enLanguage,
   theme: enTheme,
+  microphone: enMicrophone,
+  level: enLevel,
+  adjust: enAdjust,
   notes: enNotes,
   overview: enOverview,
 };
@@ -45,6 +54,9 @@ const de = translation({
   settings: deSettings,
   language: deLanguage,
   theme: deTheme,
+  microphone: deMicrophone,
+  level: deLevel,
+  adjust: deAdjust,
   notes: deNotes,
   overview: deOverview,
 });

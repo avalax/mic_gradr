@@ -155,6 +155,17 @@ export default tseslint.config(
     },
   },
   {
+    // Architecture rule: the microphone (adapter of the browser and store) serves the components and
+    // imports none of them.
+    files: ['src/microphone/**/*.ts'],
+    rules: {
+      'import-x/no-restricted-paths': [
+        'error',
+        { zones: [{ target: './src/microphone', from: './src/ui' }] },
+      ],
+    },
+  },
+  {
     ...vitest.configs.recommended,
     files: ['**/*.test.ts'],
     rules: {

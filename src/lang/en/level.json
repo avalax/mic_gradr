@@ -1,0 +1,19 @@
+{
+  "verdicts": {
+    "noSignal": "No signal",
+    "unreliable": "Measurement not reliable",
+    "noSpeech": "No speech",
+    "clipping": "Clipping",
+    "tooHigh": "Level too high",
+    "tooLow": "Level too low",
+    "noiseTooHigh": "Signal-to-noise ratio too low",
+    "inTarget": "Level in the target range"
+  },
+  "peakUnit": "dBFS peak",
+  "meter": {
+    "label": "Peak level",
+    "target": "Target range",
+    "valueText": "{value} dBFS, {verdict}",
+    "scaleEnd": "0 dBFS"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "verdicts": {
+    "noSignal": "Kein Signal",
+    "unreliable": "Messung nicht verlässlich",
+    "noSpeech": "Keine Sprache",
+    "clipping": "Übersteuerung",
+    "tooHigh": "Pegel zu hoch",
+    "tooLow": "Pegel zu niedrig",
+    "noiseTooHigh": "Rauschabstand zu gering",
+    "inTarget": "Pegel im Zielbereich"
+  },
+  "peakUnit": "dBFS Spitze",
+  "meter": {
+    "label": "Spitzenpegel",
+    "target": "Zielbereich",
+    "valueText": "{value} dBFS, {verdict}",
+    "scaleEnd": "0 dBFS"
+  }
+}

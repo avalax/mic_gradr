@@ -1,0 +1,25 @@
+{
+  "toggle": {
+    "label": "Messung",
+    "start": "Messung starten",
+    "starting": "Messung startet …",
+    "stop": "Messung beenden"
+  },
+  "band": {
+    "idle": "Keine Messung",
+    "starting": "Messung startet …",
+    "live": "Messung läuft · {device}",
+    "unnamed": "Mikrofon",
+    "noAccess": "Kein Zugriff auf das Mikrofon",
+    "noMicrophone": "Kein Mikrofon"
+  },
+  "placeholder": "Für die Messung ist der Zugriff auf das Mikrofon erforderlich.",
+  "errors": {
+    "unsupported": "Der Browser erlaubt hier keinen Zugriff auf ein Mikrofon. Nutze einen aktuellen Browser über HTTPS oder localhost.",
+    "permissionDenied": "Der Browser hat den Zugriff auf das Mikrofon verweigert. Erlaube ihn über das Symbol in der Adressleiste und starte die Messung erneut.",
+    "notFound": "Es ist kein Mikrofon angeschlossen. Schließe eines an; die App erkennt es selbsttätig.",
+    "inUse": "Das Mikrofon ist belegt oder nicht lesbar. Beende andere Programme, die es verwenden, und starte die Messung erneut.",
+    "disconnected": "Das Mikrofon wurde getrennt. Schließe es an und starte die Messung erneut.",
+    "unknown": "Die Messung konnte nicht gestartet werden."
+  }
+}

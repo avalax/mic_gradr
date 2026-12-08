@@ -18,4 +18,12 @@ describe('formatDecimal', () => {
     expect(formatDecimal(0.5, 0)).toBe('1');
     expect(formatDecimal(2, 2)).toBe('2,00');
   });
+
+  it('writes the real minus sign, and none for a value that rounds to zero', () => {
+    expect(formatDecimal(-8.4)).toBe('−8,4');
+    expect(formatDecimal(-Infinity)).toBe('−∞');
+    expect(formatDecimal(-0.04)).toBe('0,0');
+    setLocale('en');
+    expect(formatDecimal(-1234.5)).toBe('−1,234.5');
+  });
 });

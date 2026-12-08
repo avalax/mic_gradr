@@ -1,5 +1,6 @@
 {
   "tabs": {
+    "adjust": "Adjust level",
     "notes": "Notes",
     "overview": "Overview"
   },
@@ -10,6 +11,7 @@
   "footer": "{id} · version {version} · Shows whether a microphone is set to the right level.",
   "status": {
     "noNotes": "No note yet",
-    "saved": "Saved: {count}"
+    "saved": "Saved: {count}",
+    "noMeasurement": "No measurement"
   }
 }

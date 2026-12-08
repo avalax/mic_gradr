@@ -1,5 +1,6 @@
 {
   "tabs": {
+    "adjust": "Aussteuern",
     "notes": "Notizen",
     "overview": "Übersicht"
   },
@@ -10,6 +11,7 @@
   "footer": "{id} · Version {version} · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.",
   "status": {
     "noNotes": "Noch keine Notiz",
-    "saved": "Gespeichert: {count}"
+    "saved": "Gespeichert: {count}",
+    "noMeasurement": "Keine Messung"
   }
 }

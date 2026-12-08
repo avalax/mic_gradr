@@ -1,0 +1,7 @@
+{
+  "intro": {
+    "purpose": "The display names the level the microphone delivers to the browser. For speech the peaks lie in the target range between −12 and −6 dBFS.",
+    "howTo": "Speak in your usual volume and at your usual distance from the microphone. The display follows every change at once."
+  },
+  "privacy": "The sound does not leave the browser."
+}

@@ -3,7 +3,10 @@ import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useMicrophoneStore } from './microphone/microphone-store';
 import { useNotesStore } from './notes/notes-store';
+import AdjustTab from './ui/AdjustTab.vue';
+import MeasureToggle from './ui/MeasureToggle.vue';
 import NotesTab from './ui/NotesTab.vue';
 import OverviewTab from './ui/OverviewTab.vue';
 import SettingsMenu from './ui/SettingsMenu.vue';
@@ -12,15 +15,16 @@ import { APP_ID, APP_NAME } from './ui/app-info';
 import { APP_VERSION } from './ui/app-version';
 import { focusById } from './ui/focus';
 import { rovingTarget } from './ui/roving';
-import { notesStatus } from './ui/tab-status';
+import { adjustStatus, notesStatus } from './ui/tab-status';
 import type { TabStatus } from './ui/tab-status';
 
-type TabKey = 'notes' | 'overview';
+type TabKey = 'adjust' | 'notes' | 'overview';
 
 const { t } = useI18n();
 
 const store = useNotesStore();
 const { notes } = storeToRefs(store);
+const { verdict } = storeToRefs(useMicrophoneStore());
 
 // Each tab briefly states its result under its name: a status that follows the result (with the
 // mini scale), or a fixed text. The texts are only translated when displayed so that a language
@@ -32,6 +36,12 @@ const TABS: readonly {
   label: () => string;
   summary: () => TabStatus | string;
 }[] = [
+  {
+    key: 'adjust',
+    width: 'min-w-52',
+    label: () => t('app.tabs.adjust'),
+    summary: () => adjustStatus(verdict.value),
+  },
   {
     key: 'notes',
     width: 'min-w-40',
@@ -46,7 +56,7 @@ const TABS: readonly {
   },
 ];
 
-const tab = ref<TabKey>('notes');
+const tab = ref<TabKey>('adjust');
 
 // Opens a tab from a link in another tab: the link leaves with its tab, so the focus goes to the tab
 // that opens.
@@ -133,13 +143,15 @@ onMounted(() => {
         </div>
 
         <div class="ml-auto flex items-center gap-2 pb-1">
+          <MeasureToggle />
           <SettingsMenu />
         </div>
       </header>
 
       <div class="rounded-b-lg rounded-tr-lg border border-zinc-800 bg-surface p-3">
         <div :id="`panel-${tab}`" role="tabpanel" :aria-labelledby="`tab-${tab}`">
-          <NotesTab v-if="tab === 'notes'" />
+          <AdjustTab v-if="tab === 'adjust'" />
+          <NotesTab v-else-if="tab === 'notes'" />
           <OverviewTab v-else @goto="openTab" />
         </div>
       </div>

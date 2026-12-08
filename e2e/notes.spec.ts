@@ -10,6 +10,7 @@ test.describe('Notes', () => {
     app,
   }) => {
     await app.open();
+    await app.openTab('Notizen');
     await expect(app.page.getByTestId('note-empty')).toBeVisible();
 
     await app.saveNote('Zettel', 'kurz');
@@ -23,6 +24,7 @@ test.describe('Notes', () => {
 
     // IndexedDB keeps the notes across a reload.
     await app.page.reload();
+    await app.openTab('Notizen');
     await expect(app.noteNames()).toHaveText(['Brief', 'Zettel']);
 
     await app.openTab('Übersicht');
@@ -33,6 +35,7 @@ test.describe('Notes', () => {
     await app.page.getByRole('button', { name: 'Notiz Zettel löschen' }).click();
     await expect(app.noteNames()).toHaveText(['Brief']);
     await app.page.reload();
+    await app.openTab('Notizen');
     await expect(app.noteNames()).toHaveText(['Brief']);
   });
 
@@ -40,7 +43,8 @@ test.describe('Notes', () => {
     app,
   }) => {
     await app.open();
-    const tab = await app.tab('Notizen').boundingBox();
+    // The tab selected at the start.
+    const tab = await app.tab('Aussteuern').boundingBox();
     const panel = await app.page.getByRole('tabpanel').locator('..').boundingBox();
     expect(tab).not.toBeNull();
     expect(panel).not.toBeNull();

@@ -1,0 +1,7 @@
+{
+  "intro": {
+    "purpose": "Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert. Für Sprache liegen die Spitzen im Zielbereich zwischen −12 und −6 dBFS.",
+    "howTo": "Sprich in üblicher Lautstärke und im üblichen Abstand zum Mikrofon. Die Anzeige folgt jeder Änderung sofort."
+  },
+  "privacy": "Der Ton verlässt den Browser nicht."
+}

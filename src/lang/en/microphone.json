@@ -1,0 +1,25 @@
+{
+  "toggle": {
+    "label": "Measurement",
+    "start": "Start measurement",
+    "starting": "Measurement starting …",
+    "stop": "Stop measurement"
+  },
+  "band": {
+    "idle": "No measurement",
+    "starting": "Measurement starting …",
+    "live": "Measurement running · {device}",
+    "unnamed": "Microphone",
+    "noAccess": "No access to the microphone",
+    "noMicrophone": "No microphone"
+  },
+  "placeholder": "The measurement needs access to the microphone.",
+  "errors": {
+    "unsupported": "This browser allows no access to a microphone here. Use a current browser over HTTPS or localhost.",
+    "permissionDenied": "The browser denied access to the microphone. Allow it with the icon in the address bar and start the measurement again.",
+    "notFound": "No microphone is connected. Connect one; the app notices it by itself.",
+    "inUse": "The microphone is in use or cannot be read. Close other programs that use it and start the measurement again.",
+    "disconnected": "The microphone was disconnected. Connect it and start the measurement again.",
+    "unknown": "The measurement could not be started."
+  }
+}

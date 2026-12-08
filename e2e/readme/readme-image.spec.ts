@@ -4,6 +4,7 @@ import { expect, test } from '../support/fixtures';
 // content, never data of a real user. Render it again when the interface changes visibly.
 test('README picture', async ({ app }) => {
   await app.open();
+  await app.openTab('Notes');
   await app.saveNote('Shopping', 'Bread, milk, apples');
   await app.saveNote('Call', 'Ask about the delivery date');
   await app.saveNote('Idea', 'A dark appearance for the evening');
