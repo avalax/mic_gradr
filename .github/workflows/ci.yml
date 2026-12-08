@@ -57,6 +57,14 @@ jobs:
       - name: Install Firefox
         if: matrix.browser == 'firefox'
         run: npm run e2e:install
+      # Firefox starts an AudioContext only with a sound server, and the runner has none (measured:
+      # resume() stays pending). PulseAudio brings a null sink; installing it takes about 25 s.
+      - name: Start a sound server
+        if: matrix.browser == 'firefox'
+        timeout-minutes: 3
+        run: |
+          sudo apt-get install -y --no-install-recommends pulseaudio
+          pulseaudio --start --exit-idle-time=-1
       - name: Acceptance tests (Playwright, ${{ matrix.browser }})
         run: npm run e2e -- --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v7

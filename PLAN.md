@@ -107,4 +107,8 @@ imports from the components.
   If the browser processes the signal anyway, the verdict is "measurement not reliable".
 - **Acceptance tests** replace `getUserMedia` with a tone in syllables of 300 ms
   (`e2e/support/microphone-stub.ts`), the same in Chrome and Firefox; the fake microphones of the
-  browsers differ (a file in Chrome, a steady tone in Firefox).
+  browsers differ (a file in Chrome, a steady tone in Firefox). Firefox starts an `AudioContext` only
+  with a sound server: on the CI runner, which has none, `resume()` stayed pending and the clock stood
+  still, with every pref tried (`media.cubeb.force_null_context`, `media.cubeb.force_mock_context`,
+  autoplay allowed). With PulseAudio and its null sink the context runs, so the Firefox job installs
+  and starts it (about 25 s). Chrome runs its context without a sound server.
