@@ -8,6 +8,3 @@ export const TEXT_BUTTON =
 
 // A button or link inside a sentence (go to a tab, undo, a source).
 export const LINK_BUTTON = 'cursor-pointer underline underline-offset-2 hover:decoration-2';
-
-// A select or a text field.
-export const FIELD = 'rounded-md border border-zinc-400 bg-surface p-1.5 text-sm';

@@ -1,0 +1,64 @@
+<script setup lang="ts">
+import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+import { useMicrophoneStore } from '../microphone/microphone-store';
+
+// The stage of the tabs that show the level: the band names the state of the measurement and is
+// always there, so that the stage never moves when the measurement starts. Below it the running
+// measurement (the slot), or before it and after an error a dashed placeholder with the state or
+// the error. It is as large as the height of the window allows, and the same on every tab.
+const { t } = useI18n();
+const { status, errorCode, errorMessage, verdict, deviceLabel } = storeToRefs(useMicrophoneStore());
+
+const band = computed(() => {
+  if (status.value === 'live') {
+    const device = deviceLabel.value === '' ? t('microphone.band.unnamed') : deviceLabel.value;
+    return t('microphone.band.live', { device });
+  }
+  if (status.value === 'starting') {
+    return t('microphone.band.starting');
+  }
+  if (errorCode.value === 'permissionDenied') {
+    return t('microphone.band.noAccess');
+  }
+  if (errorCode.value === 'notFound' || errorCode.value === 'disconnected') {
+    return t('microphone.band.noMicrophone');
+  }
+  return t('microphone.band.idle');
+});
+</script>
+
+<template>
+  <div class="w-full min-w-0 max-w-[calc((100vh-15rem)*16/9)]">
+    <div
+      class="rounded-t border-b-(length:--band-line) border-zinc-700 bg-zinc-200 px-1 py-1.5 text-center text-[11px] font-semibold leading-tight text-zinc-800"
+      data-testid="stage-band"
+    >
+      {{ band }}
+    </div>
+    <div
+      v-if="verdict !== null"
+      class="flex aspect-video flex-col justify-center gap-5 rounded-b border border-t-0 border-zinc-300 bg-zinc-50 px-8 py-6"
+      data-testid="stage-live"
+    >
+      <slot :verdict="verdict"></slot>
+    </div>
+    <div
+      v-else
+      class="flex aspect-video flex-col items-center justify-center gap-3 rounded-b border-2 border-t-0 border-dashed border-zinc-300 bg-zinc-100 p-6 text-center text-sm font-semibold text-zinc-800"
+      data-testid="stage-placeholder"
+    >
+      <p
+        v-if="errorMessage !== null"
+        class="max-w-md rounded-md bg-red-700 px-3 py-2 text-sm font-normal text-white shadow-lg"
+        role="alert"
+        data-testid="stage-error"
+      >
+        {{ errorMessage }}
+      </p>
+      <p v-else>{{ t('microphone.placeholder') }}</p>
+    </div>
+  </div>
+</template>

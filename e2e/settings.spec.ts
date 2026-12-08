@@ -14,7 +14,7 @@ test.describe('Settings: German browser, dark device', () => {
   }) => {
     await app.open();
     const html = app.page.locator('html');
-    await expect(app.tab('Notizen')).toBeVisible();
+    await expect(app.tab('Aussteuern')).toBeVisible();
     await expect(html).toHaveAttribute('lang', 'de');
     await expect(html).toHaveAttribute('data-theme', 'dark');
     const background = await app.page.evaluate(
@@ -28,12 +28,12 @@ test.describe('Settings: German browser, dark device', () => {
     await expect(html).toHaveAttribute('data-theme', 'light');
     await app.page.getByTestId('section-language').click();
     await app.page.getByRole('radio', { name: 'English' }).click();
-    await expect(app.tab('Notes')).toBeVisible();
+    await expect(app.tab('Adjust level')).toBeVisible();
     await expect(html).toHaveAttribute('lang', 'en');
 
     // Both choices also apply after reloading, although browser and device say otherwise.
     await app.page.reload();
-    await expect(app.tab('Notes')).toBeVisible();
+    await expect(app.tab('Adjust level')).toBeVisible();
     await expect(html).toHaveAttribute('data-theme', 'light');
   });
 });

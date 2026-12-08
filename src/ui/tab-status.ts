@@ -1,4 +1,5 @@
 import { t } from '../lang';
+import { formatDecimal } from '../lang/format';
 import type { Verdict } from '../level/verdict';
 
 export type StatusLevel = 'off' | 'bad' | 'warn' | 'ok';
@@ -12,14 +13,6 @@ export interface TabStatus {
 }
 
 const FULL = 4;
-
-// The notes tab: empty without notes, then one bar per saved note up to the full scale.
-export function notesStatus(count: number): TabStatus {
-  if (count === 0) {
-    return { level: 'off', fill: 0, text: t('app.status.noNotes') };
-  }
-  return { level: 'ok', fill: Math.min(count, FULL), text: t('app.status.saved', { count }) };
-}
 
 // The quality of each verdict on the mini scale: the target range is full and green, a level to
 // change yellow, a lost signal red; without speech there is no result yet.
@@ -40,4 +33,17 @@ export function adjustStatus(verdict: Verdict | null): TabStatus {
     return { level: 'off', fill: 0, text: t('app.status.noMeasurement') };
   }
   return { ...VERDICT_STATUS[verdict], text: t(`level.verdicts.${verdict}`) };
+}
+
+// The tab "Level": the peak the verdict is about and the verdict in short, once there is speech.
+export function levelStatus(verdict: Verdict | null, peak: number | null): TabStatus {
+  const status = adjustStatus(verdict);
+  if (verdict === null || peak === null) {
+    return status;
+  }
+  const text = t('app.status.peak', {
+    value: formatDecimal(peak, 0),
+    verdict: t(`level.short.${verdict}`),
+  });
+  return { ...status, text };
 }

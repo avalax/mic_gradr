@@ -12,12 +12,11 @@ test.describe('Adjust level', () => {
   }) => {
     await installMicrophoneStub(app.page, { peak: -2 });
     await app.open();
-    const toggle = app.page.getByTestId('measure-toggle');
-    const verdict = app.page.getByTestId('verdict');
+    const toggle = app.measureToggle;
+    const { verdict } = app;
     await expect(app.page.getByTestId('stage-band')).toHaveText('Keine Messung');
 
-    await toggle.click();
-    await expect(toggle).toHaveText('Messung beenden');
+    await app.startMeasurement();
     await expect(app.page.getByTestId('stage-band')).toHaveText(
       'Messung läuft · Synthetisches Mikrofon',
     );
@@ -32,9 +31,16 @@ test.describe('Adjust level', () => {
       /dBFS/,
     );
 
+    // The tab "Pegel" shows the same measurement with all its values.
+    await app.openTab('Pegel');
+    await expect(verdict).toHaveText('Pegel im Zielbereich');
+    await expect(app.page.getByTestId('level-history')).toBeVisible();
+    await expect(app.page.locator('[data-value="heldPeak"]')).toContainText('dBFS');
+    await expect(app.tab('Pegel')).toContainText('im Zielbereich');
+
     await toggle.click();
     await expect(toggle).toHaveText('Messung starten');
     await expect(app.page.getByTestId('stage-band')).toHaveText('Keine Messung');
-    await expect(app.tab('Aussteuern')).toContainText('Keine Messung');
+    await expect(app.tab('Pegel')).toContainText('Keine Messung');
   });
 });

@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
 
 import { t } from '../lang';
-import { addBlock, emptyMeter, readMeter } from '../level/meter';
+import { addBlock, emptyMeter, historyOf, readMeter } from '../level/meter';
 import type { Meter } from '../level/meter';
 import { judge, SPEECH_TARGET } from '../level/verdict';
 import type { Verdict } from '../level/verdict';
@@ -30,6 +30,8 @@ export function setLevelTap(next: OpenTap): void {
 
 export type MeasureStatus = 'idle' | 'starting' | 'live' | 'error';
 
+const HISTORY_SLOTS = 100;
+
 function isProcessed(facts: TrackFacts | null): boolean {
   return (
     facts !== null &&
@@ -48,6 +50,8 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   const facts = ref<TrackFacts | null>(null);
   const meter = shallowRef<Meter>(emptyMeter());
   const readings = computed(() => readMeter(meter.value));
+  // The peaks of the last 10 s, in slots of 100 ms.
+  const history = computed(() => historyOf(meter.value, HISTORY_SLOTS));
   // The verdict on the running measurement; null while nothing is measured.
   const verdict = computed<Verdict | null>(() =>
     status.value === 'live'
@@ -142,6 +146,11 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     }
   }
 
+  // Forgets what was measured so far; a running measurement goes on from now.
+  function resetValues(): void {
+    meter.value = emptyMeter();
+  }
+
   // A measurement that is off has nothing to report: the error of a failed start goes with it.
   function stop(): void {
     attempt += 1;
@@ -150,5 +159,16 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     errorCode.value = null;
   }
 
-  return { status, errorCode, errorMessage, readings, verdict, deviceLabel, start, stop };
+  return {
+    status,
+    errorCode,
+    errorMessage,
+    readings,
+    history,
+    verdict,
+    deviceLabel,
+    start,
+    stop,
+    resetValues,
+  };
 });

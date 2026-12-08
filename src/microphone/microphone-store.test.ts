@@ -51,6 +51,19 @@ describe('useMicrophoneStore', () => {
     expect(store.verdict).toBe('unreliable');
   });
 
+  it('keeps the peaks of the last 10 s as a history and forgets the values on request', async () => {
+    const { store, tap } = setup();
+    await store.start();
+    tap.speak(3, -8, -20);
+    expect(store.history).toHaveLength(100);
+    expect(Math.max(...store.history)).toBeCloseTo(-8, 6);
+    store.resetValues();
+    expect(store.readings.speechPeak).toBeNull();
+    expect(store.status).toBe('live');
+    tap.speak(3, -10, -22);
+    expect(store.readings.speechPeak).toBeCloseTo(-10, 6);
+  });
+
   it('starts every measurement afresh', async () => {
     const { store, tap } = setup();
     await store.start();

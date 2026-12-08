@@ -1,17 +1,12 @@
 {
   "tabs": {
     "adjust": "Aussteuern",
-    "notes": "Notizen",
-    "overview": "Übersicht"
-  },
-  "hints": {
-    "overview": "Sortierung, Kennzahlen"
+    "pegel": "Pegel"
   },
   "tablist": "Bereiche",
   "footer": "{id} · Version {version} · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.",
   "status": {
-    "noNotes": "Noch keine Notiz",
-    "saved": "Gespeichert: {count}",
-    "noMeasurement": "Keine Messung"
+    "noMeasurement": "Keine Messung",
+    "peak": "Spitze {value} dBFS · {verdict}"
   }
 }

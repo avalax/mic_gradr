@@ -35,14 +35,18 @@ specification until the tabs are built.
   and appearance are remembered in `localStorage`. The stores keep their messages as keys and
   translate them when shown, so that a language switch reaches them too.
 
-## 3. Notes (the sample subject)
+## 3. Tabs
 
-Named notes, kept in the IndexedDB of the browser (`src/storage/indexed-db.ts`, one object store per
-kind of entry). The rules are pure functions in `src/notes/note.ts`; the store
-(`src/notes/notes-store.ts`) holds the state and talks to the storage, which a test swaps through
-`setNotesStorage`.
+As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
 
-Replace this section, the folder `src/notes/` and the two tabs with the subject of the app.
+- **Adjust level** (`src/ui/AdjustTab.vue`): the stage with verdict, peak and meter. The choice of
+  the control, the instruction, the side column "Ablauf" and the help in the text column follow.
+- **Level** (`src/ui/LevelTab.vue`): the same stage with the mean and the history of the last 10 s,
+  and the side column "Values" with every measured value and "Reset values".
+
+Both share the stage (`LevelStage.vue`: band, placeholder, error) and the verdict line
+(`VerdictLine.vue`). The tab "Profile" with the project follows. The IndexedDB of the starter
+(`src/storage/`) stays for it; nothing uses it yet.
 
 ## 4. Level measurement
 

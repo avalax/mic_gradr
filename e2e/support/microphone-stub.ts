@@ -3,12 +3,14 @@ import type { Page } from '@playwright/test';
 interface Options {
   // Peak of the syllables in dBFS.
   peak: number;
+  // Name of the microphone as the browser lists it.
+  label: string;
 }
 
 // Runs in the browser and must therefore be self-contained. A microphone that speaks: a tone in
 // syllables of 300 ms with pauses of 300 ms in between, the same in every browser. The pauses are
 // silent, so that the speech stands far above the noise floor.
-function installInPage({ peak }: Options): void {
+function installInPage({ peak, label }: Options): void {
   let amplitude = 10 ** (peak / 20);
   const media = navigator.mediaDevices;
 
@@ -48,7 +50,7 @@ function installInPage({ peak }: Options): void {
         kind: 'audioinput',
         deviceId: 'synthetic',
         groupId: 'synthetic',
-        label: 'Synthetisches Mikrofon',
+        label,
         toJSON: () => ({}),
       },
     ]);
@@ -62,8 +64,11 @@ function installInPage({ peak }: Options): void {
 }
 
 // Replaces the microphone of the page before the app loads.
-export async function installMicrophoneStub(page: Page, options: Options): Promise<void> {
-  await page.addInitScript(installInPage, options);
+export async function installMicrophoneStub(
+  page: Page,
+  { peak, label = 'Synthetisches Mikrofon' }: { peak: number; label?: string },
+): Promise<void> {
+  await page.addInitScript(installInPage, { peak, label });
 }
 
 // Changes the level of the synthetic speech.
