@@ -1,0 +1,23 @@
+{
+  "intro": "Notes stay in this browser. A note saved under an existing name replaces the earlier one.",
+  "form": {
+    "heading": "New note",
+    "name": "Name",
+    "text": "Text",
+    "save": "Save note"
+  },
+  "problems": {
+    "empty": "The name is missing.",
+    "tooLong": "The name is longer than the {max} characters allowed."
+  },
+  "warnings": {
+    "loadFailed": "The notes could not be read from the browser storage.",
+    "saveFailed": "The note could not be saved in the browser storage.",
+    "removeFailed": "The note could not be deleted from the browser storage."
+  },
+  "list": {
+    "label": "Saved notes",
+    "empty": "No note saved yet",
+    "remove": "Delete note {name}"
+  }
+}

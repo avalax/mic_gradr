@@ -1,0 +1,6 @@
+{
+  "label": "Sprache der App",
+  "auto": "Automatisch (Browser)",
+  "summaryAuto": "{language} (automatisch)",
+  "hint": "Automatisch folgt der Sprache deines Browsers."
+}

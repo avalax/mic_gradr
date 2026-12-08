@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mic_gradr – Zustände des Reiters „Aussteuern“</title>
+    <link rel="stylesheet" href="mockup.css" />
+    <link rel="stylesheet" href="mic.css" />
+    <script src="mockup.js" defer></script>
+    <script src="mic.js" defer></script>
+  </head>
+  <body>
+    <div class="mock-bar">
+      <strong>mic_gradr · Mockup: Zustände des Reiters „Aussteuern“</strong>
+      <nav>
+        <a class="link" href="index.html">Übersicht</a>
+        <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
+        <a class="link" href="pegel.html">Pegel</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="profil.html">Profil</a>
+        <a class="link" href="einstellungen.html">Einstellungen</a>
+      </nav>
+      <div class="chips" role="radiogroup" aria-label="Darstellung des Mockups">
+        <button class="chip" type="button" role="radio" data-theme-choice="system">System</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="light">Hell</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="dark">Dunkel</button>
+      </div>
+    </div>
+
+    <div class="catalog">
+      <div>
+        <h1>Zustände des Reiters „Aussteuern“</h1>
+        <p class="spec">
+          Die Bühne des Reiters in jedem Zustand, einmal für jeden Ort des Reglers. Urteil, Anzeige
+          und Zielbereich sind in beiden Fällen dieselben; es wechselt allein die Anweisung
+          darunter. Sie nennt den Regler, die Richtung und den ungefähren Betrag.
+        </p>
+      </div>
+
+      <section>
+        <h2>Vor der Messung</h2>
+        <div class="state-grid">
+          <div>
+            <h3>Vor dem Start</h3>
+            <div class="stage">
+              <div class="band"><span>Keine Messung</span></div>
+              <div class="stage-image">
+                <div class="placeholder">
+                  Für die Aussteuerung ist der Zugriff auf das Mikrofon erforderlich.
+                  <button class="btn-go" type="button">Messung starten</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Zugriff verweigert</h3>
+            <div class="stage">
+              <div class="band"><span>Kein Zugriff auf das Mikrofon</span></div>
+              <div class="stage-image">
+                <div class="placeholder">
+                  <p class="on-image-error">
+                    Der Browser hat den Zugriff auf das Mikrofon verweigert. Erlaube ihn über das
+                    Symbol in der Adressleiste und starte die Messung erneut.
+                  </p>
+                  <button class="btn-go" type="button">Messung starten</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Regler im Betriebssystem</h2>
+        <p class="spec">
+          Vorgewählt. Die Anweisung nennt den Regler der Soundeinstellungen und verweist, wo das
+          Betriebssystem es zulässt, unmittelbar dorthin.
+        </p>
+        <div class="state-grid">
+          <div>
+            <h3>Kein Signal</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict bad">
+                    <b>Kein Signal</b>
+                    <span class="value">−∞ <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter low" style="--level: 0; --hold: 0">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Stummschaltung prüfen</b>
+                    <p>
+                      Das Mikrofon liefert Stille. Prüfe, ob es am Gerät oder im Betriebssystem
+                      stummgeschaltet ist und ob der Regler über 0 steht.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Pegel zu niedrig</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Pegel zu niedrig</b>
+                    <span class="value">−23,0 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter low" style="--level: 54; --hold: 61.7">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Regler im Betriebssystem erhöhen</b>
+                    <p>
+                      Um etwa 14 dB, bis die Spitzen im Zielbereich liegen. Steht der Regler bereits
+                      auf 100, verringere den Abstand zum Mikrofon.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Pegel zu hoch</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Pegel zu hoch</b>
+                    <span class="value">−2,6 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter warn" style="--level: 91; --hold: 95.7">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Regler im Betriebssystem senken</b>
+                    <p>
+                      Um etwa 6 dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Übersteuerung</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict bad">
+                    <b>Übersteuerung</b>
+                    <span class="value">0,0 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter bad" style="--level: 97; --hold: 100">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Regler im Betriebssystem deutlich senken</b>
+                    <p>
+                      3 Übersteuerungen in den letzten 10 s: Das Signal ist abgeschnitten. Senke um
+                      mindestens 6 dB.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Pegel im Zielbereich</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict ok">
+                    <b>Pegel im Zielbereich</b>
+                    <span class="value">−8,4 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter" style="--level: 78; --hold: 86">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Aussteuerung abgeschlossen</b>
+                    <p>
+                      Keine Änderung erforderlich. Reserve bis 0 dBFS: 8,4 dB.
+                      <a class="link" href="profil.html">Zum Profil</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Regler am Audiointerface oder Mikrofon</h2>
+        <p class="spec">
+          Die Eingangslautstärke des Betriebssystems steht fest und wird nicht als Stellgröße
+          genannt. Die Anweisung nennt den Drehregler am Gerät. Eine Übersteuerung entsteht hier vor
+          dem Rechner; das sagt die Anweisung ausdrücklich.
+        </p>
+        <div class="state-grid">
+          <div>
+            <h3>Kein Signal</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict bad">
+                    <b>Kein Signal</b>
+                    <span class="value">−∞ <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter low" style="--level: 0; --hold: 0">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Anschluss und Regler prüfen</b>
+                    <p>
+                      Das Mikrofon liefert Stille. Prüfe das Kabel, die Stummschaltung am Gerät und,
+                      bei einem Kondensatormikrofon, die Phantomspeisung (48 V).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Pegel zu niedrig</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Pegel zu niedrig</b>
+                    <span class="value">−23,0 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter low" style="--level: 54; --hold: 61.7">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Regler am Gerät aufdrehen</b>
+                    <p>
+                      Um etwa 14 dB, bis die Spitzen im Zielbereich liegen. Reicht der Regler nicht
+                      aus, verringere den Abstand zum Mikrofon. Die Eingangslautstärke des
+                      Betriebssystems bleibt unverändert.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Pegel zu hoch</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Pegel zu hoch</b>
+                    <span class="value">−2,6 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter warn" style="--level: 91; --hold: 95.7">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Regler am Gerät zurückdrehen</b>
+                    <p>
+                      Um etwa 6 dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter. Die
+                      Eingangslautstärke des Betriebssystems bleibt unverändert.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Übersteuerung</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict bad">
+                    <b>Übersteuerung</b>
+                    <span class="value">0,0 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter bad" style="--level: 97; --hold: 100">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Regler am Gerät deutlich zurückdrehen</b>
+                    <p>
+                      3 Übersteuerungen in den letzten 10 s: Das Signal ist abgeschnitten, bevor es
+                      den Rechner erreicht. Der Regler des Betriebssystems behebt das nicht.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Pegel im Zielbereich</h3>
+            <div class="stage">
+              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict ok">
+                    <b>Pegel im Zielbereich</b>
+                    <span class="value">−8,4 <small>dBFS Spitze</small></span>
+                  </div>
+                  <div class="meter" style="--level: 78; --hold: 86">
+                    <div class="meter-track">
+                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                      <div class="meter-fill"></div>
+                      <div class="meter-hold"></div>
+                    </div>
+                    <div class="meter-scale" aria-hidden="true">
+                      <span style="--at: 0">−60</span>
+                      <span style="--at: 60">−24</span>
+                      <span style="--at: 80">−12</span>
+                      <span style="--at: 90">−6</span>
+                      <span style="--at: 100">0 dBFS</span>
+                    </div>
+                  </div>
+                  <div class="todo">
+                    <b>Aussteuerung abgeschlossen</b>
+                    <p>
+                      Keine Änderung erforderlich. Reserve bis 0 dBFS: 8,4 dB.
+                      <a class="link" href="profil.html">Zum Profil</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-note">
+          <strong>Regeln der Anweisung:</strong> Der Betrag in dB folgt aus dem Abstand der Spitzen
+          zur Mitte des Zielbereichs (−9 dBFS) und ist ein Richtwert: Weder die Regler der
+          Betriebssysteme noch die Drehregler der Geräte sind in dB beschriftet. Maßgeblich ist die
+          Anzeige; sie folgt jeder Änderung sofort. Ist die Messung nicht verlässlich, weil der
+          Browser die Verstärkung selbsttätig regelt, zeigt die Bühne denselben Zustand wie im
+          Reiter „Pegel“.
+        </p>
+      </section>
+      <section>
+        <h2>Hilfe in der Textspalte</h2>
+        <p class="spec">
+          Der Hilfetext in der Textspalte des Reiters, unter dem Text zum Einspielen. Er nennt, wo
+          der Regler der Eingangslautstärke liegt. Das Betriebssystem ist erkannt und vorgewählt;
+          die anderen lassen sich wählen. Liegt der Regler am Gerät, steht das voran.
+        </p>
+        <div class="side-grid">
+          <div>
+            <h3>Windows</h3>
+            <div class="stack" style="gap: 8px" data-os-help="windows"></div>
+          </div>
+          <div>
+            <h3>macOS</h3>
+            <div class="stack" style="gap: 8px" data-os-help="macos"></div>
+          </div>
+          <div>
+            <h3>Linux</h3>
+            <div class="stack" style="gap: 8px" data-os-help="linux"></div>
+          </div>
+          <div>
+            <h3>Regler am Audiointerface oder Mikrofon</h3>
+            <div class="stack" style="gap: 8px" data-os-help="windows" data-gain="device"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

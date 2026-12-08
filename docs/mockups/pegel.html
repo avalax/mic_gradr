@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mic_gradr – Pegel</title>
+    <link rel="stylesheet" href="mockup.css" />
+    <link rel="stylesheet" href="mic.css" />
+    <script src="mockup.js" defer></script>
+    <script src="mic.js" defer></script>
+  </head>
+  <body>
+    <div class="mock-bar">
+      <strong>mic_gradr · Mockup: Reiter „Pegel“</strong>
+      <nav>
+        <a class="link" href="index.html">Übersicht</a>
+        <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
+        <a class="link" href="pegel.html">Pegel</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="profil.html">Profil</a>
+        <a class="link" href="einstellungen.html">Einstellungen</a>
+      </nav>
+      <div class="chips" role="radiogroup" aria-label="Darstellung des Mockups">
+        <button class="chip" type="button" role="radio" data-theme-choice="system">System</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="light">Hell</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="dark">Dunkel</button>
+      </div>
+    </div>
+
+    <main class="app">
+      <div>
+        <header class="app-header">
+          <h1 class="app-title">mic_gradr</h1>
+          <div class="tablist" role="tablist" aria-label="Bereiche">
+            <a class="tab" role="tab" aria-selected="false" href="aussteuern.html">
+              <span class="gauge ok" aria-hidden="true"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ></span>
+              <span><span>Aussteuern</span><small>Aussteuerung abgeschlossen</small></span>
+            </a>
+            <a class="tab" role="tab" aria-selected="true" href="pegel.html">
+              <span class="gauge ok" aria-hidden="true"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ></span>
+              <span><span>Pegel</span><small>Spitze −8 dBFS · im Zielbereich</small></span>
+            </a>
+            <a class="tab" role="tab" aria-selected="false" href="profil.html">
+              <span><span>Profil</span><small>Profil, Projekt</small></span>
+            </a>
+          </div>
+          <div class="header-actions">
+            <button class="btn-stop" type="button">Messung beenden</button>
+            <div class="menu-root" data-settings></div>
+          </div>
+        </header>
+
+        <div class="frame">
+          <div class="tab-columns">
+            <aside>
+              <p class="text">
+                Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert, mit allen
+                Messwerten. Für Sprache liegen die Spitzen im Zielbereich zwischen −12 und −6 dBFS,
+                der Mittelwert zwischen −24 und −16 dBFS.
+              </p>
+              <p class="text">
+                Liegt der Pegel außerhalb, führt der Reiter
+                <a class="link" href="aussteuern.html">Aussteuern</a> zur richtigen Einstellung.
+              </p>
+              <p class="small muted">
+                Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die letzten 10 s vor
+                dem Abschluss der Aussteuerung, für das Profil.
+              </p>
+            </aside>
+
+            <div class="work">
+              <div class="stage-row">
+                <div class="stage">
+                  <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+                  <div class="stage-image mic">
+                    <div class="mic-stage" data-live>
+                      <div class="verdict ok">
+                        <b>Pegel im Zielbereich</b>
+                        <span class="value"
+                          ><span data-value="peak">−8,4</span> <small>dBFS Spitze</small></span
+                        >
+                      </div>
+
+                      <div class="meter" data-meter="peak" style="--level: 78; --hold: 86">
+                        <div class="meter-zone-name">
+                          <span style="--at: 85">Zielbereich</span>
+                        </div>
+                        <div
+                          class="meter-track"
+                          role="meter"
+                          aria-label="Spitzenpegel"
+                          aria-valuemin="-60"
+                          aria-valuemax="0"
+                          aria-valuenow="-8.4"
+                          aria-valuetext="−8,4 dBFS, im Zielbereich"
+                        >
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                          <div class="meter-hold"></div>
+                        </div>
+                        <div class="meter-scale" aria-hidden="true">
+                          <span style="--at: 0">−60</span>
+                          <span style="--at: 20">−48</span>
+                          <span style="--at: 40">−36</span>
+                          <span style="--at: 60">−24</span>
+                          <span style="--at: 70">−18</span>
+                          <span style="--at: 80">−12</span>
+                          <span style="--at: 90">−6</span>
+                          <span style="--at: 100">0 dBFS</span>
+                        </div>
+                      </div>
+
+                      <div class="meter thin" data-meter="mean" style="--level: 68">
+                        <div class="meter-name">
+                          Mittelwert
+                          <span><span data-value="mean">−19,2</span> dBFS</span>
+                        </div>
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 60; --to: 73.3"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="meter-name">Verlauf der letzten 10 s</div>
+                        <svg
+                          class="history"
+                          viewBox="0 0 600 80"
+                          preserveAspectRatio="none"
+                          role="img"
+                          aria-label="Verlauf des Pegels, überwiegend im Zielbereich"
+                        >
+                          <rect class="zone" x="0" y="8" width="600" height="8" />
+                          <polyline
+                            points="0,55 40,18 80,14 120,20 160,52 200,16 240,12 280,15 320,22 360,58 400,17 440,13 480,19 520,14 560,50 600,16"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="on-image">
+                      <p class="on-image-hint">
+                        Sprich in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="side">
+                  <div class="band"><span>Werte</span></div>
+                  <div class="side-body">
+                    <dl class="facts">
+                      <div>
+                        <dt>Spitze (gehalten)</dt>
+                        <dd>−8,4 dBFS</dd>
+                      </div>
+                      <div>
+                        <dt>Mittelwert</dt>
+                        <dd>−19,2 dBFS</dd>
+                      </div>
+                      <div>
+                        <dt>Grundrauschen</dt>
+                        <dd>−58 dBFS</dd>
+                      </div>
+                      <div>
+                        <dt>Rauschabstand</dt>
+                        <dd>39 dB</dd>
+                      </div>
+                      <div>
+                        <dt>Übersteuerungen</dt>
+                        <dd>0</dd>
+                      </div>
+                      <div>
+                        <dt>Reserve bis 0 dBFS</dt>
+                        <dd>8,4 dB</dd>
+                      </div>
+                    </dl>
+                    <button class="btn" type="button" style="margin-top: auto">
+                      Werte zurücksetzen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        avalax.mic_gradr · Version 0.1.0 · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.
+      </footer>
+
+      <p class="mock-note">
+        <strong>Regeln dieses Bildschirms:</strong> Der zweite Reiter, für alle Messwerte. Das
+        Urteil steht als Text über der Anzeige; die Farbe wiederholt es nur. Der Balken zeigt den
+        Pegel des Augenblicks, der Strich die gehaltene Spitze, die gestrichelten Kanten den
+        Zielbereich. Was am Regler zu ändern ist, steht im Reiter „Aussteuern“; hier gibt es keine
+        Eingabe zur Eingangslautstärke. Der Balken bewegt sich in diesem Mockup mit einem erfundenen
+        Signal; bei „Bewegung reduzieren“ steht er still.
+      </p>
+    </main>
+  </body>
+</html>

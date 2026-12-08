@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+
+# Local data of the developer (own files to try the app with) is never committed
+local-data/
+
+# Playwright
+playwright-report/
+test-results/

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mic_gradr – Profil</title>
+    <link rel="stylesheet" href="mockup.css" />
+    <link rel="stylesheet" href="mic.css" />
+    <script src="mockup.js" defer></script>
+    <script src="mic.js" defer></script>
+  </head>
+  <body>
+    <div class="mock-bar">
+      <strong>mic_gradr · Mockup: Reiter „Profil“</strong>
+      <nav>
+        <a class="link" href="index.html">Übersicht</a>
+        <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
+        <a class="link" href="pegel.html">Pegel</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="profil.html">Profil</a>
+        <a class="link" href="einstellungen.html">Einstellungen</a>
+      </nav>
+      <div class="chips" role="radiogroup" aria-label="Darstellung des Mockups">
+        <button class="chip" type="button" role="radio" data-theme-choice="system">System</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="light">Hell</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="dark">Dunkel</button>
+      </div>
+    </div>
+
+    <main class="app">
+      <div>
+        <header class="app-header">
+          <h1 class="app-title">mic_gradr</h1>
+          <div class="tablist" role="tablist" aria-label="Bereiche">
+            <a class="tab" role="tab" aria-selected="false" href="aussteuern.html">
+              <span class="gauge ok" aria-hidden="true"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ></span>
+              <span><span>Aussteuern</span><small>Aussteuerung abgeschlossen</small></span>
+            </a>
+            <a class="tab" role="tab" aria-selected="false" href="pegel.html">
+              <span class="gauge ok" aria-hidden="true"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ></span>
+              <span><span>Pegel</span><small>Spitze −8 dBFS · im Zielbereich</small></span>
+            </a>
+            <a class="tab" role="tab" aria-selected="true" href="profil.html">
+              <span><span>Profil</span><small>Profil, Projekt</small></span>
+            </a>
+          </div>
+          <div class="header-actions">
+            <button class="btn-stop" type="button">Messung beenden</button>
+            <div class="menu-root" data-settings></div>
+          </div>
+        </header>
+
+        <div class="frame">
+          <div class="two-cards">
+            <article class="card" aria-labelledby="profile-heading">
+              <h2 id="profile-heading">Profil</h2>
+              <p class="small">
+                Das Profil hält fest, mit welcher Einstellung das Mikrofon im Zielbereich lag. Es
+                gibt genau ein Profil; es entsteht mit dem Abschluss der Aussteuerung.
+              </p>
+              <div class="inner">
+                <dl class="facts">
+                  <div>
+                    <dt>Mikrofon</dt>
+                    <dd>Mikrofon (USB Audio Device)</dd>
+                  </div>
+                  <div>
+                    <dt>Ort des Reglers</dt>
+                    <dd>Im Betriebssystem</dd>
+                  </div>
+                  <div>
+                    <dt>Spitze</dt>
+                    <dd>−8,4 dBFS · im Zielbereich</dd>
+                  </div>
+                  <div>
+                    <dt>Mittelwert</dt>
+                    <dd>−19,2 dBFS</dd>
+                  </div>
+                  <div>
+                    <dt>Rauschabstand</dt>
+                    <dd>39 dB</dd>
+                  </div>
+                  <div>
+                    <dt>Stellung des Reglers</dt>
+                    <dd>47</dd>
+                  </div>
+                  <div>
+                    <dt>Ausgesteuert</dt>
+                    <dd>08.12.2026, 14:36 Uhr</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="card" aria-labelledby="project-heading">
+              <h2 id="project-heading">Projekt speichern</h2>
+              <dl class="facts">
+                <div>
+                  <dt>Profil</dt>
+                  <dd>Mikrofon (USB Audio Device)</dd>
+                </div>
+                <div>
+                  <dt>Ausgesteuert</dt>
+                  <dd>08.12.2026, 14:36 Uhr</dd>
+                </div>
+                <div>
+                  <dt>Tonaufnahme</dt>
+                  <dd>10 s, enthalten</dd>
+                </div>
+              </dl>
+              <div class="stack" style="gap: 8px; margin-top: auto; padding-top: 4px">
+                <label class="check"
+                  ><input type="checkbox" checked /><span>Tonaufnahme mitspeichern</span></label
+                >
+                <div class="row">
+                  <button class="btn" type="button">Projekt speichern</button>
+                  <button class="btn" type="button">Projekt laden</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        avalax.mic_gradr · Version 0.1.0 · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.
+      </footer>
+
+      <p class="mock-note">
+        <strong>Regeln dieses Bildschirms:</strong> Wie der Reiter „Export“ von cam_gradr: zwei
+        Karten, links das Ergebnis, rechts das Projekt. Es gibt genau ein Profil, ohne Namen, ohne
+        Liste und ohne Löschen. Die Tabelle ist nicht änderbar: Sie übernimmt die Messwerte und die
+        Stellung des Reglers aus dem Reiter „Aussteuern“; ohne Eintrag steht dort „nicht angegeben“.
+        Das Profil bleibt im Browser erhalten, bis eine neue Aussteuerung abgeschlossen oder ein
+        Projekt geladen wird. „Projekt speichern“ schreibt es in die Datei
+        <code>mic_gradr-projekt.json</code>, „Projekt laden“ liest es aus einer solchen Datei und
+        ersetzt das Profil. Die Tonaufnahme sind die letzten 10 s vor dem Abschluss der Aussteuerung
+        (Dauer in den Einstellungen änderbar); sie liegt im Browser und kommt nur mit dem Haken in
+        die Datei; der Haken ist vorbelegt. Ohne ihn steht in der Zeile „10 s, nicht enthalten“.
+        Nach dem Speichern gibt es keine Meldung.
+      </p>
+
+      <section class="catalog" style="padding: 0">
+        <h2>Weitere Zustände</h2>
+        <div class="state-grid">
+          <div>
+            <h3>Ohne abgeschlossene Aussteuerung</h3>
+            <article class="card is-empty">
+              <h2>Profil</h2>
+              <p class="small">
+                Ein Profil entsteht mit dem Abschluss der Aussteuerung. Der Pegel liegt noch nicht
+                im Zielbereich.
+                <a class="link" href="aussteuern.html">Zum Reiter „Aussteuern“</a>
+              </p>
+            </article>
+          </div>
+          <div>
+            <h3>Projekt ohne Profil</h3>
+            <article class="card">
+              <h2>Projekt speichern</h2>
+              <dl class="facts">
+                <div>
+                  <dt>Profil</dt>
+                  <dd>keines</dd>
+                </div>
+              </dl>
+              <div class="row">
+                <button class="btn" type="button" disabled style="opacity: 0.5">
+                  Projekt speichern
+                </button>
+                <button class="btn" type="button">Projekt laden</button>
+              </div>
+            </article>
+          </div>
+          <div>
+            <h3>Projektdatei nicht lesbar</h3>
+            <div class="toast" style="max-width: 100%">
+              <p class="error-text" role="alert">
+                Die Projektdatei ließ sich nicht öffnen. Unbekanntes Format, erwartet wird
+                „mic_gradr-project/1“.
+              </p>
+              <button class="icon-btn sm" type="button" aria-label="Meldung schließen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "label": "Appearance of the app",
+  "options": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "hint": "System follows the setting of your device."
+}

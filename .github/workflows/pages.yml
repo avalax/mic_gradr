@@ -1,0 +1,67 @@
+name: Pages
+
+# Publishes the app on GitHub Pages: the latest release at the root, and from the branch pr-previews
+# the preview of main under main/ and of every open pull request under pull/<number>/. It
+# runs after the release workflow and after every change of a preview, always from main, because
+# only main may deploy to the github-pages environment.
+on:
+  workflow_run:
+    workflows: [Release, Preview]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Every run publishes the current state, so a newer run may replace a waiting one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Before the first release there is nothing to publish at the root: the run ends here, green.
+      - name: Find the latest release
+        id: release
+        run: echo "tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName || true)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # The previews come from the branch pr-previews of this repository.
+      - uses: actions/checkout@v7
+        if: steps.release.outputs.tag != ''
+      # The release workflow built the release for this base path and attached it as a zip.
+      - name: Unpack the build of the release
+        if: steps.release.outputs.tag != ''
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir "$RUNNER_TEMP/release"
+          unzip -q "$RUNNER_TEMP"/release/*.zip -d dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+      - name: Add the previews of main and the open pull requests
+        if: steps.release.outputs.tag != ''
+        run: |
+          if git fetch -q --depth 1 origin pr-previews; then
+            for dir in main pull; do
+              if git cat-file -e "FETCH_HEAD:$dir" 2> /dev/null; then
+                git archive FETCH_HEAD "$dir" | tar -x -C dist
+              fi
+            done
+          fi
+      - uses: actions/configure-pages@v6
+        if: steps.release.outputs.tag != ''
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.release.outputs.tag != ''
+        with:
+          path: dist
+      - id: deployment
+        if: steps.release.outputs.tag != ''
+        uses: actions/deploy-pages@v5

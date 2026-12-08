@@ -1,0 +1,21 @@
+// @vitest-environment happy-dom
+import { describe, expect, it } from 'vitest';
+
+import { formatDecimal } from './format';
+
+import { setLocale } from './index';
+
+describe('formatDecimal', () => {
+  it('uses the separators of the language', () => {
+    expect(formatDecimal(5.14)).toBe('5,1');
+    expect(formatDecimal(1234, 0)).toBe('1.234');
+    setLocale('en');
+    expect(formatDecimal(5.14)).toBe('5.1');
+    expect(formatDecimal(1234, 0)).toBe('1,234');
+  });
+
+  it('supports a configurable number of decimals', () => {
+    expect(formatDecimal(0.5, 0)).toBe('1');
+    expect(formatDecimal(2, 2)).toBe('2,00');
+  });
+});

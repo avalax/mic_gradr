@@ -1,0 +1,498 @@
+/* Styles of the mic_gradr mockups that the shared mockup.css does not have: the level meter, the
+   stage that holds it, the range diagram of the calibration and the grid of the states. */
+
+a.tab {
+  text-decoration: none;
+}
+
+/* ---------- Stage ---------- */
+.stage-image.mic {
+  display: grid;
+}
+
+.mic-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 32px 64px;
+  border: 1px solid var(--zinc-300);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: var(--zinc-50);
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.verdict b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+}
+
+.verdict b::before {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--zinc-400);
+  content: '';
+}
+
+.verdict.ok b::before {
+  background: var(--gauge-ok);
+}
+
+.verdict.warn b::before {
+  background: var(--gauge-warn);
+}
+
+.verdict.bad b::before {
+  background: var(--gauge-bad);
+}
+
+.verdict .value {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict .value small {
+  font-size: 0.75rem;
+  color: var(--zinc-500);
+}
+
+.advice {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--zinc-700);
+}
+
+/* ---------- Level meter ----------
+   The scale runs from -60 dBFS (0 %) to 0 dBFS (100 %): position = (dB + 60) / 60.
+   --level is the current level, --hold the held peak, both in percent of the scale. */
+.meter {
+  display: grid;
+  gap: 2px;
+}
+
+.meter-name {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--zinc-600);
+}
+
+.meter-name span {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-track {
+  position: relative;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--zinc-500);
+  border-radius: 4px;
+  background: var(--zinc-100);
+}
+
+.meter.thin .meter-track {
+  height: 14px;
+}
+
+.meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--level, 0) * 1%);
+  background: var(--gauge-ok);
+}
+
+.meter.low .meter-fill {
+  background: var(--zinc-500);
+}
+
+.meter.warn .meter-fill {
+  background: var(--gauge-warn);
+}
+
+.meter.bad .meter-fill {
+  background: var(--gauge-bad);
+}
+
+/* The target range: dashed edges that stay visible above the fill. */
+.meter-zone {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--from) * 1%);
+  width: calc((var(--to) - var(--from)) * 1%);
+  border-inline: 2px dashed var(--zinc-900);
+  background: color-mix(in oklab, var(--gauge-ok) 18%, transparent);
+}
+
+.meter-hold {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--hold, 0) * 1% - 1.5px);
+  width: 3px;
+  background: var(--zinc-900);
+}
+
+.meter-scale,
+.meter-zone-name {
+  position: relative;
+  height: 14px;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--zinc-500);
+}
+
+.meter-scale span,
+.meter-zone-name span {
+  position: absolute;
+  left: calc(var(--at) * 1%);
+  translate: -50% 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-scale span:first-child {
+  translate: 0 0;
+}
+
+.meter-scale span:last-child {
+  translate: -100% 0;
+}
+
+.meter-zone-name span {
+  font-weight: 600;
+  color: var(--zinc-800);
+}
+
+/* ---------- History ---------- */
+.history {
+  display: block;
+  width: 100%;
+  height: 64px;
+  border: 1px solid var(--zinc-300);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--zinc-800);
+}
+
+.history .zone {
+  fill: color-mix(in oklab, var(--gauge-ok) 22%, transparent);
+}
+
+.history polyline {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Range diagram of the calibration ---------- */
+.range {
+  position: relative;
+  height: 96px;
+}
+
+.range .meter-track {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  left: 0;
+  height: 16px;
+}
+
+.range-span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--from) * 1%);
+  width: calc((var(--to) - var(--from)) * 1%);
+  background: var(--gauge-warn);
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * 1%);
+  width: 2px;
+  background: var(--zinc-900);
+}
+
+/* The label stands beside its line: to the left of it, or to the right with .start. */
+.pin span {
+  position: absolute;
+  right: 6px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pin.up span {
+  top: 0;
+}
+
+.pin.down span {
+  bottom: 0;
+}
+
+.pin.start span {
+  right: auto;
+  left: 6px;
+  text-align: left;
+}
+
+.pin b {
+  display: block;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Steps of the calibration ---------- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 2px 8px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  grid-row: span 2;
+  border: 1px solid var(--zinc-800);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  content: counter(step);
+}
+
+.steps li.done::before {
+  background: var(--zinc-800);
+  color: var(--zinc-50);
+}
+
+.steps b {
+  font-weight: 600;
+}
+
+.steps span {
+  grid-column: 2;
+  color: var(--zinc-600);
+}
+
+/* ---------- Grid of the states ---------- */
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
+  gap: 20px;
+}
+
+.state-grid .stage {
+  width: 100%;
+}
+
+.state-grid .stage-image {
+  aspect-ratio: auto;
+}
+
+.state-grid .mic-stage {
+  min-height: 15rem;
+  padding: 16px;
+  gap: 12px;
+}
+
+.state-grid .verdict b,
+.state-grid .verdict .value {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.state-grid .placeholder {
+  min-height: 15rem;
+}
+
+.state-grid h3 {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  max-width: 60rem;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--zinc-300);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: 600;
+}
+
+/* ---------- Side column of the level tab: input volume above the values ---------- */
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-stack .side:last-child {
+  flex: 1;
+}
+
+.os-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--zinc-500);
+}
+
+.os-volume .field {
+  width: 5.5rem;
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.verdict.sm b {
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.verdict.sm b::before {
+  width: 10px;
+  height: 10px;
+}
+
+/* The text to read aloud while setting the level. */
+.sample {
+  padding: 8px 12px;
+  border-left: 3px solid var(--zinc-400);
+  background: var(--zinc-100);
+  font-size: 0.875rem;
+  line-height: 1.375;
+  color: var(--zinc-800);
+}
+
+.sample b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--zinc-600);
+}
+
+/* ---------- Tab "Aussteuern": where the gain is set, and what to do ---------- */
+.choice-cards.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choice-card .top {
+  flex-wrap: wrap;
+}
+
+.todo {
+  padding: 12px 16px;
+  border: 1px solid var(--zinc-400);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--zinc-700);
+}
+
+.todo b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--zinc-900);
+}
+
+.state-grid .todo {
+  padding: 8px 12px;
+}
+
+.state-grid .todo b {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+/* Tab "Profil": the current setup and the saved profile side by side, equally wide. */
+@media (width >= 1024px) {
+  .two-cards.even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Grids of the catalog pages ---------- */
+.side-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 17rem);
+  gap: 20px;
+}
+
+.side-grid h3,
+.menu-grid h3 {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 26rem));
+  align-items: start;
+  gap: 20px;
+}
+
+.menu-grid .menu {
+  width: 100%;
+  max-height: none;
+}

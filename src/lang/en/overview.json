@@ -1,0 +1,21 @@
+{
+  "order": {
+    "heading": "Order",
+    "description": "The order applies to the list of the saved notes.",
+    "label": "Order of the notes",
+    "options": {
+      "name": { "label": "Name", "detail": "A → Z", "hint": "alphabetical" },
+      "longest": { "label": "Longest", "detail": "long → short", "hint": "longest text first" },
+      "shortest": { "label": "Shortest", "detail": "short → long", "hint": "shortest text first" }
+    }
+  },
+  "facts": {
+    "heading": "Figures",
+    "count": "Notes",
+    "characters": "Characters in total",
+    "longest": "Longest note",
+    "none": "–",
+    "noNotes": "No note yet",
+    "gotoNotes": "Go to the notes"
+  }
+}

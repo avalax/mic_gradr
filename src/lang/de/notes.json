@@ -1,0 +1,23 @@
+{
+  "intro": "Notizen bleiben in diesem Browser. Eine Notiz, die unter einem vorhandenen Namen gespeichert wird, ersetzt die frühere.",
+  "form": {
+    "heading": "Neue Notiz",
+    "name": "Name",
+    "text": "Text",
+    "save": "Notiz speichern"
+  },
+  "problems": {
+    "empty": "Der Name fehlt.",
+    "tooLong": "Der Name ist länger als die zulässigen {max} Zeichen."
+  },
+  "warnings": {
+    "loadFailed": "Die Notizen konnten nicht aus dem Browserspeicher gelesen werden.",
+    "saveFailed": "Die Notiz konnte nicht im Browserspeicher gespeichert werden.",
+    "removeFailed": "Die Notiz konnte nicht aus dem Browserspeicher gelöscht werden."
+  },
+  "list": {
+    "label": "Gespeicherte Notizen",
+    "empty": "Noch keine Notiz gespeichert",
+    "remove": "Notiz {name} löschen"
+  }
+}

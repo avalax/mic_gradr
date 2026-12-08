@@ -1,0 +1,96 @@
+// @vitest-environment happy-dom
+import { mount } from '@vue/test-utils';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import ChoiceChips from './ChoiceChips.vue';
+
+const SIZES = [
+  { key: 'small', value: { width: 640 }, label: 'Klein' },
+  { key: 'large', value: { width: 1920 }, label: 'Groß', lang: 'de' },
+];
+
+const THREE = [
+  { key: 'a', value: 'A', label: 'Eins' },
+  { key: 'b', value: 'B', label: 'Zwei' },
+  { key: 'c', value: 'C', label: 'Drei' },
+];
+
+describe('ChoiceChips', () => {
+  afterEach(() => {
+    document.body.replaceChildren();
+  });
+
+  it('shows the options as radio buttons and checks the selected one', () => {
+    const wrapper = mount(ChoiceChips, {
+      props: { options: SIZES, selected: 'large' },
+      attrs: { 'aria-label': 'Größe' },
+    });
+    const group = wrapper.get('[role="radiogroup"]');
+    expect(group.attributes('aria-label')).toBe('Größe');
+    const radios = wrapper.findAll('[role="radio"]');
+    expect(radios.map((radio) => radio.text())).toEqual(['Klein', 'Groß']);
+    expect(radios.map((radio) => radio.attributes('aria-checked'))).toEqual(['false', 'true']);
+    expect(radios.map((radio) => radio.attributes('lang'))).toEqual([undefined, 'de']);
+    expect(radios.map((radio) => radio.attributes('disabled'))).toEqual([undefined, undefined]);
+  });
+
+  it('reports the value of the chosen option', async () => {
+    const wrapper = mount(ChoiceChips, { props: { options: SIZES, selected: 'large' } });
+    await wrapper.get('[data-option="small"]').trigger('click');
+    expect(wrapper.emitted('choose')).toEqual([[{ width: 640 }]]);
+  });
+
+  it('shows cards with a detail and a hint', () => {
+    const options = SIZES.map((option, index) => ({
+      ...option,
+      detail: `${String(index + 1)} MB`,
+      hint: index === 0 ? 'klein' : 'groß',
+    }));
+    const wrapper = mount(ChoiceChips, {
+      props: { options, selected: 'large', variant: 'cards' },
+    });
+    const radios = wrapper.findAll('[role="radio"]');
+    expect(radios.map((radio) => radio.text())).toEqual(['Klein1 MBklein', 'Groß2 MBgroß']);
+    expect(radios[1]?.classes()).toContain('border-2');
+  });
+
+  it('locks all options while disabled', () => {
+    const wrapper = mount(ChoiceChips, {
+      props: { options: SIZES, selected: 'small', disabled: true },
+    });
+    for (const radio of wrapper.findAll('[role="radio"]')) {
+      expect(radio.attributes('disabled')).toBeDefined();
+    }
+  });
+
+  it('is one stop of the Tab key: the chosen option', () => {
+    const wrapper = mount(ChoiceChips, { props: { options: THREE, selected: 'c' } });
+    const stops = wrapper.findAll('[role="radio"]').map((radio) => radio.attributes('tabindex'));
+    expect(stops).toEqual(['-1', '-1', '0']);
+  });
+
+  it('chooses the next option with the arrow keys', async () => {
+    const wrapper = mount(ChoiceChips, {
+      props: { options: THREE, selected: 'a' },
+      attachTo: document.body,
+    });
+    const radios = wrapper.findAll('[role="radio"]');
+    await radios[0]?.trigger('keydown', { key: 'ArrowRight' });
+    expect(wrapper.emitted('choose')).toEqual([['B']]);
+    expect(document.activeElement).toBe(radios[1]?.element);
+    await radios[1]?.trigger('keydown', { key: 'Enter' });
+    expect(wrapper.emitted('choose')).toHaveLength(1);
+    wrapper.unmount();
+  });
+
+  it('is a band of equal parts with the chosen one dark, the focus ring inside where it clips', () => {
+    const wrapper = mount(ChoiceChips, {
+      props: { options: SIZES, selected: 'small', variant: 'band' },
+    });
+    const group = wrapper.get('[role="radiogroup"]');
+    expect(group.classes()).toEqual(expect.arrayContaining(['auto-cols-fr', 'bg-zinc-200']));
+    const [small, large] = wrapper.findAll('[role="radio"]');
+    expect(small?.classes()).toEqual(expect.arrayContaining(['focus-ring-inset', 'bg-zinc-800']));
+    expect(large?.classes()).not.toContain('bg-zinc-800');
+  });
+});
