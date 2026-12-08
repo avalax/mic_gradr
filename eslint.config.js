@@ -137,6 +137,24 @@ export default tseslint.config(
     },
   },
   {
+    // Architecture rule: the level logic knows neither Vue nor the browser. It imports nothing from
+    // the components, the texts, the appearance or the storage.
+    files: ['src/level/**/*.ts'],
+    rules: {
+      'import-x/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            { target: './src/level', from: './src/ui' },
+            { target: './src/level', from: './src/lang' },
+            { target: './src/level', from: './src/theme' },
+            { target: './src/level', from: './src/storage' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ...vitest.configs.recommended,
     files: ['**/*.test.ts'],
     rules: {

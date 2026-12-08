@@ -1,0 +1,79 @@
+// The verdict on the readings and what to change: pure logic against a target range.
+import { SILENCE_DB } from './meter';
+import type { Readings } from './meter';
+
+interface Range {
+  from: number;
+  to: number;
+}
+
+// Where peaks and mean should lie, in dBFS.
+export interface TargetRange {
+  peak: Range;
+  mean: Range;
+}
+
+// The target range for speech, the preset of the settings.
+export const SPEECH_TARGET: TargetRange = {
+  peak: { from: -12, to: -6 },
+  mean: { from: -24, to: -16 },
+};
+
+// Below this signal-to-noise ratio the noise is audible next to the speech.
+const MIN_SNR_DB = 30;
+
+export type Verdict =
+  'noSignal' | 'noSpeech' | 'clipping' | 'tooHigh' | 'tooLow' | 'noiseTooHigh' | 'inTarget';
+
+// The verdict, the most urgent first: without a signal nothing else counts, a clipped signal is
+// lost, and the noise only matters once the level is right.
+export function judge(readings: Readings, target: TargetRange): Verdict {
+  if (readings.windowPeak < SILENCE_DB) {
+    return 'noSignal';
+  }
+  if (readings.speechPeak === null) {
+    return 'noSpeech';
+  }
+  if (readings.clips > 0) {
+    return 'clipping';
+  }
+  if (readings.speechPeak > target.peak.to) {
+    return 'tooHigh';
+  }
+  if (readings.speechPeak < target.peak.from) {
+    return 'tooLow';
+  }
+  return readings.snr !== null && readings.snr < MIN_SNR_DB ? 'noiseTooHigh' : 'inTarget';
+}
+
+// How far a level lies outside a range, in dB: positive above it, negative below it, 0 inside.
+export function distanceTo(level: number, range: Range): number {
+  if (level > range.to) {
+    return level - range.to;
+  }
+  return level < range.from ? level - range.from : 0;
+}
+
+export interface Adjustment {
+  direction: 'raise' | 'lower' | 'none';
+  // The change in whole dB; a guide value, since no control is marked in dB.
+  decibels: number;
+  // The change is a lower bound: a clipped peak hides how high the signal really was.
+  atLeast: boolean;
+}
+
+const NO_CHANGE: Adjustment = { direction: 'none', decibels: 0, atLeast: false };
+
+// What to change at the control: peaks outside the target move to its middle; a clipped signal
+// drops at least by the reserve above the target.
+export function adjustment(readings: Readings, target: TargetRange): Adjustment {
+  const verdict = judge(readings, target);
+  if (verdict === 'clipping') {
+    return { direction: 'lower', decibels: Math.round(-target.peak.to), atLeast: true };
+  }
+  if (readings.speechPeak === null || (verdict !== 'tooHigh' && verdict !== 'tooLow')) {
+    return NO_CHANGE;
+  }
+  const change = Math.round((target.peak.from + target.peak.to) / 2 - readings.speechPeak);
+  return { direction: change > 0 ? 'raise' : 'lower', decibels: Math.abs(change), atLeast: false };
+}
