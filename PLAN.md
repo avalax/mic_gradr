@@ -9,8 +9,13 @@ tries it again unknowingly. Measured values name what they were measured on.
 
 ## 1. Goal
 
-A single-page web app, purely client-side without a backend, that … (what, for whom, with what
-result).
+A single-page web app, purely client-side without a backend, that shows whether a microphone is set
+to the right level: the level of the moment, a verdict on it and which control to change in which
+direction. It is meant for anyone who speaks into a microphone (calls, recordings) and wants the
+level right before it counts. The sound never leaves the browser.
+
+The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html); they are the
+specification until the tabs are built.
 
 ## 2. User interface
 
@@ -38,3 +43,36 @@ kind of entry). The rules are pure functions in `src/notes/note.ts`; the store
 `setNotesStorage`.
 
 Replace this section, the folder `src/notes/` and the two tabs with the subject of the app.
+
+## 4. Level measurement
+
+Pure logic in `src/level/`, without Vue and without the browser; a lint zone keeps it that way.
+
+- **Decibels** (`decibel.ts`): levels are dBFS, 0 at full scale. Every meter of the app shares one
+  scale from −60 to 0 dBFS. A block of samples gives its peak and its RMS.
+- **Meter** (`meter.ts`): the running measurement is a value that each block of samples replaces,
+  so that a store keeps it in a ref. It remembers the blocks of the last 10 s and reads from them:
+  - the **noise floor** is the 10 % quantile of the block levels, because speech has pauses and
+    their level is the noise of the microphone and the room;
+  - a block is **speech** when its RMS lies at least 10 dB above the noise floor and above
+    −80 dBFS, the level below which an input counts as silent;
+  - the **speech peak** is the highest peak of speech within 3 s before the last speech: the verdict
+    stays during a pause and follows a change of the control within seconds;
+  - the **mean** is the RMS of the speech blocks, the **signal-to-noise ratio** its distance from
+    the noise floor;
+  - a **clipping** is a run of blocks with a sample at 0.999 or above, counted once however long it
+    lasts.
+- **Verdict** (`verdict.ts`), the most urgent first: no signal (nothing above −80 dBFS), no speech,
+  clipping, too high, too low, noise too high (signal-to-noise ratio below 30 dB), in the target
+  range. Only the speech peak is judged against the target range (speech: −12 to −6 dBFS); the mean
+  range (−24 to −16 dBFS) is shown, not judged. The noise only counts once the level is right.
+- **Adjustment:** peaks outside the target move to its middle, in whole dB, as a guide value
+  because no control is marked in dB. A clipped signal drops at least by the reserve above the
+  target (6 dB), since the clipped peak hides how high it really was.
+
+The values above are assumptions. They were checked on the reading text of the app, spoken by the
+Windows speech synthesizer (voice Hedda, 48 kHz, 21 s) with added uniform noise: at gains of −18,
+−6, 0, +6 and +12 dB the verdicts were too low, in the target range, too high and twice clipping,
+stable over the whole text; the noise floor came out within 0.1 dB of the added −60, −50 and
+−35 dBFS. A synthesized voice has steadier pauses than a person; the values are checked again on a
+real microphone once the app measures one.
