@@ -35,8 +35,8 @@
     "vue-i18n": "^11.4.16"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",

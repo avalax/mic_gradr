@@ -14,6 +14,9 @@ updates:
         patterns:
           - 'stylelint'
           - 'stylelint-config-*'
+      commitlint:
+        patterns:
+          - '@commitlint/*'
   - package-ecosystem: github-actions
     directory: /
     schedule:
