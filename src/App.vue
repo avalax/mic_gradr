@@ -1,52 +1,51 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, onMounted, ref, useTemplateRef } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useNotesStore } from './notes/notes-store';
-import NotesTab from './ui/NotesTab.vue';
-import OverviewTab from './ui/OverviewTab.vue';
+import { useMicrophoneStore } from './microphone/microphone-store';
+import AdjustTab from './ui/AdjustTab.vue';
+import LevelTab from './ui/LevelTab.vue';
+import MeasureToggle from './ui/MeasureToggle.vue';
 import SettingsMenu from './ui/SettingsMenu.vue';
 import StatusGauge from './ui/StatusGauge.vue';
 import { APP_ID, APP_NAME } from './ui/app-info';
 import { APP_VERSION } from './ui/app-version';
 import { focusById } from './ui/focus';
 import { rovingTarget } from './ui/roving';
-import { notesStatus } from './ui/tab-status';
+import { adjustStatus, levelStatus } from './ui/tab-status';
 import type { TabStatus } from './ui/tab-status';
 
-type TabKey = 'notes' | 'overview';
+type TabKey = 'adjust' | 'pegel';
 
 const { t } = useI18n();
 
-const store = useNotesStore();
-const { notes } = storeToRefs(store);
+const { verdict, readings } = storeToRefs(useMicrophoneStore());
 
-// Each tab briefly states its result under its name: a status that follows the result (with the
-// mini scale), or a fixed text. The texts are only translated when displayed so that a language
-// change reaches them. Each tab is at least as wide as its longest text, so that the tabs do not
-// move when a text changes.
+// Each tab briefly states its result under its name, with the mini scale. The texts are only
+// translated when displayed so that a language change reaches them. Each tab is at least as wide as
+// its longest text, so that the tabs do not move when a text changes.
 const TABS: readonly {
   key: TabKey;
   width: string;
   label: () => string;
-  summary: () => TabStatus | string;
+  summary: () => TabStatus;
 }[] = [
   {
-    key: 'notes',
-    width: 'min-w-40',
-    label: () => t('app.tabs.notes'),
-    summary: () => notesStatus(notes.value.length),
+    key: 'adjust',
+    width: 'min-w-52',
+    label: () => t('app.tabs.adjust'),
+    summary: () => adjustStatus(verdict.value),
   },
   {
-    key: 'overview',
-    width: 'min-w-36',
-    label: () => t('app.tabs.overview'),
-    summary: () => t('app.hints.overview'),
+    key: 'pegel',
+    width: 'min-w-52',
+    label: () => t('app.tabs.pegel'),
+    summary: () => levelStatus(verdict.value, readings.value.speechPeak),
   },
 ];
 
-const tab = ref<TabKey>('notes');
+const tab = ref<TabKey>('adjust');
 
 // Opens a tab from a link in another tab: the link leaves with its tab, so the focus goes to the tab
 // that opens.
@@ -71,17 +70,10 @@ function onTabKey(event: KeyboardEvent, index: number): void {
 
 const entries = computed(() =>
   TABS.map(({ key, width, label, summary }) => {
-    const shown = summary();
-    return typeof shown === 'string'
-      ? { key, width, label: label(), status: null, text: shown }
-      : { key, width, label: label(), status: shown, text: shown.text };
+    const status = summary();
+    return { key, width, label: label(), status, text: status.text };
   }),
 );
-
-// What the browser keeps is available from the start.
-onMounted(() => {
-  void store.load();
-});
 </script>
 
 <template>
@@ -118,11 +110,7 @@ onMounted(() => {
             @click="tab = entry.key"
             @keydown="onTabKey($event, index)"
           >
-            <StatusGauge
-              v-if="entry.status !== null"
-              :level="entry.status.level"
-              :fill="entry.status.fill"
-            />
+            <StatusGauge :level="entry.status.level" :fill="entry.status.fill" />
             <span>
               <span class="block">{{ entry.label }}</span>
               <small :id="`tab-hint-${entry.key}`" class="block text-[10px] text-zinc-500">{{
@@ -133,14 +121,15 @@ onMounted(() => {
         </div>
 
         <div class="ml-auto flex items-center gap-2 pb-1">
+          <MeasureToggle />
           <SettingsMenu />
         </div>
       </header>
 
       <div class="rounded-b-lg rounded-tr-lg border border-zinc-800 bg-surface p-3">
         <div :id="`panel-${tab}`" role="tabpanel" :aria-labelledby="`tab-${tab}`">
-          <NotesTab v-if="tab === 'notes'" />
-          <OverviewTab v-else @goto="openTab" />
+          <AdjustTab v-if="tab === 'adjust'" />
+          <LevelTab v-else @goto="openTab" />
         </div>
       </div>
     </div>

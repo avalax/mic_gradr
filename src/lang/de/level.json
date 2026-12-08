@@ -1,0 +1,47 @@
+{
+  "verdicts": {
+    "noSignal": "Kein Signal",
+    "unreliable": "Messung nicht verlässlich",
+    "noSpeech": "Keine Sprache",
+    "clipping": "Übersteuerung",
+    "tooHigh": "Pegel zu hoch",
+    "tooLow": "Pegel zu niedrig",
+    "noiseTooHigh": "Rauschabstand zu gering",
+    "inTarget": "Pegel im Zielbereich"
+  },
+  "peakUnit": "dBFS Spitze",
+  "meter": {
+    "label": "Spitzenpegel",
+    "target": "Zielbereich",
+    "valueText": "{value} dBFS, {verdict}",
+    "scaleEnd": "0 dBFS"
+  },
+  "short": {
+    "noSignal": "kein Signal",
+    "unreliable": "nicht verlässlich",
+    "noSpeech": "keine Sprache",
+    "clipping": "übersteuert",
+    "tooHigh": "zu hoch",
+    "tooLow": "zu niedrig",
+    "noiseTooHigh": "Rauschabstand zu gering",
+    "inTarget": "im Zielbereich"
+  },
+  "mean": "Mittelwert",
+  "history": {
+    "label": "Verlauf der letzten 10 s",
+    "description": "Verlauf des Spitzenpegels der letzten 10 Sekunden"
+  },
+  "values": {
+    "band": "Werte",
+    "heldPeak": "Spitze (gehalten)",
+    "mean": "Mittelwert",
+    "noiseFloor": "Grundrauschen",
+    "snr": "Rauschabstand",
+    "clips": "Übersteuerungen",
+    "headroom": "Reserve bis 0 dBFS",
+    "dbfs": "{value} dBFS",
+    "db": "{value} dB",
+    "none": "–",
+    "reset": "Werte zurücksetzen"
+  }
+}

@@ -23,13 +23,27 @@ export const SPEECH_TARGET: TargetRange = {
 const MIN_SNR_DB = 30;
 
 export type Verdict =
-  'noSignal' | 'noSpeech' | 'clipping' | 'tooHigh' | 'tooLow' | 'noiseTooHigh' | 'inTarget';
+  | 'noSignal'
+  | 'unreliable'
+  | 'noSpeech'
+  | 'clipping'
+  | 'tooHigh'
+  | 'tooLow'
+  | 'noiseTooHigh'
+  | 'inTarget';
 
-// The verdict, the most urgent first: without a signal nothing else counts, a clipped signal is
-// lost, and the noise only matters once the level is right.
-export function judge(readings: Readings, target: TargetRange): Verdict {
+// Whether the browser hands over the signal of the input as it is, or after its own gain control,
+// noise or echo suppression: then the level is not the one of the input.
+export type Signal = 'raw' | 'processed';
+
+// The verdict, the most urgent first: without a signal nothing else counts, a processed signal
+// cannot be judged, a clipped signal is lost, and the noise only matters once the level is right.
+export function judge(readings: Readings, target: TargetRange, signal: Signal = 'raw'): Verdict {
   if (readings.windowPeak < SILENCE_DB) {
     return 'noSignal';
+  }
+  if (signal === 'processed') {
+    return 'unreliable';
   }
   if (readings.speechPeak === null) {
     return 'noSpeech';
@@ -65,9 +79,13 @@ export interface Adjustment {
 const NO_CHANGE: Adjustment = { direction: 'none', decibels: 0, atLeast: false };
 
 // What to change at the control: peaks outside the target move to its middle; a clipped signal
-// drops at least by the reserve above the target.
-export function adjustment(readings: Readings, target: TargetRange): Adjustment {
-  const verdict = judge(readings, target);
+// drops at least by the reserve above the target. A processed signal gives no guide value.
+export function adjustment(
+  readings: Readings,
+  target: TargetRange,
+  signal: Signal = 'raw',
+): Adjustment {
+  const verdict = judge(readings, target, signal);
   if (verdict === 'clipping') {
     return { direction: 'lower', decibels: Math.round(-target.peak.to), atLeast: true };
   }

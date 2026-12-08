@@ -30,6 +30,11 @@ describe('judge', () => {
     expect(judge(readings({ windowPeak: -55, speechPeak: null }), SPEECH_TARGET)).toBe('noSpeech');
   });
 
+  it('cannot judge a signal the browser processed, unless there is no signal at all', () => {
+    expect(judge(readings({ speechPeak: -2.6 }), SPEECH_TARGET, 'processed')).toBe('unreliable');
+    expect(judge(readings({ windowPeak: -Infinity }), SPEECH_TARGET, 'processed')).toBe('noSignal');
+  });
+
   it('puts clipping before the position of the peaks', () => {
     expect(judge(readings({ clips: 3, speechPeak: -8 }), SPEECH_TARGET)).toBe('clipping');
   });
@@ -86,6 +91,7 @@ describe('adjustment', () => {
     const none = { direction: 'none', decibels: 0, atLeast: false };
     expect(adjustment(readings(), SPEECH_TARGET)).toEqual(none);
     expect(adjustment(readings({ snr: 21 }), SPEECH_TARGET)).toEqual(none);
+    expect(adjustment(readings({ speechPeak: -2.6 }), SPEECH_TARGET, 'processed')).toEqual(none);
     expect(adjustment(readings({ windowPeak: -55, speechPeak: null }), SPEECH_TARGET)).toEqual(
       none,
     );

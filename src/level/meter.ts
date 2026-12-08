@@ -112,3 +112,16 @@ export function readMeter(meter: Meter): Readings {
     clips: blocks.filter((block) => block.clipStart).length,
   };
 }
+
+// The peaks of the window as a history: the window divided into the given number of slots, oldest
+// first, each the highest peak of its slot in dBFS; minus infinity where no block fell into it.
+export function historyOf(meter: Meter, slots: number): number[] {
+  const width = WINDOW_SECONDS / slots;
+  const start = meter.time - WINDOW_SECONDS;
+  const slotOf = (block: Block): number =>
+    Math.min(slots - 1, Math.floor((block.end - start) / width));
+  return Array.from({ length: slots }, (_, slot) => {
+    const peaks = meter.blocks.filter((block) => slotOf(block) === slot).map((block) => block.peak);
+    return toDecibels(Math.max(0, ...peaks));
+  });
+}

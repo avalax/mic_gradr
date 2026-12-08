@@ -1,0 +1,205 @@
+import { flushPromises } from '@vue/test-utils';
+import { createPinia, setActivePinia } from 'pinia';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
+
+import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from './microphone-store';
+
+function setup(facts: Parameters<typeof fakeMicrophone>[0] = {}) {
+  const microphone = fakeMicrophone(facts);
+  const tap = fakeTap();
+  setMicrophoneApi(microphone.api);
+  setLevelTap(tap.open);
+  return { microphone, tap, store: useMicrophoneStore() };
+}
+
+// Errors as the browser throws them: a DOMException with a name.
+const named = (name: string): Error => new DOMException(name, name);
+
+describe('useMicrophoneStore', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  it('measures nothing and judges nothing before the start', () => {
+    const { store } = setup();
+    expect(store.status).toBe('idle');
+    expect(store.verdict).toBeNull();
+    expect(store.errorMessage).toBeNull();
+  });
+
+  it('starts the measurement, names the microphone and judges what it hears', async () => {
+    const { store, tap } = setup();
+    const started = store.start();
+    expect(store.status).toBe('starting');
+    await started;
+    expect(store.status).toBe('live');
+    expect(store.deviceLabel).toBe('Mikrofon (USB Audio Device)');
+    expect(store.verdict).toBe('noSignal');
+    tap.speak(3, -8, -20);
+    expect(store.verdict).toBe('inTarget');
+    expect(store.readings.speechPeak).toBeCloseTo(-8, 6);
+    tap.speak(4, -2, -14);
+    expect(store.verdict).toBe('tooHigh');
+  });
+
+  it('cannot judge a signal the browser processes', async () => {
+    const { store, tap } = setup({ autoGainControl: true });
+    await store.start();
+    tap.speak(3, -8, -20);
+    expect(store.verdict).toBe('unreliable');
+  });
+
+  it('keeps the peaks of the last 10 s as a history and forgets the values on request', async () => {
+    const { store, tap } = setup();
+    await store.start();
+    tap.speak(3, -8, -20);
+    expect(store.history).toHaveLength(100);
+    expect(Math.max(...store.history)).toBeCloseTo(-8, 6);
+    store.resetValues();
+    expect(store.readings.speechPeak).toBeNull();
+    expect(store.status).toBe('live');
+    tap.speak(3, -10, -22);
+    expect(store.readings.speechPeak).toBeCloseTo(-10, 6);
+  });
+
+  it('starts every measurement afresh', async () => {
+    const { store, tap } = setup();
+    await store.start();
+    tap.speak(3, -2, -14);
+    store.stop();
+    await store.start();
+    expect(store.readings.speechPeak).toBeNull();
+  });
+
+  it('names a refused start and forgets it with the stop', async () => {
+    const { store, microphone } = setup();
+    microphone.state.failure = named('NotAllowedError');
+    await store.start();
+    expect(store.status).toBe('error');
+    expect(store.errorCode).toBe('permissionDenied');
+    expect(store.errorMessage).toContain('Zugriff auf das Mikrofon verweigert');
+    expect(store.verdict).toBeNull();
+    store.stop();
+    expect(store.status).toBe('idle');
+    expect(store.errorMessage).toBeNull();
+  });
+
+  it('names a failed reading of the levels', async () => {
+    const { store, tap } = setup();
+    tap.state.gate = Promise.reject(new Error('no audio context'));
+    await store.start();
+    expect(store.errorCode).toBe('unknown');
+  });
+
+  it('releases microphone and reading with the stop', async () => {
+    const { store, microphone, tap } = setup();
+    await store.start();
+    store.stop();
+    expect(microphone.state.closed).toBe(1);
+    expect(tap.state.stopped).toBe(1);
+    expect(store.status).toBe('idle');
+  });
+
+  it('reports an unplugged microphone and releases it', async () => {
+    const { store, microphone, tap } = setup();
+    await store.start();
+    microphone.state.ended?.();
+    expect(store.status).toBe('error');
+    expect(store.errorCode).toBe('disconnected');
+    expect(microphone.state.closed).toBe(1);
+    expect(tap.state.stopped).toBe(1);
+  });
+
+  it('ignores the end of a track it has already let go', async () => {
+    const { store, microphone } = setup();
+    await store.start();
+    const ended = microphone.state.ended;
+    store.stop();
+    ended?.();
+    expect(store.status).toBe('idle');
+  });
+
+  it('starts by itself when a microphone is connected after none was found', async () => {
+    const { store, microphone } = setup();
+    microphone.state.failure = named('NotFoundError');
+    await store.start();
+    expect(store.errorCode).toBe('notFound');
+    microphone.state.failure = null;
+    microphone.state.deviceChange?.();
+    await flushPromises();
+    expect(store.status).toBe('live');
+  });
+
+  it('only refreshes the names when a device changes during the measurement', async () => {
+    const { store, microphone } = setup();
+    await store.start();
+    microphone.state.devices = [{ id: 'usb', label: 'Headset (USB)' }];
+    microphone.state.deviceChange?.();
+    await flushPromises();
+    expect(store.deviceLabel).toBe('Headset (USB)');
+    expect(microphone.state.opened).toBe(1);
+  });
+
+  it('keeps measuring without the names of the devices', async () => {
+    const { store, microphone } = setup();
+    microphone.state.devices = [];
+    await store.start();
+    expect(store.status).toBe('live');
+    expect(store.deviceLabel).toBe('');
+    microphone.state.failure = new Error('enumeration refused');
+    microphone.state.deviceChange?.();
+    await flushPromises();
+    expect(store.status).toBe('live');
+  });
+
+  it('closes a microphone that opens only after the stop', async () => {
+    const { store, microphone } = setup();
+    const { promise, resolve: open } = Promise.withResolvers<null>();
+    microphone.state.gate = promise;
+    const started = store.start();
+    store.stop();
+    open(null);
+    await started;
+    expect(store.status).toBe('idle');
+    expect(microphone.state.opened).toBe(1);
+    expect(microphone.state.closed).toBe(1);
+  });
+
+  it('stops a reading that begins only after the stop', async () => {
+    const { store, tap } = setup();
+    const { promise, resolve: begin } = Promise.withResolvers<null>();
+    tap.state.gate = promise;
+    const started = store.start();
+    await flushPromises();
+    store.stop();
+    begin(null);
+    await started;
+    expect(store.status).toBe('idle');
+    expect(tap.state.stopped).toBe(1);
+  });
+
+  it('ignores the failure of a start that a stop overtook', async () => {
+    const { store, microphone } = setup();
+    const { promise, reject } = Promise.withResolvers<null>();
+    microphone.state.gate = promise;
+    const fail = (): void => {
+      reject(named('NotReadableError'));
+    };
+    const started = store.start();
+    store.stop();
+    fail();
+    await started;
+    expect(store.status).toBe('idle');
+    expect(store.errorCode).toBeNull();
+  });
+
+  it('watches the devices only once', async () => {
+    const { store, microphone } = setup();
+    await store.start();
+    const first = microphone.state.deviceChange;
+    await store.start();
+    expect(microphone.state.deviceChange).toBe(first);
+  });
+});

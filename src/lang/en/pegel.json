@@ -1,0 +1,6 @@
+{
+  "intro": {
+    "purpose": "The display names the level the microphone delivers to the browser, with all measured values. For speech the peaks lie in the target range between −12 and −6 dBFS, the mean between −24 and −16 dBFS.",
+    "toAdjust": "If the level lies outside, the tab {tab} leads to the right setting."
+  }
+}

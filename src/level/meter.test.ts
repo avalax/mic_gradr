@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addBlock, addSamples, emptyMeter, readMeter, WINDOW_SECONDS } from './meter';
+import { addBlock, addSamples, emptyMeter, historyOf, readMeter, WINDOW_SECONDS } from './meter';
 import type { Meter } from './meter';
 
 const BLOCK_SECONDS = 0.02;
@@ -88,5 +88,24 @@ describe('addSamples', () => {
     const meter = addSamples(emptyMeter(), new Float32Array(480).fill(0.5), 48_000);
     expect(meter.time).toBeCloseTo(0.01, 9);
     expect(readMeter(meter).current).toBeCloseTo(-6.02, 2);
+  });
+});
+
+describe('historyOf', () => {
+  it('divides the window into slots, oldest first, each with its highest peak', () => {
+    let meter = feed(emptyMeter(), 5, -30, -40);
+    meter = feed(meter, 5, -6, -20);
+    const history = historyOf(meter, 10);
+    expect(history).toHaveLength(10);
+    expect(history[0]).toBeCloseTo(-30, 6);
+    expect(history[4]).toBeCloseTo(-30, 6);
+    expect(history[5]).toBeCloseTo(-6, 6);
+    expect(history[9]).toBeCloseTo(-6, 6);
+  });
+
+  it('leaves the slots without a block at minus infinity', () => {
+    const history = historyOf(feed(emptyMeter(), 2, -12, -20), 5);
+    expect(history.slice(0, 4)).toEqual([-Infinity, -Infinity, -Infinity, -Infinity]);
+    expect(history[4]).toBeCloseTo(-12, 6);
   });
 });

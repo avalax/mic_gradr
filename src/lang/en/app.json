@@ -1,15 +1,12 @@
 {
   "tabs": {
-    "notes": "Notes",
-    "overview": "Overview"
-  },
-  "hints": {
-    "overview": "Order, figures"
+    "adjust": "Adjust level",
+    "pegel": "Level"
   },
   "tablist": "Sections",
   "footer": "{id} · version {version} · Shows whether a microphone is set to the right level.",
   "status": {
-    "noNotes": "No note yet",
-    "saved": "Saved: {count}"
+    "noMeasurement": "No measurement",
+    "peak": "Peak {value} dBFS · {verdict}"
   }
 }
