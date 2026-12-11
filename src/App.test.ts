@@ -71,6 +71,12 @@ describe('App', () => {
     expect(tab?.text()).toContain('Pegel im Zielbereich');
     expect(level?.text()).toContain('Spitze −8 dBFS · im Zielbereich');
     expect(gauge()).toBe('ok');
+    tap.speak(8, -8, -20);
+    await flushPromises();
+    expect(tab?.text()).toContain('Aussteuerung abgeschlossen');
+    tap.speak(4, -2, -14);
+    await flushPromises();
+    expect(tab?.text()).toContain('Regler um etwa 7 dB senken');
     wrapper.unmount();
   });
 

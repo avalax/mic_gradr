@@ -11,6 +11,7 @@ import LevelMeter from './LevelMeter.vue';
 import LevelStage from './LevelStage.vue';
 import LevelValues from './LevelValues.vue';
 import MeanMeter from './MeanMeter.vue';
+import StageAdvice from './StageAdvice.vue';
 import VerdictLine from './VerdictLine.vue';
 
 // The tab "Level": the running measurement with all its values. What to change at the control is
@@ -43,7 +44,11 @@ const { readings, history } = storeToRefs(useMicrophoneStore());
     <div
       class="grid min-w-0 grid-cols-[minmax(0,1fr)_14rem] items-stretch gap-x-3 lg:col-start-1 lg:row-start-1"
     >
-      <LevelStage v-slot="{ verdict }">
+      <LevelStage
+        v-slot="{ verdict }"
+        :hint="t('pegel.hint')"
+        :placeholder="t('microphone.placeholder')"
+      >
         <VerdictLine :verdict="verdict" />
         <LevelMeter
           :current="readings.current"
@@ -51,6 +56,7 @@ const { readings, history } = storeToRefs(useMicrophoneStore());
           :target="SPEECH_TARGET"
           :verdict="verdict"
         />
+        <StageAdvice :verdict="verdict" />
         <MeanMeter :mean="readings.mean" :range="SPEECH_TARGET.mean" />
         <LevelHistory :history="history" :range="SPEECH_TARGET.peak" />
       </LevelStage>

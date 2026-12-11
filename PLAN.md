@@ -39,14 +39,35 @@ specification until the tabs are built.
 
 As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
 
-- **Adjust level** (`src/ui/AdjustTab.vue`): the stage with verdict, peak and meter. The choice of
-  the control, the instruction, the side column "Ablauf" and the help in the text column follow.
-- **Level** (`src/ui/LevelTab.vue`): the same stage with the mean and the history of the last 10 s,
-  and the side column "Values" with every measured value and "Reset values".
+- **Adjust level** (`src/ui/AdjustTab.vue`): above the stage two cards for the place of the control,
+  in the operating system (preset) or on the audio interface or microphone. The choice only decides
+  the wording of the instruction; it is kept per microphone in `localStorage` (`src/adjust/`), since
+  a headset and an audio interface are set in different places, and a microphone measured for the
+  first time takes the choice on the screen. Under the meter the instruction names the control, the
+  direction and the change in dB (`guidance.ts`); on Windows it links to the sound settings
+  (`ms-settings:sound`), the only system that offers a web page such an address. Where it can name
+  no change of the control (no speech, a processed signal, too much noise), the advice of the tab
+  "Level" stands there. Beside the stage the side column "Steps" marks what is done. The text column
+  holds the text to read aloud (the opening of "The North Wind and the Sun", the usual text for
+  speech samples) and the help on where the control of the operating system lies, with the system
+  of the browser chosen first (`operating-system.ts`, after the user agent).
+- **Level** (`src/ui/LevelTab.vue`): the same stage with the advice under the meter, the mean and the
+  history of the last 10 s, and the side column "Values" with every measured value and "Reset
+  values".
 
-Both share the stage (`LevelStage.vue`: band, placeholder, error) and the verdict line
-(`VerdictLine.vue`). The tab "Profile" with the project follows. The IndexedDB of the starter
-(`src/storage/`) stays for it; nothing uses it yet.
+Both share the stage (`LevelStage.vue`: band, placeholder, error, the hint over the bottom edge
+while measuring). Before the measurement and after an error the placeholder only names what is
+missing; the measurement starts with the switch in the header alone, the one colored main action of
+the view. A second button "Start measurement" on the stage, green or outlined, was mocked and
+dropped by the user. They share the verdict line (`VerdictLine.vue`, with the signal-to-noise
+ratio instead of the peak when that is too low). The tab "Profile" with the project follows. The
+IndexedDB of the starter (`src/storage/`) stays for it; nothing uses it yet.
+
+**Adjusted:** the level counts as adjusted once the verdict stayed "in the target range" for 10 s of
+audio time without a break (`ADJUSTED_AFTER_SECONDS`, counted per block in the microphone store).
+The tab then reads "Level adjusted"; leaving the target range starts the count afresh. The tab
+"Adjust level" otherwise names the change at the control under its name ("Lower the control by about
+6 dB").
 
 ## 4. Level measurement
 
@@ -68,8 +89,9 @@ Pure logic in `src/level/`, without Vue and without the browser; a lint zone kee
     lasts.
 - **Verdict** (`verdict.ts`), the most urgent first: no signal (nothing above −80 dBFS), measurement
   not reliable (the browser processes the signal), no speech, clipping, too high, too low, noise too
-  high (signal-to-noise ratio below 30 dB), in the target range. Only the speech peak is judged against the target range (speech: −12 to −6 dBFS); the mean
-  range (−24 to −16 dBFS) is shown, not judged. The noise only counts once the level is right.
+  high (signal-to-noise ratio below 30 dB), in the target range. Only the speech peak is judged
+  against the target range (speech: −12 to −6 dBFS); the mean range (−24 to −16 dBFS) is shown, not
+  judged. The noise only counts once the level is right.
 - **Adjustment:** peaks outside the target move to its middle, in whole dB, as a guide value
   because no control is marked in dB. A clipped signal drops at least by the reserve above the
   target (6 dB), since the clipped peak hides how high it really was.
@@ -111,4 +133,5 @@ imports from the components.
   with a sound server: on the CI runner, which has none, `resume()` stayed pending and the clock stood
   still, with every pref tried (`media.cubeb.force_null_context`, `media.cubeb.force_mock_context`,
   autoplay allowed). With PulseAudio and its null sink the context runs, so the Firefox job installs
-  and starts it (about 25 s). Chrome runs its context without a sound server.
+  and starts it (25 to 80 s, after updating the package lists of the image, which had gone
+  stale). Chrome runs its context without a sound server.

@@ -20,7 +20,7 @@ type TabKey = 'adjust' | 'pegel';
 
 const { t } = useI18n();
 
-const { verdict, readings } = storeToRefs(useMicrophoneStore());
+const { verdict, readings, adjustment, adjusted } = storeToRefs(useMicrophoneStore());
 
 // Each tab briefly states its result under its name, with the mini scale. The texts are only
 // translated when displayed so that a language change reaches them. Each tab is at least as wide as
@@ -35,7 +35,7 @@ const TABS: readonly {
     key: 'adjust',
     width: 'min-w-52',
     label: () => t('app.tabs.adjust'),
-    summary: () => adjustStatus(verdict.value),
+    summary: () => adjustStatus(verdict.value, adjustment.value, adjusted.value),
   },
   {
     key: 'pegel',

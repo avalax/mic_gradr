@@ -7,6 +7,10 @@
   "footer": "{id} · Version {version} · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.",
   "status": {
     "noMeasurement": "Keine Messung",
-    "peak": "Spitze {value} dBFS · {verdict}"
+    "peak": "Spitze {value} dBFS · {verdict}",
+    "lower": "Regler um etwa {value} dB senken",
+    "raise": "Regler um etwa {value} dB erhöhen",
+    "lowerAtLeast": "Regler um mindestens {value} dB senken",
+    "adjusted": "Aussteuerung abgeschlossen"
   }
 }

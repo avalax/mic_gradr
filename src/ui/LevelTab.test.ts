@@ -37,5 +37,34 @@ describe('LevelTab', () => {
     expect(wrapper.get('[data-testid="mean-value"]').text()).toBe('−19,0 dBFS');
     expect(wrapper.find('[data-testid="level-history"]').exists()).toBe(true);
     expect(wrapper.get('[data-value="heldPeak"]').text()).toBe('−8,0 dBFS');
+    expect(wrapper.get('[data-testid="stage-hint"]').text()).toBe(
+      'Sprich in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.',
+    );
+    expect(wrapper.find('[data-testid="advice"]').exists()).toBe(false);
+  });
+
+  it('names what is wrong under the meter', async () => {
+    const wrapper = mount(LevelTab);
+    await useMicrophoneStore().start();
+    tap.speak(3, -23, -35);
+    await flushPromises();
+    expect(wrapper.get('[data-testid="advice"]').text()).toContain(
+      'Die Spitzen liegen 11,0 dB unter dem Zielbereich.',
+    );
+  });
+
+  it('names the signal-to-noise ratio when the noise is too high', async () => {
+    const wrapper = mount(LevelTab);
+    await useMicrophoneStore().start();
+    for (let syllable = 0; syllable < 15; syllable += 1) {
+      tap.feed(0.14, -8, -20);
+      tap.feed(0.06, -30, -32);
+    }
+    await flushPromises();
+    expect(wrapper.get('[data-testid="verdict"]').text()).toBe('Rauschabstand zu gering');
+    expect(wrapper.get('[data-testid="peak-value"]').text()).toMatch(/^\d+ dB$/);
+    expect(wrapper.get('[data-testid="advice"]').text()).toContain(
+      'Grundrauschen aber bei −32 dBFS',
+    );
   });
 });

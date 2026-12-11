@@ -1,7 +1,99 @@
 {
   "intro": {
-    "purpose": "Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert. Für Sprache liegen die Spitzen im Zielbereich zwischen −12 und −6 dBFS.",
-    "howTo": "Sprich in üblicher Lautstärke und im üblichen Abstand zum Mikrofon. Die Anzeige folgt jeder Änderung sofort."
+    "choose": "Wähle, wo die Eingangslautstärke eingestellt wird, und lies den Text vor. Die Anzeige nennt, in welche Richtung der Regler zu ändern ist, und folgt der Änderung sofort.",
+    "finish": "Ändere den Regler, bis das Urteil „Pegel im Zielbereich“ lautet. Damit ist die Aussteuerung abgeschlossen."
   },
-  "privacy": "Der Ton verlässt den Browser nicht."
+  "sample": {
+    "title": "Text zum Einspielen",
+    "text": "Einst stritten sich Nordwind und Sonne, wer von ihnen beiden wohl der Stärkere wäre, als ein Wanderer, der in einen warmen Mantel gehüllt war, des Weges daherkam."
+  },
+  "hint": "Lies den Text zum Einspielen in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.",
+  "placeholder": "Für die Aussteuerung ist der Zugriff auf das Mikrofon erforderlich.",
+  "privacy": "Der Ton verlässt den Browser nicht.",
+  "place": {
+    "question": "Wo wird die Eingangslautstärke eingestellt?",
+    "os": {
+      "label": "Im Betriebssystem",
+      "detail": "Regler in den Soundeinstellungen",
+      "hint": "Eingebautes Mikrofon, Headset, USB-Mikrofon ohne eigenen Regler"
+    },
+    "device": {
+      "label": "Am Audiointerface oder Mikrofon",
+      "detail": "Drehregler am Gerät",
+      "hint": "Die Eingangslautstärke des Betriebssystems bleibt unverändert."
+    }
+  },
+  "steps": {
+    "band": "Ablauf",
+    "place": "Ort des Reglers wählen",
+    "read": "Text vorlesen",
+    "noSpeech": "noch keine Sprache",
+    "peak": "Spitze {value} dBFS",
+    "change": "Regler ändern",
+    "untilTarget": "bis der Pegel im Zielbereich liegt"
+  },
+  "instruction": {
+    "openSettings": "Soundeinstellungen öffnen",
+    "os": {
+      "noSignal": {
+        "title": "Stummschaltung prüfen",
+        "text": "Das Mikrofon liefert Stille. Prüfe, ob es am Gerät oder im Betriebssystem stummgeschaltet ist und ob der Regler über 0 steht."
+      },
+      "tooLow": {
+        "title": "Regler im Betriebssystem erhöhen",
+        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Steht der Regler bereits auf 100, verringere den Abstand zum Mikrofon."
+      },
+      "tooHigh": {
+        "title": "Regler im Betriebssystem senken",
+        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter."
+      },
+      "clipping": {
+        "title": "Regler im Betriebssystem deutlich senken",
+        "text": "{clips}: Das Signal ist abgeschnitten. Senke um mindestens {value} dB."
+      }
+    },
+    "device": {
+      "noSignal": {
+        "title": "Anschluss und Regler prüfen",
+        "text": "Das Mikrofon liefert Stille. Prüfe das Kabel, die Stummschaltung am Gerät und, bei einem Kondensatormikrofon, die Phantomspeisung (48 V)."
+      },
+      "tooLow": {
+        "title": "Regler am Gerät aufdrehen",
+        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Reicht der Regler nicht aus, verringere den Abstand zum Mikrofon. Die Eingangslautstärke des Betriebssystems bleibt unverändert."
+      },
+      "tooHigh": {
+        "title": "Regler am Gerät zurückdrehen",
+        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter. Die Eingangslautstärke des Betriebssystems bleibt unverändert."
+      },
+      "clipping": {
+        "title": "Regler am Gerät deutlich zurückdrehen",
+        "text": "{clips}: Das Signal ist abgeschnitten, bevor es den Rechner erreicht. Der Regler des Betriebssystems behebt das nicht."
+      }
+    },
+    "holding": {
+      "title": "Keine Änderung erforderlich",
+      "text": "Sprich weiter. Bleiben die Spitzen {seconds} s lang im Zielbereich, ist die Aussteuerung abgeschlossen."
+    },
+    "adjusted": {
+      "title": "Aussteuerung abgeschlossen",
+      "text": "Keine Änderung erforderlich. Reserve bis 0 dBFS: {value} dB."
+    }
+  },
+  "help": {
+    "title": "Wo der Regler des Betriebssystems liegt",
+    "systems": "Betriebssystem",
+    "device": "Eingestellt wird am Drehregler des Geräts, meist mit „Gain“ beschriftet. Der Regler des Betriebssystems bleibt unverändert; wo er liegt, steht hier zur Kontrolle.",
+    "names": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "paths": {
+      "windows": "Einstellungen › System › Sound › Eingabe › Mikrofon wählen › Eingabelautstärke.",
+      "macos": "Systemeinstellungen › Ton › Eingabe › Mikrofon wählen › Eingangslautstärke.",
+      "linux": "Einstellungen › Audio › Eingabe › Mikrofon wählen › Lautstärke (GNOME); sonst in der Lautstärkeregelung des Desktops unter „Eingabegeräte“."
+    },
+    "noAccess": "Ein Browser kann diesen Regler weder lesen noch ändern.",
+    "conference": "Konferenzprogramme können den Regler selbsttätig verstellen. Ändert sich der Pegel ohne Zutun, schalte dort die automatische Anpassung des Mikrofons ab."
+  }
 }

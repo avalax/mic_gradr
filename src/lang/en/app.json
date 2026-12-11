@@ -7,6 +7,10 @@
   "footer": "{id} · version {version} · Shows whether a microphone is set to the right level.",
   "status": {
     "noMeasurement": "No measurement",
-    "peak": "Peak {value} dBFS · {verdict}"
+    "peak": "Peak {value} dBFS · {verdict}",
+    "lower": "Lower the control by about {value} dB",
+    "raise": "Raise the control by about {value} dB",
+    "lowerAtLeast": "Lower the control by at least {value} dB",
+    "adjusted": "Level adjusted"
   }
 }
