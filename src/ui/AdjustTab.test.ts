@@ -7,8 +7,10 @@ import { useAdjustStore } from '../adjust/adjust-store';
 import { useRoundStore } from '../adjust/round-store';
 import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from '../microphone/microphone-store';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
+import { fakeSoundOutput } from '../test-support/fake-sound';
 
 import AdjustTab from './AdjustTab.vue';
+import { setSoundOutput } from './playback';
 
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/158.0';
 
@@ -20,6 +22,7 @@ describe('AdjustTab', () => {
 
   let microphone: ReturnType<typeof fakeMicrophone>;
   let tap: ReturnType<typeof fakeTap>;
+  let sound: ReturnType<typeof fakeSoundOutput>;
 
   beforeEach(() => {
     localStorage.clear();
@@ -28,6 +31,8 @@ describe('AdjustTab', () => {
     tap = fakeTap();
     setMicrophoneApi(microphone.api);
     setLevelTap(tap.open);
+    sound = fakeSoundOutput();
+    setSoundOutput(sound.play);
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(WINDOWS);
   });
 
@@ -195,6 +200,70 @@ describe('AdjustTab', () => {
     await wrapper.get('[data-testid="goto-pegel"]').trigger('click');
     await wrapper.get('[data-testid="goto-profile"]').trigger('click');
     expect(wrapper.emitted('goto')).toEqual([['pegel'], ['profil']]);
+  });
+
+  it('plays a recording of the result, one at a time, its bar following the sound', async () => {
+    const wrapper = await live();
+    await round(wrapper, -20, -9, -4.5);
+    const play = (loudness: string) =>
+      wrapper.get(`[data-testid="row-${loudness}"] [data-testid="row-play"]`);
+    // The width of the bar of a row, in percent of the scale.
+    const fill = (loudness: string) => {
+      const style = wrapper
+        .get(`[data-testid="row-${loudness}"] [data-testid="row-fill"]`)
+        .attributes('style');
+      return Number(/width: ([\d.]+)%/.exec(style ?? '')?.[1]);
+    };
+    expect(play('usual').attributes('aria-label')).toBe('Aufnahme „normal“ abspielen');
+    expect(fill('usual')).toBeCloseTo(85, 3);
+    await play('usual').trigger('click');
+    expect(sound.state.played[0]?.samples).toHaveLength(240_000);
+    expect(play('usual').attributes('aria-label')).toBe('Aufnahme „normal“ anhalten');
+    expect(play('usual').classes()).toContain('bg-zinc-800');
+    // The bar shows the level of the sound that plays: nothing at the start, then the syllables.
+    expect(fill('usual')).toBe(0);
+    const usual = sound.state.events;
+    usual?.frame(1);
+    await flushPromises();
+    expect(fill('usual')).toBeCloseTo(85, 3);
+    // Another recording stops the first; a frame of the first then changes nothing.
+    await play('quiet').trigger('click');
+    await flushPromises();
+    expect(sound.state.stopped).toBe(1);
+    expect(play('usual').attributes('aria-label')).toBe('Aufnahme „normal“ abspielen');
+    usual?.frame(2);
+    await flushPromises();
+    expect(fill('quiet')).toBe(0);
+    // The same one again stops it; a recording that ends gives its button back.
+    await play('quiet').trigger('click');
+    await flushPromises();
+    expect(sound.state.stopped).toBe(2);
+    expect(play('quiet').attributes('aria-label')).toBe('Aufnahme „leise“ abspielen');
+    await play('loud').trigger('click');
+    sound.state.events?.ended();
+    await flushPromises();
+    expect(play('loud').attributes('aria-label')).toBe('Aufnahme „laut“ abspielen');
+    // Leaving the result stops what plays.
+    await play('loud').trigger('click');
+    await wrapper.get('[data-testid="round-again"]').trigger('click');
+    await flushPromises();
+    expect(sound.state.stopped).toBe(3);
+  });
+
+  it('plays a recorded tile, and nothing while a recording runs', async () => {
+    const wrapper = await live();
+    expect(wrapper.find('[data-testid="play-quiet"]').exists()).toBe(false);
+    await recordAt(wrapper, 'quiet', -20);
+    const play = wrapper.get('[data-testid="play-quiet"]');
+    expect(play.attributes('aria-label')).toBe('Aufnahme „leise“ abspielen');
+    await play.trigger('click');
+    expect(sound.state.played).toHaveLength(1);
+    expect(play.attributes('aria-label')).toBe('Aufnahme „leise“ anhalten');
+    await wrapper.get('[data-testid="record-usual"]').trigger('click');
+    await flushPromises();
+    expect(sound.state.stopped).toBe(1);
+    expect(play.attributes('aria-label')).toBe('Aufnahme „leise“ abspielen');
+    expect(play.attributes('disabled')).toBeDefined();
   });
 
   it('records one loudness anew from the result', async () => {

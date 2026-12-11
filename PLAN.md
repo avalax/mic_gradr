@@ -17,8 +17,8 @@ level right before it counts. The sound never leaves the browser.
 The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html); they are the
 specification until the tabs are built. The tab "Aussteuern" is being rebuilt as a loop of
 recordings and results, planned step by step in
-[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md); the rounds are built,
-playing the recordings and the estimated position of the control ("Richtwert") follow.
+[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md); the rounds and playing the
+recordings are built, the estimated position of the control ("Richtwert") follows.
 
 ## 2. User interface
 
@@ -53,14 +53,24 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
     and the read words marked in the colour of the level at the moment they were read. Below it
     three tiles (`TakeTiles.vue`), a radio group with a column each on a shared dB axis: the chosen
     tile follows the microphone live with the held speech peak of the meter, a recorded one shows
-    its peak; the head names the state, ● records and ■ aborts. A silent or processed signal is
-    named under the tiles with the advice of "Check level".
+    its peak; the head names the state, ● records and ■ aborts, ▷ plays a recorded one. A silent or
+    processed signal is named under the tiles with the advice of "Check level".
   - **Result** (`ResultView.vue`): the verdict of the round with the usual peak, the instruction
     that names the control, the direction and the change in dB (`round-view.ts`), on Windows with
     the link to the sound settings (`ms-settings:sound`, the only system that offers a web page such
-    an address), and one row per recording with its peak against its own range and its judgment.
-    "Record again" starts the next round; a recording read too loud or too quiet is recorded anew on
-    its own. A completed adjustment links to "Check level" and to the profile.
+    an address), and one row per recording with ▷, its peak against its own range and its
+    judgment; while a recording plays, its bar follows the sound. "Record again" starts the next
+    round; a recording read too loud or too quiet is recorded anew on its own. A completed
+    adjustment links to "Check level" and to the profile.
+
+  **Playing** (`playback.ts`, `src/microphone/sound-output.ts`): a recording plays once through an
+  audio context of its own, which closes at the end, so that the measurement goes on undisturbed.
+  One plays at a time: another one stops it, its button again stops it, and leaving the view stops
+  it, so that no sound plays without its button. While it plays its button is filled and shows ■.
+  The bar follows the peak of the 85 ms before the moment played, the span of a level of the meter
+  (`peakAt`). While a recording runs, nothing plays and the play buttons rest, so that the
+  loudspeaker does not reach the microphone; the mockups showed the button there, the rest is an
+  addition of the app.
 
   Every fill of the tab (column, row, word mark) is green inside the range of its loudness, yellow
   above, gray below and red when clipped; range edges are dashed in the colour of the text. Beside
@@ -238,5 +248,5 @@ profile, without a name, a list or a way to delete it.
   input. Saving needs a profile. There is no message after saving; a failure floats at the bottom of
   the page (`ProjectStatus.vue`) with the reason in the words of the app (`file-problem.ts`), and
   what the browser threw goes to the console. The checkbox for the sound recording is preset and
-  not kept beyond the page, as the checkboxes of cam_gradr. Playing the recordings follows in step 4
-  of the plan.
+  not kept beyond the page, as the checkboxes of cam_gradr. The tab "Profile" does not play the
+  recordings; the mockups show no player there.

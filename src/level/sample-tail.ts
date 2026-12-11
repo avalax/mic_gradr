@@ -1,3 +1,5 @@
+import { measureSamples, toDecibels } from './decibel';
+
 // The newest samples of a measurement, at most a fixed number of seconds: the source of the sound
 // recording. Pure logic; the samples go into a ring, so that each block costs only its own length.
 
@@ -5,6 +7,17 @@
 export interface Recording {
   sampleRate: number;
   samples: Float32Array;
+}
+
+// The time a level of the meter spans: the 4096 samples of the analyser at 48 kHz.
+const LEVEL_SPAN_SECONDS = 0.085;
+
+// The peak of a recording in the span before the given second, in dBFS, as the meter would have read
+// it there: the level of a recording while it plays.
+export function peakAt(recording: Recording, seconds: number): number {
+  const end = Math.round(seconds * recording.sampleRate);
+  const start = Math.max(0, end - Math.round(LEVEL_SPAN_SECONDS * recording.sampleRate));
+  return toDecibels(measureSamples(recording.samples.subarray(start, end)).peak);
 }
 
 export interface SampleTail {

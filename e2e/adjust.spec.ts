@@ -5,7 +5,7 @@ import { expect, test } from './support/fixtures';
 // set to the right level". The ranges, the verdict of a round and the states of the store are
 // covered by the unit tests; here counts what only a real browser does: the audio of a stream
 // reaches the meter, a recording ends after its seconds of audio time, a round leads to its result
-// and the next round to the completion.
+// and the next round to the completion, and a recording plays to its end.
 
 test.describe('Adjust level', () => {
   test('Rounds of three recordings lead to the result and, with the control changed, to the completion', async ({
@@ -53,6 +53,13 @@ test.describe('Adjust level', () => {
     await app.record('loud');
     await expect(app.instruction).toHaveText('Aussteuerung abgeschlossen');
     await expect(app.tab('Aussteuern')).toContainText('Aussteuerung abgeschlossen');
+
+    // A recording plays through the loudspeaker of the browser and gives its button back at its end.
+    const play = app.page.getByRole('button', { name: 'Aufnahme „normal“ abspielen' });
+    await play.click();
+    const stop = app.page.getByRole('button', { name: 'Aufnahme „normal“ anhalten' });
+    await expect(stop).toBeVisible();
+    await expect(play).toBeVisible();
 
     // The tab "Prüfen" shows the same measurement with all its values; usual speech lies in the
     // target range.

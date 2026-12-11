@@ -28,10 +28,11 @@ in a project file you save.
    the read words are marked: green inside the range of that loudness, yellow above, gray below,
    red when clipped.
 4. **Read the result:** each recording against its own range, the verdict of the round and which
-   control to change, in which direction and by about how much. Change the control and choose
-   "Record again" for the next round; a recording read too loud or too quiet is recorded anew on
-   its own. When all three lie in their ranges, the tab reads "Level adjusted". If you like, note
-   the position of the control ("47", "knob at 2 o'clock").
+   control to change, in which direction and by about how much; ▷ plays a recording, as do the
+   tiles of the recorded ones. Change the control and choose "Record again" for the next round; a
+   recording read too loud or too quiet is recorded anew on its own. When all three lie in their
+   ranges, the tab reads "Level adjusted". If you like, note the position of the control ("47",
+   "knob at 2 o'clock").
 5. The tab **"Check level"** is where the finished adjustment is tested: speak freely and read all
    measured values, the held peak, the mean, the noise floor, the signal-to-noise ratio, the
    clippings and the headroom to 0 dBFS.
