@@ -56,9 +56,12 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   values".
 
 Both share the stage (`LevelStage.vue`: band, placeholder, error, the hint over the bottom edge
-while measuring) and the verdict line (`VerdictLine.vue`, with the signal-to-noise ratio instead of
-the peak when that is too low). The tab "Profile" with the project follows. The IndexedDB of the
-starter (`src/storage/`) stays for it; nothing uses it yet.
+while measuring). Before the measurement and after an error the placeholder only names what is
+missing; the measurement starts with the switch in the header alone, the one colored main action of
+the view. A second button "Start measurement" on the stage, green or outlined, was mocked and
+dropped by the user. They share the verdict line (`VerdictLine.vue`, with the signal-to-noise
+ratio instead of the peak when that is too low). The tab "Profile" with the project follows. The
+IndexedDB of the starter (`src/storage/`) stays for it; nothing uses it yet.
 
 **Adjusted:** the level counts as adjusted once the verdict stayed "in the target range" for 10 s of
 audio time without a break (`ADJUSTED_AFTER_SECONDS`, counted per block in the microphone store).
