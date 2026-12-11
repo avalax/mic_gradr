@@ -5,26 +5,38 @@ import { judgeRound, LOUDNESSES } from '../level/round';
 import type { Loudness, RoundResult, Take, Takes } from '../level/round';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
+import { useAdjustStore } from './adjust-store';
+import { estimateOf } from './estimate';
+import type { Estimate, RoundNote } from './estimate';
+
 // The tab "Adjust level" either records or shows the result of a round.
 export type RoundStep = 'recording' | 'result';
 
-// The round as its result shows it: the three recordings and their judgment.
+// The round as its result shows it: the three recordings and their judgment, the position of the
+// control noted with it and, for the control of the operating system, the estimate of the position.
 export interface ShownRound {
   takes: Takes;
   result: RoundResult;
+  position: string;
+  estimate: Estimate | null;
 }
 
-// A round whose three recordings all lie in their ranges: the profile takes it.
+// A round whose three recordings all lie in their ranges, with the position noted with it: the
+// profile takes it.
 export interface Completion {
   round: number;
   takes: Takes;
+  position: string;
 }
 
 // The rounds of the tab "Adjust level": the same text recorded quiet, usual and loud, then the result,
 // then the next round, until the level lies in the target range. A recording lasts as long as the
-// settings say, in audio time of the running measurement.
+// settings say, in audio time of the running measurement. When the result of a round appears, the
+// position of the control the user entered is noted with it; afterwards the field belongs to the
+// next round.
 export const useRoundStore = defineStore('round', () => {
   const microphone = useMicrophoneStore();
+  const adjust = useAdjustStore();
   const round = ref(1);
   const step = ref<RoundStep>('recording');
   const takes = shallowRef<Partial<Record<Loudness, Take>>>({});
@@ -36,6 +48,10 @@ export const useRoundStore = defineStore('round', () => {
   const silent = ref<Loudness | null>(null);
   // The round that completed the adjustment last; null before one did.
   const completedRound = ref<number | null>(null);
+  // The rounds with a result, each with its position and its usual peak; the newest one last.
+  const notes = shallowRef<RoundNote[]>([]);
+  // The position noted with the round whose result appeared last.
+  const noted = ref('');
   const listeners: ((completion: Completion) => void)[] = [];
 
   // How far the running recording is, from 0 to 1.
@@ -56,9 +72,15 @@ export const useRoundStore = defineStore('round', () => {
   // while the tab records, also while one loudness is recorded anew.
   const shown = computed<ShownRound | null>(() => {
     const all = complete.value;
-    return all !== null && step.value === 'result'
-      ? { takes: all, result: judgeRound(all, microphone.target) }
-      : null;
+    if (all === null || step.value !== 'result') {
+      return null;
+    }
+    const result = judgeRound(all, microphone.target);
+    const estimate =
+      adjust.gainPlace === 'os'
+        ? estimateOf(notes.value, microphone.target.peak, result.change)
+        : null;
+    return { takes: all, result, position: noted.value, estimate };
   });
 
   function clear(): void {
@@ -100,10 +122,15 @@ export const useRoundStore = defineStore('round', () => {
     }
     step.value = 'result';
     const all = takes.value as Takes;
+    noted.value = adjust.controlPosition.trim();
+    notes.value = [
+      ...notes.value.filter((note) => note.round !== round.value),
+      { round: round.value, position: noted.value, peak: all.usual.peak },
+    ];
     if (judgeRound(all, microphone.target).verdict === 'inTarget') {
       completedRound.value = round.value;
       for (const listener of listeners) {
-        listener({ round: round.value, takes: all });
+        listener({ round: round.value, takes: all, position: noted.value });
       }
     }
   }
@@ -168,6 +195,7 @@ export const useRoundStore = defineStore('round', () => {
       }
       if (measured !== null && deviceId !== measured) {
         round.value = 1;
+        notes.value = [];
         clear();
       }
       measured = deviceId;
@@ -185,6 +213,7 @@ export const useRoundStore = defineStore('round', () => {
     complete,
     shown,
     completedRound,
+    notes,
     record,
     abort,
     choose,

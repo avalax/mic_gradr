@@ -28,9 +28,12 @@
     "recordDetail": "leise, normal, laut, je {seconds} s",
     "result": "Ergebnis",
     "untilTarget": "bis der Pegel im Zielbereich liegt",
-    "position": "Stellung des Reglers (freiwillig)",
-    "positionNote": "Mit dem Abschluss entsteht das {profile}; es übernimmt diese Angabe.",
-    "profileLink": "Profil"
+    "position": "Stellung des Reglers",
+    "positionOs": "Skala 0 bis 100. Ab zwei Runden, deren Stellungen mindestens {apart} auseinanderliegen, nennt das Ergebnis einen Richtwert.",
+    "positionDevice": "Wird mit jeder Runde vermerkt und steht im Profil.",
+    "notes": "Runden",
+    "note": "Runde {round}: {position}",
+    "notePeak": "normal {value} dBFS"
   },
   "band": {
     "recording": "Aufnahme · Runde {round} · {device}",
@@ -108,7 +111,7 @@
       },
       "lower": "Um etwa {value} dB. Normal liegt dann im Zielbereich, laut unter {limit} dBFS. Nimm danach erneut auf.",
       "raise": "Um etwa {value} dB, bis normal im Zielbereich liegt. Laut bleibt dann unter {limit} dBFS. Nimm danach erneut auf.",
-      "clipping": "{clips} beim Aufnehmen: Das Signal ist abgeschnitten. Senke um mindestens {value} dB und nimm erneut auf.",
+      "clipping": "{clips} beim Aufnehmen: Das Signal ist abgeschnitten. Senke um mindestens {value} dB, trage die neue Stellung ein und nimm erneut auf.",
       "deviceNote": "Die Eingangslautstärke des Betriebssystems bleibt unverändert.",
       "spreadTitle": "Laut etwas leiser lesen",
       "spread": "Normal und laut liegen zu weit auseinander, um beide in ihren Bereich zu bringen. Lies laut etwas leiser und nimm erneut auf.",
@@ -120,7 +123,11 @@
       "doneTitle": "Aussteuerung abgeschlossen",
       "done": "Keine Änderung erforderlich. Das Profil hält die drei Aufnahmen fest. Testen lässt sie sich mit freiem Sprechen im Reiter {check}.",
       "checkLink": "Prüfen",
-      "toProfile": "Zum Profil"
+      "toProfile": "Zum Profil",
+      "lowerTo": "Um etwa {value} dB, auf Stellung etwa {position}. Normal liegt dann im Zielbereich, laut unter {limit} dBFS. Nimm danach erneut auf.",
+      "raiseTo": "Um etwa {value} dB, auf Stellung etwa {position}. Normal liegt dann im Zielbereich, laut bleibt unter {limit} dBFS. Nimm danach erneut auf.",
+      "tooClose": "Um etwa {value} dB. Für einen Richtwert liegen die Stellungen {other} und {position} zu nah beieinander; ändere den Regler um mindestens {apart}.",
+      "donePosition": "Keine Änderung erforderlich. Das Profil hält die Stellung {position} und die drei Aufnahmen fest. Testen lässt sie sich mit freiem Sprechen im Reiter {check}."
     },
     "clips": {
       "one": "1 Übersteuerung",
@@ -150,5 +157,12 @@
   "play": {
     "start": "Aufnahme „{loudness}“ abspielen",
     "stop": "Aufnahme „{loudness}“ anhalten"
+  },
+  "estimate": {
+    "mark": "Richtwert {estimate}",
+    "scale": "Regler von 0 bis 100, eingetragene Stellung {position}",
+    "scaleEstimate": "Regler von 0 bis 100, eingetragene Stellung {position}, Richtwert {estimate}, Zielbereich bei Stellung {from} bis {to}",
+    "title": "Richtwert: Stellung etwa {estimate}.",
+    "range": "Stellungen von etwa {from} bis {to} führen voraussichtlich in den Zielbereich."
   }
 }

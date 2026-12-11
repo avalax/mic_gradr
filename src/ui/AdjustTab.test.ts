@@ -277,16 +277,54 @@ describe('AdjustTab', () => {
     expect(useRoundStore().round).toBe(1);
   });
 
-  it('takes the position of the control for the profile and leads to it', async () => {
-    const wrapper = mount(AdjustTab);
-    const field = wrapper.get('[data-testid="control-position"]');
-    await field.setValue('Regler auf 2 Uhr');
-    expect(useAdjustStore().controlPosition).toBe('Regler auf 2 Uhr');
+  it('notes the position of the control with each round and estimates it from two rounds', async () => {
+    const wrapper = await live();
+    const field = () => wrapper.get('[data-testid="control-position"]');
+    const notes = () => wrapper.get('[data-testid="round-notes"]').text();
+    expect(field().attributes('type')).toBe('number');
     expect(wrapper.get('[data-testid="adjust-steps"]').text()).toContain(
-      'Mit dem Abschluss entsteht das Profil; es übernimmt diese Angabe.',
+      'Skala 0 bis 100. Ab zwei Runden, deren Stellungen mindestens 10 auseinanderliegen',
     );
-    await wrapper.get('[data-testid="goto-profile-note"]').trigger('click');
-    expect(wrapper.emitted('goto')).toEqual([['profil']]);
+    expect(wrapper.find('[data-testid="round-notes"]').exists()).toBe(false);
+    await field().setValue('100');
+    expect(useAdjustStore().controlPosition).toBe('100');
+    await round(wrapper, -14, -1, -0.5);
+    expect(notes()).toBe('Runde 1: 100normal −1,0 dBFS');
+    expect(wrapper.find('[data-testid="position-scale"]').exists()).toBe(false);
+    // The field now belongs to the next round.
+    await field().setValue('80');
+    expect(notes()).toContain('Runde 1: 100');
+    await wrapper.get('[data-testid="round-again"]').trigger('click');
+    await round(wrapper, -17, -4, -1.2);
+    expect(notes()).toBe('Runde 1: 100normal −1,0 dBFSRunde 2: 80normal −4,0 dBFS');
+    expect(wrapper.get('[data-testid="instruction"] p').text()).toContain(
+      'Um etwa 5 dB, auf Stellung etwa 47.',
+    );
+    expect(wrapper.get('[data-testid="estimate-mark"]').text()).toBe('Richtwert 47');
+    expect(wrapper.get('[data-testid="estimate-text"]').text()).toBe(
+      'Richtwert: Stellung etwa 47. Stellungen von etwa 27 bis 67 führen voraussichtlich in den Zielbereich.',
+    );
+    // A knob on the device takes free text and gives no estimate.
+    await wrapper.get('[data-testid="gain-place"] [role="radio"]:last-child').trigger('click');
+    expect(field().attributes('type')).toBe('text');
+    expect(wrapper.get('[data-testid="adjust-steps"]').text()).toContain(
+      'Wird mit jeder Runde vermerkt und steht im Profil.',
+    );
+    expect(wrapper.find('[data-testid="position-scale"]').exists()).toBe(false);
+    await field().setValue('1 Uhr');
+    expect(useAdjustStore().controlPosition).toBe('1 Uhr');
+  });
+
+  it('names a round without a position, and the position the profile keeps', async () => {
+    const wrapper = await live();
+    await round(wrapper, -14, -2, -1);
+    expect(wrapper.get('[data-testid="round-notes"]').text()).toBe('Runde 1: –normal −2,0 dBFS');
+    await wrapper.get('[data-testid="control-position"]').setValue('47');
+    await wrapper.get('[data-testid="round-again"]').trigger('click');
+    await round(wrapper, -20, -9, -4.5);
+    expect(wrapper.get('[data-testid="instruction"] p').text()).toContain(
+      'Das Profil hält die Stellung 47 und die drei Aufnahmen fest.',
+    );
   });
 
   it('names a processed signal below the tiles', async () => {

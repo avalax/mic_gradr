@@ -88,14 +88,9 @@ const places = computed(() =>
       <div class="grid min-w-0 grid-cols-[minmax(0,1fr)_14rem] items-stretch gap-x-3">
         <LevelStage :hint="hint" :placeholder="t('adjust.placeholder')" :live-band="band">
           <RecordingView v-if="shown === null" />
-          <ResultView
-            v-else
-            :takes="shown.takes"
-            :result="shown.result"
-            @goto="$emit('goto', $event)"
-          />
+          <ResultView v-else :round="shown" @goto="$emit('goto', $event)" />
         </LevelStage>
-        <AdjustSteps @goto="$emit('goto', 'profil')" />
+        <AdjustSteps />
       </div>
     </div>
   </section>

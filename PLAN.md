@@ -17,8 +17,8 @@ level right before it counts. The sound never leaves the browser.
 The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html); they are the
 specification until the tabs are built. The tab "Aussteuern" is being rebuilt as a loop of
 recordings and results, planned step by step in
-[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md); the rounds and playing the
-recordings are built, the estimated position of the control ("Richtwert") follows.
+[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md); the rounds, playing the
+recordings and the estimated position of the control ("Richtwert") are built.
 
 ## 2. User interface
 
@@ -74,8 +74,10 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
 
   Every fill of the tab (column, row, word mark) is green inside the range of its loudness, yellow
   above, gray below and red when clipped; range edges are dashed in the colour of the text. Beside
-  the stage the side column "Steps" marks what is done and takes the position of the control,
-  which the user may note for the profile (free text, kept as long as the page). The text column
+  the stage the side column "Steps" marks what is done and takes the position of the control: a
+  number from 0 to 100 for the operating system, free text for a knob on the device (kept as long
+  as the page). Below the field it lists the rounds so far, each with its position and its usual
+  peak. The text column
   says how the tab goes and where the control of the operating system lies, with the system of the
   browser chosen first (`operating-system.ts`, after the user agent).
 
@@ -108,6 +110,19 @@ ranges completes the adjustment: the tab reads "Level adjusted", and the profile
 (section 6); the next completion replaces it. Stopping the measurement aborts a running recording;
 another microphone starts again with round 1. Under its name the tab names the round while it
 records and the change at the control after it ("Lower the control by about 6 dB").
+
+**Position and estimate** (`src/adjust/estimate.ts`): when the result of a round appears, the
+position in the field is noted with the round; afterwards the field belongs to the next round, since
+the instruction asks to change the control and enter the new position before recording again. For
+the control of the operating system the result estimates the position from the newest round and the
+newest earlier one at least 10 positions away, assuming that the control is linear in dB between
+them: the position the recommended change leads to ("Richtwert") and the positions that put the
+usual peak into the target range, drawn on the scale of the control (`PositionScale.vue`) under the
+instruction, which names the position too. Two positions closer than 10 are named instead. There is
+no estimate after a clipped round (its peak hides the real level), where the level did not rise with
+the position, or where the change leads off the scale; a knob on the device has no scale. The
+entered position is written on the scale unless it lies within 10 of an end, where it would crowd
+the 0 or the 100 (as in the mockup, which leaves out 95).
 
 ## 4. Level measurement
 
@@ -223,7 +238,7 @@ profile, without a name, a list or a way to delete it.
 
 - **Profile** (`profile-store.ts`): made when a round completes the adjustment (the round store
   tells it): the name of the microphone, the place of the control, the speech peak, the mean and
-  the signal-to-noise ratio of the usual recording, the noted position of the control, the time and
+  the signal-to-noise ratio of the usual recording, the position noted with the round, the time and
   the three recordings of the round. Pauses of digital silence
   give an infinite signal-to-noise ratio, which no JSON file can hold; the profile keeps it as not
   measured. It is kept in the IndexedDB of the

@@ -6,6 +6,7 @@ import { nextTick } from 'vue';
 import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from '../microphone/microphone-store';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 
+import { useAdjustStore } from './adjust-store';
 import { useRoundStore } from './round-store';
 import type { Completion } from './round-store';
 
@@ -129,14 +130,46 @@ describe('useRoundStore', () => {
     expect(rounds.recording).toBeNull();
   });
 
+  it('notes the position when the result of a round appears, once per round', async () => {
+    const { rounds } = await live();
+    const adjust = useAdjustStore();
+    adjust.noteControlPosition(' 100 ');
+    recordAt(-10);
+    recordAt(-2);
+    recordAt(-1);
+    expect(rounds.notes).toMatchObject([{ round: 1, position: '100' }]);
+    expect(rounds.notes[0]?.peak).toBeCloseTo(-2, 6);
+    // A recording made anew notes the round again, with the position entered by then.
+    adjust.noteControlPosition('90');
+    rounds.retake('quiet');
+    recordAt(-14);
+    expect(rounds.notes).toMatchObject([{ round: 1, position: '90' }]);
+    expect(rounds.shown?.position).toBe('90');
+    rounds.again();
+    adjust.noteControlPosition('70');
+    recordAt(-17);
+    recordAt(-5);
+    recordAt(-1.5);
+    expect(rounds.notes.map((note) => note.position)).toEqual(['90', '70']);
+    // 20 steps lowered the peak by 3 dB; the estimate is for the control of the operating system.
+    expect(rounds.shown?.estimate).toMatchObject({ kind: 'estimate', position: 70 });
+    adjust.chooseGainPlace('device');
+    expect(rounds.shown?.estimate).toBeNull();
+  });
+
   it('starts again with round 1 for another microphone, not for the same one', async () => {
     const { rounds, microphone } = await live();
+    recordAt(-20);
+    recordAt(-9);
+    recordAt(-4.5);
+    rounds.again();
     recordAt(-20);
     microphone.stop();
     await microphone.start();
     expect(rounds.takes.quiet).toBeDefined();
     await microphone.selectDevice('array');
     expect(rounds.takes.quiet).toBeUndefined();
+    expect(rounds.notes).toEqual([]);
     expect(rounds.round).toBe(1);
   });
 });

@@ -2,7 +2,7 @@
 import LineIcon from './LineIcon.vue';
 
 // The one icon button of the app (trash, camera, close): a line icon in the text color that inverts
-// on hover, and stays inverted while its action runs (`on`, a recording that plays). "md" fills the
+// on hover, and stays inverted while its action runs (`on`, while something plays). "md" fills the
 // image toolbar, "sm" fits the bars and messages. The title defaults to the label; everything else
 // (class, disabled, test id, click) goes to the button.
 withDefaults(defineProps<{ label: string; title?: string; size?: 'md' | 'sm'; on?: boolean }>(), {

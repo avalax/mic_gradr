@@ -117,9 +117,8 @@ describe('App', () => {
     const [adjust, , profile] = tabs(wrapper);
     expect(profile?.text()).toBe('ProfilProfil, Projekt');
     expect(profile?.find('[data-testid="status-gauge"]').exists()).toBe(false);
-    await wrapper.get('[data-testid="goto-profile-note"]').trigger('click');
+    await profile?.trigger('click');
     expect(profile?.attributes('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(profile?.element);
     expect(wrapper.find('[data-testid="profile-card"]').exists()).toBe(true);
     await wrapper.get('[data-testid="goto-adjust"]').trigger('click');
     expect(adjust?.attributes('aria-selected')).toBe('true');
