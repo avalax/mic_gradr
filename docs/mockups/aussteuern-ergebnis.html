@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mic_gradr – Aussteuern, Ergebnis</title>
+    <link rel="stylesheet" href="mockup.css" />
+    <link rel="stylesheet" href="mic.css" />
+    <script src="mockup.js" defer></script>
+    <script src="mic.js" defer></script>
+  </head>
+  <body>
+    <div class="mock-bar">
+      <strong>mic_gradr · Mockup: Reiter „Aussteuern“, Schritt 2: Ergebnis</strong>
+      <nav>
+        <a class="link" href="index.html">Übersicht</a>
+        <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>
+        <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
+        <a class="link" href="pegel.html">Prüfen</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Prüfen</a>
+        <a class="link" href="profil.html">Profil</a>
+        <a class="link" href="einstellungen.html">Einstellungen</a>
+      </nav>
+      <div class="chips" role="radiogroup" aria-label="Darstellung des Mockups">
+        <button class="chip" type="button" role="radio" data-theme-choice="system">System</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="light">Hell</button>
+        <button class="chip" type="button" role="radio" data-theme-choice="dark">Dunkel</button>
+      </div>
+    </div>
+
+    <main class="app">
+      <div>
+        <header class="app-header">
+          <h1 class="app-title">mic_gradr</h1>
+          <div class="tablist" role="tablist" aria-label="Bereiche">
+            <a class="tab" role="tab" aria-selected="true" href="aussteuern.html">
+              <span class="gauge warn" aria-hidden="true"
+                ><i class="on"></i><i class="on"></i><i></i><i></i
+              ></span>
+              <span
+                ><span>Aussteuern</span><small>Runde 2 · Regler um etwa 5 dB senken</small></span
+              >
+            </a>
+            <a class="tab" role="tab" aria-selected="false" href="pegel.html">
+              <span class="gauge warn" aria-hidden="true"
+                ><i class="on"></i><i class="on"></i><i></i><i></i
+              ></span>
+              <span><span>Prüfen</span><small>Spitze −4 dBFS · zu hoch</small></span>
+            </a>
+            <a class="tab" role="tab" aria-selected="false" href="profil.html">
+              <span><span>Profil</span><small>Profil, Projekt</small></span>
+            </a>
+          </div>
+          <div class="header-actions">
+            <button class="btn-stop" type="button">Messung beenden</button>
+            <div class="menu-root" data-settings></div>
+          </div>
+        </header>
+
+        <div class="frame">
+          <div class="tab-columns">
+            <aside>
+              <p class="text">
+                Wähle, wo die Eingangslautstärke eingestellt wird, und nimm den Text dreimal auf:
+                leise, normal und laut. Das Ergebnis nennt für jede Aufnahme den Pegel und, um wie
+                viel der Regler zu ändern ist.
+              </p>
+              <p class="text">
+                Ändere den Regler und nimm erneut auf, bis das Ergebnis „Pegel im Zielbereich“
+                lautet. Damit ist die Aussteuerung abgeschlossen und das Profil entsteht.
+              </p>
+              <div class="stack" style="gap: 8px" data-os-help="windows"></div>
+              <p class="small muted">
+                Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die drei Aufnahmen;
+                die der letzten Runde behält das Profil.
+              </p>
+            </aside>
+
+            <div class="work stack">
+              <div class="stack" style="gap: 6px">
+                <h2 class="h2">Wo wird die Eingangslautstärke eingestellt?</h2>
+                <div class="choice-cards two" role="radiogroup" aria-label="Ort des Reglers">
+                  <button
+                    class="choice-card"
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    data-gain-choice="os"
+                  >
+                    <span class="top"
+                      ><b>Im Betriebssystem</b
+                      ><span class="detail">Regler in den Soundeinstellungen</span></span
+                    >
+                    <span class="hint"
+                      >Eingebautes Mikrofon, Headset, USB-Mikrofon ohne eigenen Regler</span
+                    >
+                  </button>
+                  <button
+                    class="choice-card"
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-gain-choice="device"
+                  >
+                    <span class="top"
+                      ><b>Am Audiointerface oder Mikrofon</b
+                      ><span class="detail">Drehregler am Gerät</span></span
+                    >
+                    <span class="hint"
+                      >Die Eingangslautstärke des Betriebssystems bleibt unverändert.</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-row" style="--side-column: 15rem">
+                <div class="stage" data-result>
+                  <div class="band">
+                    <span>Ergebnis · Runde 2 · Mikrofon (USB Audio Device)</span>
+                  </div>
+                  <div class="stage-image mic">
+                    <div class="mic-stage">
+                      <div class="verdict warn">
+                        <b>Pegel zu hoch</b>
+                        <span class="value">−4,0 <small>dBFS normal</small></span>
+                      </div>
+                      <div class="todo" data-gain-show="os">
+                        <b>Regler im Betriebssystem senken</b>
+                        <p>
+                          Um etwa 5 dB, auf Stellung etwa 47. Normal liegt dann im Zielbereich, laut
+                          unter −3 dBFS. Nimm danach erneut auf.
+                          <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                        </p>
+                        <div class="meter thin" style="--hold: 80">
+                          <div class="meter-zone-name">
+                            <span style="--at: 47">Richtwert 47</span>
+                          </div>
+                          <div
+                            class="meter-track"
+                            role="img"
+                            aria-label="Regler von 0 bis 100, eingetragene Stellung 80, Richtwert 47, Zielbereich bei Stellung 27 bis 67"
+                          >
+                            <div class="meter-zone" style="--from: 27; --to: 67"></div>
+                            <div class="meter-hold"></div>
+                          </div>
+                          <div class="meter-scale" aria-hidden="true">
+                            <span style="--at: 0">0</span><span style="--at: 80">80</span
+                            ><span style="--at: 100">100</span>
+                          </div>
+                        </div>
+                        <p class="small">
+                          <strong>Richtwert: Stellung etwa 47.</strong> Stellungen von etwa 27 bis
+                          67 führen voraussichtlich in den Zielbereich.
+                        </p>
+                      </div>
+                      <div class="todo" data-gain-show="device" hidden>
+                        <b>Regler am Gerät zurückdrehen</b>
+                        <p>
+                          Um etwa 5 dB. Normal liegt dann im Zielbereich, laut unter −3 dBFS. Die
+                          Eingangslautstärke des Betriebssystems bleibt unverändert. Nimm danach
+                          erneut auf.
+                        </p>
+                      </div>
+                      <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                        <div class="take" data-row="0" data-peak="71.7">
+                          <button
+                            class="icon-btn sm"
+                            type="button"
+                            data-play
+                            aria-label="Aufnahme „leise“ abspielen"
+                          >
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </button>
+                          <span class="take-name"
+                            ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                          >
+                          <div class="meter thin" style="--level: 71.7">
+                            <div class="meter-track">
+                              <div class="meter-floor" style="--to: 6.7"></div>
+                              <div class="meter-zone" style="--from: 40; --to: 80"></div>
+                              <div class="meter-fill"></div>
+                            </div>
+                          </div>
+                          <span class="take-value">−17,0 dBFS</span>
+                          <span class="verdict sm ok" data-judgment
+                            ><b>Rauschabstand 39 dB</b></span
+                          >
+                        </div>
+                        <div class="take" data-row="1" data-peak="93.3">
+                          <button
+                            class="icon-btn sm is-on"
+                            type="button"
+                            data-play
+                            aria-label="Aufnahme „normal“ anhalten"
+                          >
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M7 7h10v10H7z" />
+                            </svg>
+                          </button>
+                          <span class="take-name"
+                            ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                          >
+                          <div class="meter thin warn" style="--level: 93.3">
+                            <div class="meter-track">
+                              <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                              <div class="meter-fill"></div>
+                            </div>
+                          </div>
+                          <span class="take-value">−4,0 dBFS</span>
+                          <span class="verdict sm warn" data-judgment><b>zu hoch</b></span>
+                        </div>
+                        <div class="take" data-row="2" data-peak="98.0">
+                          <button
+                            class="icon-btn sm"
+                            type="button"
+                            data-play
+                            aria-label="Aufnahme „laut“ abspielen"
+                          >
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </button>
+                          <span class="take-name"
+                            ><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span
+                          >
+                          <div class="meter thin warn" style="--level: 98">
+                            <div class="meter-track">
+                              <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                              <div class="meter-fill"></div>
+                            </div>
+                          </div>
+                          <span class="take-value">−1,2 dBFS</span>
+                          <span class="verdict sm warn" data-judgment><b>über −3 dBFS</b></span>
+                        </div>
+                        <div class="take take-scale" aria-hidden="true">
+                          <span></span><span></span>
+                          <div class="meter-scale">
+                            <span style="--at: 0">−60</span>
+                            <span style="--at: 40">−36</span>
+                            <span style="--at: 60">−24</span>
+                            <span style="--at: 80">−12</span>
+                            <span style="--at: 90">−6</span>
+                            <span style="--at: 100">0</span>
+                          </div>
+                          <span></span><span></span>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <button class="btn" type="button">Erneut aufnehmen</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="side">
+                  <div class="band"><span>Ablauf</span></div>
+                  <div class="side-body">
+                    <ol class="steps">
+                      <li class="done">
+                        <b>Ort des Reglers wählen</b>
+                        <span>Im Betriebssystem</span>
+                      </li>
+                      <li class="done">
+                        <b>Aufnahme</b>
+                        <span>leise, normal, laut, je 5 s</span>
+                      </li>
+                      <li class="now">
+                        <b>Ergebnis</b>
+                        <span>bis der Pegel im Zielbereich liegt</span>
+                      </li>
+                    </ol>
+                    <label class="label" style="margin-top: auto">
+                      Stellung des Reglers
+                      <input
+                        class="field"
+                        type="number"
+                        min="0"
+                        max="100"
+                        value="80"
+                        style="width: 6rem"
+                      />
+                    </label>
+                    <p class="small muted">
+                      Skala 0 bis 100. Ab zwei Runden mit verschiedener Stellung nennt das Ergebnis
+                      einen Richtwert.
+                    </p>
+                    <dl class="facts">
+                      <div>
+                        <dt>Runde 1: 100</dt>
+                        <dd>normal −1,0 dBFS</dd>
+                      </div>
+                      <div>
+                        <dt>Runde 2: 80</dt>
+                        <dd>normal −4,0 dBFS</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        avalax.mic_gradr · Version 0.1.0 · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.
+      </footer>
+
+      <p class="mock-note">
+        <strong>Regeln dieses Bildschirms:</strong> Eine Schleife aus zwei Schritten. Die
+        <b>Aufnahme</b> nimmt den Text dreimal auf, leise, normal und laut, je 5 s (Dauer in den
+        Einstellungen); währenddessen nennt das Band die Lautstärke und die verbleibende Zeit. Das
+        <b>Ergebnis</b> zeigt jede Aufnahme mit ihrer Spitze, einem Urteil und einer Taste zum
+        Abspielen, darüber das Urteil der Runde und die Empfehlung. Jede Aufnahme hat ihr eigenes
+        Ziel, einen Bereich, den ihre Leiste grün zeigt: leise von 20 dB über dem Grundrauschen
+        (schraffiert) bis −12 dBFS, normal von −12 bis −6 dBFS, laut von −6 bis −3 dBFS. Die Spitze
+        ist grün im Bereich, gelb darüber, grau darunter und rot bei Übersteuerung. Die Bereiche
+        haben schwarz gestrichelte Kanten wie der Zielbereich der Anzeige; unter dem von leise ist
+        es zu nah am Rauschen, über dem von laut droht Übersteuerung. Die Empfehlung bringt normal
+        in die Mitte des Zielbereichs, aber nur so weit, dass laut unter −3 dBFS bleibt. „Erneut
+        aufnehmen“ beginnt die nächste Runde. Bestehen alle drei, ist die Aussteuerung abgeschlossen
+        und das Profil entsteht, mit den Aufnahmen dieser Runde. Die Stellung des Reglers wird mit
+        jeder Runde vermerkt; im Betriebssystem ist sie eine Zahl von 0 bis 100, und ab zwei Runden
+        mit mindestens 10 Stellungen Abstand nennt das Ergebnis einen Richtwert. Am Gerät ist sie
+        ein freier Text, ohne Richtwert. Die Live-Anzeige steht vor jeder Aufnahme da, damit die
+        Hand am Regler sofort sieht, was sich ändert. Die Bühne zeigt in diesem Mockup, wie das
+        Ergebnis erscheint (die drei Spitzen nacheinander, dann Urteil und Empfehlung) und wie eine
+        Aufnahme abspielt; mit „Bewegung reduzieren“ steht sie still. Alle Zustände stehen auf der
+        Seite <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>; die Karten
+        sind in diesem Mockup wählbar.
+      </p>
+    </main>
+  </body>
+</html>

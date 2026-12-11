@@ -15,9 +15,10 @@
       <nav>
         <a class="link" href="index.html">Übersicht</a>
         <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>
         <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
-        <a class="link" href="pegel.html">Pegel</a>
-        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="pegel.html">Prüfen</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Prüfen</a>
         <a class="link" href="profil.html">Profil</a>
         <a class="link" href="einstellungen.html">Einstellungen</a>
       </nav>
@@ -43,7 +44,7 @@
               <span class="gauge ok" aria-hidden="true"
                 ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
               ></span>
-              <span><span>Pegel</span><small>Spitze −8 dBFS · im Zielbereich</small></span>
+              <span><span>Prüfen</span><small>Spitze −8 dBFS · im Zielbereich</small></span>
             </a>
             <a class="tab" role="tab" aria-selected="true" href="profil.html">
               <span><span>Profil</span><small>Profil, Projekt</small></span>
@@ -110,7 +111,7 @@
                 </div>
                 <div>
                   <dt>Tonaufnahme</dt>
-                  <dd>10 s, enthalten</dd>
+                  <dd>leise, normal, laut · je 5 s, enthalten</dd>
                 </div>
               </dl>
               <div class="stack" style="gap: 8px; margin-top: auto; padding-top: 4px">
@@ -139,10 +140,11 @@
         Das Profil bleibt im Browser erhalten, bis eine neue Aussteuerung abgeschlossen oder ein
         Projekt geladen wird. „Projekt speichern“ schreibt es in die Datei
         <code>mic_gradr-projekt.json</code>, „Projekt laden“ liest es aus einer solchen Datei und
-        ersetzt das Profil. Die Tonaufnahme sind die letzten 10 s vor dem Abschluss der Aussteuerung
-        (Dauer in den Einstellungen änderbar); sie liegt im Browser und kommt nur mit dem Haken in
-        die Datei; der Haken ist vorbelegt. Ohne ihn steht in der Zeile „10 s, nicht enthalten“.
-        Nach dem Speichern gibt es keine Meldung.
+        ersetzt das Profil. Die Tonaufnahme sind die drei Aufnahmen leise, normal und laut der
+        Runde, mit der die Aussteuerung abgeschlossen wurde (Dauer je Aufnahme in den Einstellungen
+        änderbar); sie liegt im Browser und kommt nur mit dem Haken in die Datei; der Haken ist
+        vorbelegt. Ohne ihn steht in der Zeile „leise, normal, laut · je 5 s, nicht enthalten“. Nach
+        dem Speichern gibt es keine Meldung.
       </p>
 
       <section class="catalog" style="padding: 0">
