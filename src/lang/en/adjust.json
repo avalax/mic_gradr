@@ -9,7 +9,7 @@
   },
   "hint": "Read the text aloud in your usual volume and at your usual distance from the microphone.",
   "placeholder": "Adjusting the level needs access to the microphone.",
-  "privacy": "The sound does not leave the browser.",
+  "privacy": "The sound does not leave the browser. Only the last {seconds} s before the completion of the adjustment are recorded, for the profile.",
   "place": {
     "question": "Where is the input volume set?",
     "os": {

@@ -19,7 +19,7 @@ import VerdictLine from './VerdictLine.vue';
 defineEmits<{ goto: ['adjust'] }>();
 
 const { t } = useI18n();
-const { readings, history, target } = storeToRefs(useMicrophoneStore());
+const { readings, history, target, recordingSeconds } = storeToRefs(useMicrophoneStore());
 </script>
 
 <template>
@@ -38,7 +38,7 @@ const { readings, history, target } = storeToRefs(useMicrophoneStore());
           </button>
         </template>
       </i18n-t>
-      <p class="text-xs text-zinc-500">{{ t('adjust.privacy') }}</p>
+      <p class="text-xs text-zinc-500">{{ t('adjust.privacy', { seconds: recordingSeconds }) }}</p>
     </aside>
 
     <div

@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { setLevelTap, setMicrophoneApi } from '../microphone/microphone-store';
 import { setProfileStorage, useProfileStore } from '../profile/profile-store';
+import { useProjectStore } from '../project/project-store';
 import { failingStorage } from '../test-support/failing-storage';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 import { emptyProfileStorage, sampleProfile } from '../test-support/profiles';
@@ -39,6 +40,11 @@ describe('ProfileTab', () => {
     expect(wrapper.get('[data-testid="project-facts"] [data-fact="profile"]').text()).toBe(
       'Mikrofon (USB Audio Device)',
     );
+    const recording = () => wrapper.get('[data-testid="project-facts"] [data-fact="recording"]');
+    expect(recording().text()).toBe('10 s, enthalten');
+    useProjectStore().setWithRecording(false);
+    await wrapper.vm.$nextTick();
+    expect(recording().text()).toBe('10 s, nicht enthalten');
     expect(wrapper.find('[data-testid="profile-warning"]').exists()).toBe(false);
   });
 

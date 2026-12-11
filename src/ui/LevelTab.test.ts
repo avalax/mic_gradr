@@ -22,6 +22,9 @@ describe('LevelTab', () => {
   it('explains the tab and leads to the tab for changing the level', async () => {
     const wrapper = mount(LevelTab);
     expect(wrapper.get('aside').text()).toContain('der Mittelwert zwischen −24 und −16 dBFS');
+    expect(wrapper.get('aside').text()).toContain(
+      'Aufgezeichnet werden allein die letzten 10 s vor dem Abschluss der Aussteuerung',
+    );
     const link = wrapper.get('[data-testid="goto-adjust"]');
     expect(link.text()).toBe('Aussteuern');
     await link.trigger('click');

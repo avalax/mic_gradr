@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { browserAudio, createAudioTap } from './level-tap';
-import type { AudioEnvironment } from './level-tap';
+import type { AudioEnvironment, TapBlock } from './level-tap';
 
 // An audio context whose clock the test moves and whose analyser holds samples the test sets.
 function fakeAudio() {
@@ -15,6 +15,7 @@ function fakeAudio() {
     },
   };
   const context = {
+    sampleRate: 48_000,
     get currentTime() {
       return state.time;
     },
@@ -51,12 +52,28 @@ describe('createAudioTap', () => {
     expect(audio.analyser.fftSize).toBe(4096);
     expect(audio.source.connect).toHaveBeenCalledWith(audio.analyser);
     audio.state.samples.fill(0.5);
+    audio.state.samples[4095] = -0.25;
     audio.state.time = 0.02;
     audio.nextFrame();
     expect(onBlock).toHaveBeenCalledOnce();
-    const [levels, seconds] = onBlock.mock.calls[0] as [{ peak: number; rms: number }, number];
-    expect(levels.peak).toBe(0.5);
-    expect(seconds).toBeCloseTo(0.02, 9);
+    const [block] = onBlock.mock.calls[0] as [TapBlock];
+    expect(block.levels.peak).toBe(0.5);
+    expect(block.seconds).toBeCloseTo(0.02, 9);
+    expect(block.sampleRate).toBe(48_000);
+    // The samples of the last 20 ms are new, the newest last.
+    expect(block.fresh).toHaveLength(960);
+    expect(block.fresh.at(-1)).toBe(-0.25);
+  });
+
+  it('hands over at most what the analyser holds after a late frame', async () => {
+    const audio = fakeAudio();
+    const onBlock = vi.fn();
+    await createAudioTap(audio.environment)({} as MediaStream, onBlock);
+    audio.state.time = 1;
+    audio.nextFrame();
+    const [block] = onBlock.mock.calls[0] as [TapBlock];
+    expect(block.seconds).toBe(1);
+    expect(block.fresh).toHaveLength(4096);
   });
 
   it('skips a frame without new audio time, so that no sample counts twice', async () => {

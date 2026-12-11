@@ -8,7 +8,8 @@ speech and shows the peak, the mean and the noise.
 
 **Open the app: <https://avalax.github.io/mic_gradr/>**
 
-Everything runs in your browser. The sound never leaves your computer.
+Everything runs in your browser. The sound never leaves your computer, except as the sound
+recording in a project file you save.
 
 ## What you need
 
@@ -30,8 +31,10 @@ Everything runs in your browser. The sound never leaves your computer.
 5. The tab **"Level"** shows all measured values: the held peak, the mean, the noise floor, the
    signal-to-noise ratio, the clippings and the headroom to 0 dBFS.
 6. The tab **"Profile"** keeps the setting with which the microphone lay in the target range: the
-   microphone, the place and position of the control and the measured values. **Save project**
-   writes it to a file; **Load project** brings it back, on this or another computer.
+   microphone, the place and position of the control, the measured values and the last 10 s before
+   the completion as a sound recording. **Save project** writes it to a file, with the sound
+   recording unless you clear "Include the sound recording"; **Load project** brings it back, on
+   this or another computer.
 
 The target range for speech: peaks between −12 and −6 dBFS, the mean between −24 and −16 dBFS.
 Settings → Target range changes it in whole dBFS; a change applies at once to the verdict, the
@@ -54,6 +57,10 @@ control, noise or echo suppression) although the app asked for the signal as it 
 is then not the level of the input. Settings → Processing by the browser names what it does. There
 you can also measure with that processing on purpose, to see the level a conferencing program in the
 browser gets.
+
+**What is recorded?** Only the last seconds before the completion of the adjustment, 10 s unless
+you choose 5, 20 or 30 s in settings → Sound recording. The recording stays in your browser with the
+profile; it leaves it only in a project file you save, as a WAV file in Base64.
 
 **Can I change the language?** The app follows your browser (English or German). You can change it in
 settings → Language.

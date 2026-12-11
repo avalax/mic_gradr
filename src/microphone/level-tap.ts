@@ -1,8 +1,18 @@
 import { measureSamples } from '../level/decibel';
 import type { SampleLevels } from '../level/decibel';
 
-// Receives the levels of each block of samples and the audio time the block stands for.
-export type BlockListener = (levels: SampleLevels, seconds: number) => void;
+// One block of samples as the tap reads it.
+export interface TapBlock {
+  levels: SampleLevels;
+  // The audio time the block stands for, in seconds.
+  seconds: number;
+  // The samples that are new since the block before (at most what the analyser holds), at the
+  // sample rate of the reading: joined, they give the sound without gaps.
+  fresh: Float32Array;
+  sampleRate: number;
+}
+
+export type BlockListener = (block: TapBlock) => void;
 
 export interface LevelTap {
   stop: () => void;
@@ -23,7 +33,10 @@ export interface AudioEnvironment {
 const ANALYSER_SIZE = 4096;
 
 // Reads the newest samples of the stream once per frame of the screen. The blocks overlap; the time
-// each stands for is the audio time since the previous one, so the meter counts every second once.
+// each stands for is the audio time since the previous one, so the meter counts every second once,
+// and the samples of that time are the fresh ones. Measured with a sine in Chrome and Firefox, the
+// fresh samples of 6 s joined without a single jump: the analyser and the clock of the context agree.
+// A frame later than the analyser reaches (a hidden page has none) leaves a gap.
 export function createAudioTap(environment: AudioEnvironment): OpenTap {
   return async (stream, onBlock) => {
     const context = environment.createContext();
@@ -42,7 +55,13 @@ export function createAudioTap(environment: AudioEnvironment): OpenTap {
       // already and would count twice.
       if (now > last) {
         analyser.getFloatTimeDomainData(samples);
-        onBlock(measureSamples(samples), now - last);
+        const count = Math.min(ANALYSER_SIZE, Math.round((now - last) * context.sampleRate));
+        onBlock({
+          levels: measureSamples(samples),
+          seconds: now - last,
+          fresh: samples.slice(ANALYSER_SIZE - count),
+          sampleRate: context.sampleRate,
+        });
         last = now;
       }
       handle = environment.requestFrame(read);

@@ -24,10 +24,9 @@ function lastDownload(): { name: string; text: string } {
 }
 
 const projectText = (controlPosition: string) =>
-  serializeProject({
-    format: PROJECT_FORMAT,
+  serializeProject(sampleProfile({ controlPosition }), {
     savedAt: '2026-12-08T14:00:00.000Z',
-    profile: sampleProfile({ controlPosition }),
+    withRecording: true,
   });
 
 describe('useProjectStore', () => {
@@ -59,6 +58,14 @@ describe('useProjectStore', () => {
     expect(project.error).toBeNull();
   });
 
+  it('leaves the sound recording out when the checkbox says so', async () => {
+    const project = useProjectStore();
+    expect(project.withRecording).toBe(true);
+    project.setWithRecording(false);
+    await project.save(sampleProfile());
+    expect(JSON.parse(lastDownload().text)).not.toHaveProperty('recording');
+  });
+
   it('replaces the profile with the one of a loaded file and saves under its name', async () => {
     const project = useProjectStore();
     const profile = useProfileStore();
@@ -84,10 +91,19 @@ describe('useProjectStore', () => {
     expect(project.error).toBe(
       'Die Projektdatei ließ sich nicht öffnen. Im Profil fehlt die Angabe „device“ oder sie ist ungültig.',
     );
+    await project.loadChosen(
+      chosenFile(
+        'kaputt.json',
+        JSON.stringify({ ...JSON.parse(projectText('47')), recording: { encoding: 'mp3' } }),
+      ),
+    );
+    expect(project.error).toBe(
+      'Die Projektdatei ließ sich nicht öffnen. Die Tonaufnahme ist ungültig.',
+    );
     // The message follows a switch of the language.
     setLocale('en');
     expect(project.error).toBe(
-      'The project file could not be opened. The profile lacks the entry “device”, or it is not valid.',
+      'The project file could not be opened. The sound recording is not valid.',
     );
     expect(profile.profile).toEqual(sampleProfile());
     // Saving clears the message and keeps the default name.

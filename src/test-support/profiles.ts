@@ -1,10 +1,21 @@
 import { IDBFactory } from 'fake-indexeddb';
 
+import type { Recording } from '../level/sample-tail';
 import type { Profile } from '../profile/profile';
 import { setProfileStorage } from '../profile/profile-store';
 import type { StoredProfile } from '../profile/profile-store';
 import { createIndexedDbStorage } from '../storage/indexed-db';
 import type { NamedStorage } from '../storage/indexed-db';
+
+// Ten seconds of sound at 8 kHz: a sawtooth on the steps of 16-bit samples, so that the project file
+// gives it back unchanged.
+export function sampleRecording(): Recording {
+  const samples = Float32Array.from(
+    { length: 80_000 },
+    (_, index) => ((index % 2000) - 1000) / 0x7f_ff,
+  );
+  return { sampleRate: 8000, samples };
+}
 
 // A profile as an adjustment leaves it, with the given changes.
 export function sampleProfile(changes: Partial<Profile> = {}): Profile {
@@ -16,6 +27,7 @@ export function sampleProfile(changes: Partial<Profile> = {}): Profile {
     snr: 39,
     controlPosition: '47',
     adjustedAt: '2026-12-08T13:36:00.000Z',
+    recording: sampleRecording(),
     ...changes,
   };
 }

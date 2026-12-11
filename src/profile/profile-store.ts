@@ -10,8 +10,12 @@ import { APP_ID } from '../ui/app-info';
 
 import type { Profile } from './profile';
 
-// The profile as the browser storage keeps it: under one fixed name, since there is only one.
-export type StoredProfile = Profile & { name: typeof PROFILE_KEY };
+// The profile as the browser storage keeps it: under one fixed name, since there is only one. A
+// profile kept before there were sound recordings has none.
+export type StoredProfile = Omit<Profile, 'recording'> & {
+  name: typeof PROFILE_KEY;
+  recording?: Profile['recording'];
+};
 
 const PROFILE_KEY = 'profile';
 
@@ -44,8 +48,8 @@ export const useProfileStore = defineStore('profile', () => {
       // The store only ever holds the one profile.
       const [stored] = await storage().list();
       if (stored !== undefined) {
-        const { name: _name, ...rest } = stored;
-        profile.value = rest;
+        const { name: _name, recording = null, ...rest } = stored;
+        profile.value = { ...rest, recording };
       }
     } catch {
       // Blocked storage (private window, site data blocked): the app works without it.
@@ -83,6 +87,7 @@ export const useProfileStore = defineStore('profile', () => {
         snr: Number.isFinite(snr) ? snr : null,
         controlPosition: adjust.controlPosition.trim(),
         adjustedAt: new Date().toISOString(),
+        recording: microphone.recording(),
       });
     },
     { flush: 'sync' },

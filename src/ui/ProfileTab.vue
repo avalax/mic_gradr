@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 
 import { useMicrophoneStore } from '../microphone/microphone-store';
 import { useProfileStore } from '../profile/profile-store';
+import { useProjectStore } from '../project/project-store';
 
 import { LINK_BUTTON } from './control-styles';
 import FactList from './FactList.vue';
@@ -20,7 +21,9 @@ const { t } = useI18n();
 const { profile, warning } = storeToRefs(useProfileStore());
 const { target } = storeToRefs(useMicrophoneStore());
 
-const project = computed(() => projectFacts(profile.value));
+const { withRecording } = storeToRefs(useProjectStore());
+
+const project = computed(() => projectFacts(profile.value, withRecording.value));
 </script>
 
 <template>

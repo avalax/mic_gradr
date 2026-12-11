@@ -9,7 +9,7 @@
   },
   "hint": "Lies den Text zum Einspielen in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.",
   "placeholder": "Für die Aussteuerung ist der Zugriff auf das Mikrofon erforderlich.",
-  "privacy": "Der Ton verlässt den Browser nicht.",
+  "privacy": "Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die letzten {seconds} s vor dem Abschluss der Aussteuerung, für das Profil.",
   "place": {
     "question": "Wo wird die Eingangslautstärke eingestellt?",
     "os": {

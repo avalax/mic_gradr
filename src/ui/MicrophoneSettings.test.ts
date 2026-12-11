@@ -8,6 +8,7 @@ import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 
 import MicrophoneSettings from './MicrophoneSettings.vue';
 import ProcessingSettings from './ProcessingSettings.vue';
+import RecordingSettings from './RecordingSettings.vue';
 import TargetSettings from './TargetSettings.vue';
 
 describe('the settings of the microphone', () => {
@@ -100,5 +101,17 @@ describe('the settings of the microphone', () => {
     await enter('mean-from', '');
     expect(shown('mean-from')).toBe('-24');
     expect(useMicrophoneStore().target.peak.to).toBe(-6);
+  });
+
+  it('chooses how many seconds the profile keeps as its sound recording', async () => {
+    const wrapper = mount(RecordingSettings);
+    const options = wrapper.findAll('[data-testid="recording-options"] button');
+    expect(options.map((option) => option.text())).toEqual(['5 s', '10 s', '20 s', '30 s']);
+    expect(wrapper.get('[data-testid="recording-options"]').attributes('aria-label')).toBe(
+      'Dauer der Tonaufnahme',
+    );
+    await options[2]?.trigger('click');
+    expect(useMicrophoneStore().recordingSeconds).toBe(20);
+    expect(options[2]?.attributes('aria-checked')).toBe('true');
   });
 });
