@@ -9,7 +9,7 @@ import { useMicrophoneStore } from '../microphone/microphone-store';
 import { TEXT_BUTTON } from './control-styles';
 import SideColumn from './SideColumn.vue';
 
-// The side column of the tab "Level": every measured value, and a way to start counting afresh.
+// The side column of the tab "Check level": every measured value, and a way to start counting afresh.
 const { t } = useI18n();
 const microphone = useMicrophoneStore();
 const { readings } = storeToRefs(microphone);

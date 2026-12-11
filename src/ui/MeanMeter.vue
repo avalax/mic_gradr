@@ -6,15 +6,19 @@ import { formatDecimal } from '../lang/format';
 import { scalePosition } from '../level/decibel';
 
 // The mean of the speech on the same scale as the peak, with its own target range. The mean is
-// shown, not judged: green inside its range, gray outside or without speech.
+// shown, not judged; its bar has the colours of every range of the app: green inside, yellow above,
+// gray below.
 const props = defineProps<{ mean: number | null; range: { from: number; to: number } }>();
 
 const { t } = useI18n();
 
 const percent = (decibels: number): string => `${String(scalePosition(decibels))}%`;
-const inRange = computed(
-  () => props.mean !== null && props.mean >= props.range.from && props.mean <= props.range.to,
-);
+function fillOf(mean: number): string {
+  if (mean > props.range.to) {
+    return 'bg-[#c9962a]';
+  }
+  return mean < props.range.from ? 'bg-zinc-500' : 'bg-[#4f8f5b]';
+}
 const value = computed(() =>
   props.mean === null
     ? t('level.values.none')
@@ -40,7 +44,7 @@ const zone = computed(() => {
       <div
         v-if="mean !== null"
         class="absolute inset-y-0 left-0"
-        :class="inRange ? 'bg-[#4f8f5b]' : 'bg-zinc-500'"
+        :class="fillOf(mean)"
         :style="{ width: percent(mean) }"
         data-testid="mean-fill"
       ></div>

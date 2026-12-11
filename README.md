@@ -28,8 +28,9 @@ recording in a project file you save.
 4. **Change the control** until the verdict reads "Level in the target range". The display follows
    every change at once. When the peaks stay in the target range for 10 s, the tab reads "Level
    adjusted". If you like, note the position of the control beforehand ("47", "knob at 2 o'clock").
-5. The tab **"Level"** shows all measured values: the held peak, the mean, the noise floor, the
-   signal-to-noise ratio, the clippings and the headroom to 0 dBFS.
+5. The tab **"Check level"** is where the finished adjustment is tested: speak freely and read all
+   measured values, the held peak, the mean, the noise floor, the signal-to-noise ratio, the
+   clippings and the headroom to 0 dBFS.
 6. The tab **"Profile"** keeps the setting with which the microphone lay in the target range: the
    microphone, the place and position of the control, the measured values and the last 10 s before
    the completion as a sound recording. **Save project** writes it to a file, with the sound

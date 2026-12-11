@@ -1,6 +1,6 @@
 {
   "intro": {
-    "purpose": "The display names the level the microphone delivers to the browser, with all measured values. For speech the peaks lie in the target range between {peakFrom} and {peakTo} dBFS, the mean between {meanFrom} and {meanTo} dBFS.",
+    "purpose": "Here the finished adjustment is checked. Speak freely, as in a call or a recording: the display names the level the microphone delivers to the browser, with all measured values. For speech the peaks lie in the target range between {peakFrom} and {peakTo} dBFS, the mean between {meanFrom} and {meanTo} dBFS.",
     "toAdjust": "If the level lies outside, the tab {tab} leads to the right setting."
   },
   "hint": "Speak in your usual volume and at your usual distance from the microphone."
