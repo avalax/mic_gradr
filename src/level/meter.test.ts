@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { addBlock, addSamples, emptyMeter, historyOf, readMeter, WINDOW_SECONDS } from './meter';
+import {
+  addBlock,
+  addSamples,
+  emptyMeter,
+  historyOf,
+  readMeter,
+  readTake,
+  WINDOW_SECONDS,
+} from './meter';
 import type { Meter } from './meter';
 
 const BLOCK_SECONDS = 0.02;
@@ -80,6 +88,23 @@ describe('readMeter', () => {
     expect(readings.noiseFloor).toBe(-Infinity);
     expect(readings.speechPeak).toBeNull();
     expect(readings.windowPeak).toBe(-Infinity);
+  });
+});
+
+describe('readTake', () => {
+  it('names the highest peak of the speech, its mean, the noise and the clippings', () => {
+    let meter = speak(emptyMeter(), 3, -10, -20);
+    meter = feed(meter, 0.2, -2, -12);
+    meter = feed(meter, 0.04, 0, -6);
+    const take = readTake(meter);
+    expect(take.peak).toBeCloseTo(0, 6);
+    expect(take.mean).toBeGreaterThan(-20);
+    expect(take.noiseFloor).toBeCloseTo(-60, 0);
+    expect(take.clips).toBe(1);
+  });
+
+  it('has no peak and no mean without speech', () => {
+    expect(readTake(emptyMeter())).toEqual({ peak: null, mean: null, noiseFloor: null, clips: 0 });
   });
 });
 

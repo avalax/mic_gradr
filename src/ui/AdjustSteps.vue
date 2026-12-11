@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAdjustStore } from '../adjust/adjust-store';
-import { formatDecimal } from '../lang/format';
+import { useRoundStore } from '../adjust/round-store';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
 import { FIELD, LINK_BUTTON } from './control-styles';
@@ -16,36 +16,31 @@ import SideColumn from './SideColumn.vue';
 defineEmits<{ goto: ['profil'] }>();
 
 const { t } = useI18n();
-const { readings, adjusted } = storeToRefs(useMicrophoneStore());
+const { recordingSeconds } = storeToRefs(useMicrophoneStore());
+const { round, complete, completedRound } = storeToRefs(useRoundStore());
 const adjust = useAdjustStore();
 const { gainPlace, controlPosition } = storeToRefs(adjust);
 
-const steps = computed(() => {
-  const peak = readings.value.speechPeak;
-  return [
-    {
-      key: 'place',
-      title: t('adjust.steps.place'),
-      detail: t(`adjust.place.${gainPlace.value}.label`),
-      done: true,
-    },
-    {
-      key: 'read',
-      title: t('adjust.steps.read'),
-      detail:
-        peak === null
-          ? t('adjust.steps.noSpeech')
-          : t('adjust.steps.peak', { value: formatDecimal(peak) }),
-      done: peak !== null,
-    },
-    {
-      key: 'change',
-      title: t('adjust.steps.change'),
-      detail: t('adjust.steps.untilTarget'),
-      done: adjusted.value,
-    },
-  ];
-});
+const steps = computed(() => [
+  {
+    key: 'place',
+    title: t('adjust.steps.place'),
+    detail: t(`adjust.place.${gainPlace.value}.label`),
+    done: true,
+  },
+  {
+    key: 'record',
+    title: t('adjust.steps.record'),
+    detail: t('adjust.steps.recordDetail', { seconds: recordingSeconds.value }),
+    done: complete.value !== null,
+  },
+  {
+    key: 'result',
+    title: t('adjust.steps.result'),
+    detail: t('adjust.steps.untilTarget'),
+    done: completedRound.value === round.value,
+  },
+]);
 
 const current = computed(() => steps.value.find((step) => !step.done)?.key);
 </script>

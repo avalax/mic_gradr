@@ -4,6 +4,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import App from './App.vue';
+import { useRoundStore } from './adjust/round-store';
 import { setLevelTap, setMicrophoneApi } from './microphone/microphone-store';
 import { fakeMicrophone, fakeTap } from './test-support/fake-microphone';
 import { emptyProfileStorage } from './test-support/profiles';
@@ -70,15 +71,28 @@ describe('App', () => {
     await flushPromises();
     tap.speak(3, -8, -20);
     await flushPromises();
-    expect(tab?.text()).toContain('Pegel im Zielbereich');
+    expect(tab?.text()).toContain('Runde 1 · Aufnahme');
     expect(level?.text()).toContain('Spitze −8 dBFS · im Zielbereich');
-    expect(gauge()).toBe('ok');
-    tap.speak(8, -8, -20);
-    await flushPromises();
-    expect(tab?.text()).toContain('Aussteuerung abgeschlossen');
-    tap.speak(4, -2, -14);
+    expect(gauge()).toBe('off');
+    const rounds = useRoundStore();
+    for (const peak of [-14, -2, -1]) {
+      rounds.record();
+      tap.speak(5.2, peak, peak - 10);
+    }
     await flushPromises();
     expect(tab?.text()).toContain('Regler um etwa 7 dB senken');
+    expect(gauge()).toBe('warn');
+    rounds.again();
+    rounds.record();
+    await flushPromises();
+    expect(tab?.text()).toContain('Runde 2 · Aufnahme läuft');
+    for (const peak of [-20, -9, -4.5]) {
+      rounds.record();
+      tap.speak(5.2, peak, peak - 10);
+    }
+    await flushPromises();
+    expect(tab?.text()).toContain('Aussteuerung abgeschlossen');
+    expect(gauge()).toBe('ok');
     wrapper.unmount();
   });
 

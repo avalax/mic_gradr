@@ -8,7 +8,7 @@ import { RECORDING_CHOICES } from '../microphone/preference';
 
 import ChoiceChips from './ChoiceChips.vue';
 
-// The section "Sound recording": how many seconds before the completion the profile keeps.
+// The section "Sound recording": how long each recording of the tab "Adjust level" lasts.
 const { t } = useI18n();
 const microphone = useMicrophoneStore();
 const { recordingSeconds } = storeToRefs(microphone);

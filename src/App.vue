@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useRoundStore } from './adjust/round-store';
 import { useMicrophoneStore } from './microphone/microphone-store';
 import { useProfileStore } from './profile/profile-store';
 import AdjustTab from './ui/AdjustTab.vue';
@@ -23,7 +24,8 @@ type TabKey = 'adjust' | 'pegel' | 'profil';
 
 const { t } = useI18n();
 
-const { verdict, readings, adjustment, adjusted } = storeToRefs(useMicrophoneStore());
+const { status, verdict, readings } = storeToRefs(useMicrophoneStore());
+const { round, recording, shown } = storeToRefs(useRoundStore());
 
 // The profile comes into being with the completion of the adjustment, on whichever tab, and the one
 // kept in the browser is there from the start.
@@ -46,7 +48,13 @@ const TABS: readonly {
     key: 'adjust',
     width: 'min-w-52',
     label: () => t('app.tabs.adjust'),
-    summary: () => adjustStatus(verdict.value, adjustment.value, adjusted.value),
+    summary: () =>
+      adjustStatus({
+        live: status.value === 'live',
+        round: round.value,
+        recording: recording.value !== null,
+        result: shown.value === null ? null : shown.value.result,
+      }),
   },
   {
     key: 'pegel',

@@ -1,29 +1,51 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed } from 'vue';
+import { computed, nextTick, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useAdjustStore } from '../adjust/adjust-store';
 import type { GainPlace } from '../adjust/adjust-store';
+import { useRoundStore } from '../adjust/round-store';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
-import AdjustInstruction from './AdjustInstruction.vue';
 import AdjustSteps from './AdjustSteps.vue';
 import ChoiceChips from './ChoiceChips.vue';
-import LevelMeter from './LevelMeter.vue';
+import { focusById } from './focus';
 import LevelStage from './LevelStage.vue';
+import RecordingView from './RecordingView.vue';
+import ResultView from './ResultView.vue';
 import SystemHelp from './SystemHelp.vue';
-import VerdictLine from './VerdictLine.vue';
 
-// The tab "Adjust level": where the level is set, the running measurement with the instruction for
-// the control, and the steps beside it. The text column holds the text to read aloud and where the
-// control of the operating system lies. The completion leads to the profile.
-defineEmits<{ goto: ['profil'] }>();
+// The tab "Adjust level": where the level is set, and the rounds on the stage: the same text recorded
+// quiet, usual and loud, then the result, with the steps beside it. The text column says how it goes
+// and where the control of the operating system lies. The completion leads to "Check level" and to
+// the profile.
+defineEmits<{ goto: ['pegel' | 'profil'] }>();
 
 const { t } = useI18n();
-const { readings, target, recordingSeconds } = storeToRefs(useMicrophoneStore());
+const { deviceLabel } = storeToRefs(useMicrophoneStore());
+const { step, round, chosen, shown } = storeToRefs(useRoundStore());
 const adjust = useAdjustStore();
 const { gainPlace } = storeToRefs(adjust);
+
+const band = computed(() =>
+  t(`adjust.band.${step.value}`, {
+    round: round.value,
+    device: deviceLabel.value === '' ? t('microphone.band.unnamed') : deviceLabel.value,
+  }),
+);
+const hint = computed(() =>
+  step.value === 'recording' ? t(`adjust.loudness.${chosen.value}.hint`) : undefined,
+);
+
+// The view that leaves takes its buttons along: when the focus went with them, it goes to the button
+// of the view that comes.
+watch(step, async (next) => {
+  await nextTick();
+  if (document.activeElement === document.body) {
+    focusById(next === 'result' ? 'round-again' : `record-${chosen.value}`);
+  }
+});
 
 const PLACES: readonly GainPlace[] = ['os', 'device'];
 
@@ -45,17 +67,8 @@ const places = computed(() =>
     <aside class="space-y-3 pb-4 lg:col-start-2 lg:row-start-1 lg:pb-0">
       <p class="text-sm text-zinc-700">{{ t('adjust.intro.choose') }}</p>
       <p class="text-sm text-zinc-700">{{ t('adjust.intro.finish') }}</p>
-      <p
-        class="border-l-3 border-zinc-400 bg-zinc-100 px-3 py-2 text-sm leading-snug text-zinc-800"
-        data-testid="sample-text"
-      >
-        <b class="mb-0.5 block text-[11px] font-semibold text-zinc-600">
-          {{ t('adjust.sample.title') }}
-        </b>
-        {{ t('adjust.sample.text') }}
-      </p>
       <SystemHelp :place="gainPlace" />
-      <p class="text-xs text-zinc-500">{{ t('adjust.privacy', { seconds: recordingSeconds }) }}</p>
+      <p class="text-xs text-zinc-500">{{ t('adjust.privacy') }}</p>
     </aside>
 
     <div class="min-w-0 space-y-3 lg:col-start-1 lg:row-start-1">
@@ -73,19 +86,14 @@ const places = computed(() =>
         />
       </div>
       <div class="grid min-w-0 grid-cols-[minmax(0,1fr)_14rem] items-stretch gap-x-3">
-        <LevelStage
-          v-slot="{ verdict }"
-          :hint="t('adjust.hint')"
-          :placeholder="t('adjust.placeholder')"
-        >
-          <VerdictLine :verdict="verdict" />
-          <LevelMeter
-            :current="readings.current"
-            :peak="readings.speechPeak"
-            :target="target"
-            :verdict="verdict"
+        <LevelStage :hint="hint" :placeholder="t('adjust.placeholder')" :live-band="band">
+          <RecordingView v-if="shown === null" />
+          <ResultView
+            v-else
+            :takes="shown.takes"
+            :result="shown.result"
+            @goto="$emit('goto', $event)"
           />
-          <AdjustInstruction :verdict="verdict" @goto="$emit('goto', 'profil')" />
         </LevelStage>
         <AdjustSteps @goto="$emit('goto', 'profil')" />
       </div>

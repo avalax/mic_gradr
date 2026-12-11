@@ -11,7 +11,8 @@ import { useMicrophoneStore } from '../microphone/microphone-store';
 // the error. It is as large as the height of the window allows, and the same on every tab. While
 // measuring, a hint over the bottom edge says how to speak; the content leaves room for it. Before
 // the measurement the placeholder names what the tab needs the microphone for.
-defineProps<{ hint: string; placeholder: string }>();
+// A tab may name the measurement in the band its own way (`liveBand`), and may go without a hint.
+const props = defineProps<{ hint?: string | undefined; placeholder: string; liveBand?: string }>();
 
 const { t } = useI18n();
 const { status, errorCode, errorMessage, verdict, deviceLabel } = storeToRefs(useMicrophoneStore());
@@ -19,7 +20,7 @@ const { status, errorCode, errorMessage, verdict, deviceLabel } = storeToRefs(us
 const band = computed(() => {
   if (status.value === 'live') {
     const device = deviceLabel.value === '' ? t('microphone.band.unnamed') : deviceLabel.value;
-    return t('microphone.band.live', { device });
+    return props.liveBand ?? t('microphone.band.live', { device });
   }
   if (status.value === 'starting') {
     return t('microphone.band.starting');
@@ -48,7 +49,10 @@ const band = computed(() => {
       data-testid="stage-live"
     >
       <slot :verdict="verdict"></slot>
-      <div class="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center text-center">
+      <div
+        v-if="hint !== undefined"
+        class="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center text-center"
+      >
         <p
           class="max-w-xl rounded-md bg-zinc-950/75 px-3 py-1.5 text-xs leading-snug text-white"
           data-testid="stage-hint"

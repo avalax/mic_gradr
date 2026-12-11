@@ -1,15 +1,13 @@
 {
   "intro": {
-    "choose": "Choose where the input volume is set, and read the text aloud. The display names in which direction to change the control, and follows the change at once.",
-    "finish": "Change the control until the verdict reads “Level in the target range”. The level is then adjusted, and the profile comes into being."
+    "choose": "Choose where the input volume is set, and record the text three times: quiet, usual and loud. The result names the level of each recording and by how much to change the control.",
+    "finish": "Change the control and record again until the result reads “Level in the target range”. The level is then adjusted, and the profile comes into being."
   },
   "sample": {
-    "title": "Text to read aloud",
     "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak."
   },
-  "hint": "Read the text aloud in your usual volume and at your usual distance from the microphone.",
   "placeholder": "Adjusting the level needs access to the microphone.",
-  "privacy": "The sound does not leave the browser. Only the last {seconds} s before the completion of the adjustment are recorded, for the profile.",
+  "privacy": "The sound does not leave the browser. Only the three recordings are kept; the profile keeps those of the last round.",
   "place": {
     "question": "Where is the input volume set?",
     "os": {
@@ -26,62 +24,110 @@
   "steps": {
     "band": "Steps",
     "place": "Choose the place of the control",
-    "read": "Read the text aloud",
-    "noSpeech": "no speech yet",
-    "peak": "Peak {value} dBFS",
-    "change": "Change the control",
+    "record": "Recording",
+    "recordDetail": "quiet, usual, loud, {seconds} s each",
+    "result": "Result",
     "untilTarget": "until the level lies in the target range",
     "position": "Position of the control (optional)",
     "positionNote": "With the completion the {profile} comes into being; it takes over this entry.",
     "profileLink": "profile"
   },
-  "instruction": {
-    "openSettings": "Open the sound settings",
-    "os": {
-      "noSignal": {
-        "title": "Check the muting",
-        "text": "The microphone delivers silence. Check whether it is muted on the device or in the operating system, and whether the control stands above 0."
-      },
-      "tooLow": {
-        "title": "Raise the control in the operating system",
-        "text": "By about {value} dB, until the peaks lie in the target range. If the control already stands at 100, move closer to the microphone."
-      },
-      "tooHigh": {
-        "title": "Lower the control in the operating system",
-        "text": "By about {value} dB, until the peaks lie in the target range. Keep speaking meanwhile."
-      },
-      "clipping": {
-        "title": "Lower the control in the operating system clearly",
-        "text": "{clips}: the signal is cut off. Lower it by at least {value} dB."
-      }
+  "band": {
+    "recording": "Recording · round {round} · {device}",
+    "result": "Result · round {round} · {device}"
+  },
+  "loudness": {
+    "quiet": {
+      "name": "Quiet",
+      "low": "quiet",
+      "hint": "Read the text as quietly as you ever speak."
     },
-    "device": {
-      "noSignal": {
-        "title": "Check the connection and the control",
-        "text": "The microphone delivers silence. Check the cable, the muting on the device and, for a condenser microphone, the phantom power (48 V)."
-      },
-      "tooLow": {
-        "title": "Turn up the knob on the device",
-        "text": "By about {value} dB, until the peaks lie in the target range. If the knob does not reach, move closer to the microphone. The input volume of the operating system stays as it is."
-      },
-      "tooHigh": {
-        "title": "Turn down the knob on the device",
-        "text": "By about {value} dB, until the peaks lie in the target range. Keep speaking meanwhile. The input volume of the operating system stays as it is."
-      },
-      "clipping": {
-        "title": "Turn down the knob on the device clearly",
-        "text": "{clips}: the signal is cut off before it reaches the computer. The control of the operating system does not mend that."
-      }
+    "usual": {
+      "name": "Usual",
+      "low": "usual",
+      "hint": "Read the text in your usual volume and at your usual distance from the microphone."
     },
-    "holding": {
-      "title": "No change needed",
-      "text": "Keep speaking. When the peaks stay in the target range for {seconds} s, the level is adjusted."
+    "loud": {
+      "name": "Loud",
+      "low": "loud",
+      "hint": "Read the text as loudly as you ever speak."
+    }
+  },
+  "reading": {
+    "title": "Text to read aloud · time {count}: {loudness}",
+    "seconds": "{seconds} s",
+    "left": "Recording · {seconds} s left",
+    "silent": "There was no speech during the recording “{loudness}”. Record it again and read the text meanwhile."
+  },
+  "tile": {
+    "group": "Loudness of the recording",
+    "ready": "ready",
+    "recording": "● recording",
+    "done": "✓ recorded",
+    "redo": "record anew",
+    "silent": "no speech",
+    "next": "next",
+    "open": "open",
+    "goal": "Goal {from} to {to} dBFS",
+    "goalTo": "Goal up to {to} dBFS",
+    "record": "Record",
+    "abort": "Abort"
+  },
+  "result": {
+    "verdicts": {
+      "clipping": "Clipping",
+      "tooHigh": "Level too high",
+      "tooLow": "Level too low",
+      "noiseTooHigh": "Signal-to-noise ratio too low",
+      "retake": "Repeat a recording",
+      "inTarget": "Level in the target range"
     },
-    "adjusted": {
-      "title": "Level adjusted",
-      "text": "No change needed. Headroom to 0 dBFS: {value} dB."
+    "unit": "dBFS usual",
+    "group": "Recordings of the round",
+    "judgment": {
+      "snr": "Signal-to-noise ratio {value} dB",
+      "inside": "on goal",
+      "usualInside": "in the target range",
+      "usualAbove": "too high",
+      "usualBelow": "too low",
+      "above": "above {value} dBFS",
+      "below": "below {value} dBFS",
+      "nearNoise": "too close to the noise",
+      "clipped": "clipped"
     },
-    "toProfile": "To the profile"
+    "instruction": {
+      "os": {
+        "lower": "Lower the control in the operating system",
+        "raise": "Raise the control in the operating system",
+        "clipping": "Lower the control in the operating system clearly"
+      },
+      "device": {
+        "lower": "Turn down the knob on the device",
+        "raise": "Turn up the knob on the device",
+        "clipping": "Turn down the knob on the device clearly"
+      },
+      "lower": "By about {value} dB. Usual then lies in the target range, loud below {limit} dBFS. Record again afterwards.",
+      "raise": "By about {value} dB, until usual lies in the target range. Loud then stays below {limit} dBFS. Record again afterwards.",
+      "clipping": "{clips} while recording: the signal is cut off. Lower it by at least {value} dB and record again.",
+      "deviceNote": "The input volume of the operating system stays as it is.",
+      "spreadTitle": "Read loud a little quieter",
+      "spread": "Usual and loud lie too far apart to bring both into their range. Read loud a little quieter and record again.",
+      "noiseTitle": "Move closer to the microphone",
+      "noise": "The quiet recording lies only {value} dB above the noise floor ({noise} dBFS). Move closer to the microphone, then lower the control and record again.",
+      "retakeTitle": "Record “{loudness}” anew",
+      "retakeQuiet": "The quiet recording lies above {value} dBFS. Read the text more quietly and record “quiet” anew.",
+      "retakeLoud": "The loud recording lies below {value} dBFS. Read the text louder and record “loud” anew.",
+      "doneTitle": "Level adjusted",
+      "done": "No change needed. The profile keeps the three recordings. Test them by speaking freely in the tab {check}.",
+      "checkLink": "Check level",
+      "toProfile": "To the profile"
+    },
+    "clips": {
+      "one": "1 clipping",
+      "other": "{count} clippings"
+    },
+    "again": "Record again",
+    "retake": "Record “{loudness}” anew"
   },
   "help": {
     "title": "Where the control of the operating system is",
@@ -98,6 +144,7 @@
       "linux": "Settings › Sound › Input › choose the microphone › Volume (GNOME); otherwise in the volume control of the desktop under “Input devices”."
     },
     "noAccess": "A browser can neither read nor change this control.",
+    "openSettings": "Open the sound settings",
     "conference": "Conferencing programs may change the control by themselves. If the level changes without your doing, switch off the automatic adjustment of the microphone there."
   }
 }

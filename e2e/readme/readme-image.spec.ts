@@ -1,4 +1,4 @@
-import { installMicrophoneStub } from '../support/microphone-stub';
+import { installMicrophoneStub, setSyntheticPeak } from '../support/microphone-stub';
 import { expect, test } from '../support/fixtures';
 
 // Renders the picture at the top of the README with the real app (`npm run readme:image`): a
@@ -6,14 +6,19 @@ import { expect, test } from '../support/fixtures';
 // visibly.
 test('README picture', async ({ app }) => {
   test.slow();
-  await installMicrophoneStub(app.page, { peak: -8, label: 'USB Microphone' });
+  await installMicrophoneStub(app.page, { peak: -20, label: 'USB Microphone' });
   await app.open();
+  await app.chooseRecordingSeconds('3 s');
   await app.page.getByTestId('control-position').fill('47');
   await app.measureToggle.click();
-  await expect(app.verdict).toHaveText('Level in the target range');
-  // The goal of the tab: the level is adjusted after 10 s in the target range.
-  await expect(app.instruction).toHaveText('Level adjusted', { timeout: 20_000 });
-  // The focus ring of the switch is no part of the picture.
+  // The goal of the tab: a round whose three recordings lie in their ranges.
+  await app.record('quiet');
+  await setSyntheticPeak(app.page, -8);
+  await app.record('usual');
+  await setSyntheticPeak(app.page, -4.5);
+  await app.record('loud');
+  await expect(app.instruction).toHaveText('Level adjusted');
+  // The focus ring of the button is no part of the picture.
   await app.page.locator('h1').click();
   await app.page.screenshot({ path: 'docs/preview.png' });
 });

@@ -1,0 +1,199 @@
+<script setup lang="ts">
+import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+import { useAdjustStore } from '../adjust/adjust-store';
+import { useRoundStore } from '../adjust/round-store';
+import { formatDecimal } from '../lang/format';
+import { scalePosition } from '../level/decibel';
+import { LOUDNESSES, QUIET_ABOVE_NOISE_DB } from '../level/round';
+import type { RoundResult, RoundVerdict, Takes } from '../level/round';
+
+import { LINK_BUTTON, TEXT_BUTTON } from './control-styles';
+import { detectSystem, WINDOWS_SOUND_SETTINGS } from './operating-system';
+import {
+  goalText,
+  judgmentOf,
+  loudnessLow,
+  loudnessName,
+  PLACE_FILL,
+  roundInstructionOf,
+} from './round-view';
+
+// Step 2 of a round: the verdict of the round and what to do, then one row per recording with its
+// peak against its own range and its judgment. "Record again" starts the next round; a recording
+// read too loud or too quiet is recorded anew on its own.
+const props = defineProps<{ takes: Takes; result: RoundResult }>();
+defineEmits<{ goto: ['pegel' | 'profil'] }>();
+
+const { t } = useI18n();
+const rounds = useRoundStore();
+const { gainPlace } = storeToRefs(useAdjustStore());
+const system = detectSystem(navigator.userAgent);
+
+const DOT: Readonly<Record<RoundVerdict, string>> = {
+  inTarget: 'bg-[#4f8f5b]',
+  clipping: 'bg-[#b2402f]',
+  tooHigh: 'bg-[#c9962a]',
+  tooLow: 'bg-[#c9962a]',
+  noiseTooHigh: 'bg-[#c9962a]',
+  retake: 'bg-[#c9962a]',
+};
+const TICKS = [-60, -36, -24, -12, -6, 0] as const;
+const percent = (value: number): string => `${String(value)}%`;
+
+const view = computed(() => {
+  const { takes, result: judged } = props;
+  const rows = LOUDNESSES.map((loudness) => {
+    const take = takes[loudness];
+    const range = judged.ranges[loudness];
+    const place = judged.places[loudness];
+    const from = scalePosition(range.from);
+    const noise = range.from - QUIET_ABOVE_NOISE_DB;
+    return {
+      loudness,
+      goal: goalText(range),
+      fill: PLACE_FILL[place],
+      level: percent(scalePosition(take.peak)),
+      zone: { left: percent(from), width: percent(Math.max(0, scalePosition(range.to) - from)) },
+      noise: loudness === 'quiet' && Number.isFinite(noise) ? percent(scalePosition(noise)) : null,
+      value: t('level.values.dbfs', { value: formatDecimal(take.peak) }),
+      judgment: judgmentOf(loudness, place, range, take.peak),
+    };
+  });
+  return {
+    verdict: judged.verdict,
+    peak: formatDecimal(takes.usual.peak),
+    instruction: roundInstructionOf(judged, takes, gainPlace.value, system),
+    retake: judged.retake,
+    rows,
+  };
+});
+</script>
+
+<template>
+  <div class="flex flex-col gap-4" data-testid="result-view">
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <b class="flex items-center gap-2.5 text-2xl font-semibold" data-testid="round-verdict">
+        <span class="size-3.5 rounded-sm" :class="DOT[view.verdict]"></span>
+        {{ t(`adjust.result.verdicts.${view.verdict}`) }}
+      </b>
+      <span class="ml-auto font-mono text-2xl tabular-nums">
+        {{ view.peak }} <small class="text-xs text-zinc-500">{{ t('adjust.result.unit') }}</small>
+      </span>
+    </div>
+
+    <div
+      class="rounded-lg border border-zinc-400 bg-surface px-4 py-3 text-sm text-zinc-700"
+      data-testid="instruction"
+    >
+      <template v-if="view.instruction !== null">
+        <b class="mb-0.5 block text-lg font-semibold text-zinc-900" data-testid="instruction-title">
+          {{ view.instruction.title }}
+        </b>
+        <p>
+          {{ view.instruction.text }}
+          <a
+            v-if="view.instruction.settingsLink"
+            :href="WINDOWS_SOUND_SETTINGS"
+            :class="LINK_BUTTON"
+          >
+            {{ t('adjust.help.openSettings') }}
+          </a>
+        </p>
+      </template>
+      <template v-else>
+        <b class="mb-0.5 block text-lg font-semibold text-zinc-900" data-testid="instruction-title">
+          {{ t('adjust.result.instruction.doneTitle') }}
+        </b>
+        <i18n-t keypath="adjust.result.instruction.done" tag="p" scope="global">
+          <template #check>
+            <button
+              type="button"
+              :class="LINK_BUTTON"
+              data-testid="goto-pegel"
+              @click="$emit('goto', 'pegel')"
+            >
+              {{ t('adjust.result.instruction.checkLink') }}
+            </button>
+          </template>
+        </i18n-t>
+        <button
+          type="button"
+          :class="LINK_BUTTON"
+          data-testid="goto-profile"
+          @click="$emit('goto', 'profil')"
+        >
+          {{ t('adjust.result.instruction.toProfile') }}
+        </button>
+      </template>
+    </div>
+
+    <div class="grid gap-1.5" role="group" :aria-label="t('adjust.result.group')">
+      <div
+        v-for="row in view.rows"
+        :key="row.loudness"
+        class="grid grid-cols-[10.5rem_minmax(0,1fr)_6rem_10rem] items-center gap-2.5 text-[13px]"
+        :data-testid="`row-${row.loudness}`"
+      >
+        <span class="grid leading-tight">
+          <b class="font-semibold">{{ loudnessName(row.loudness) }}</b>
+          <small class="text-[11px] text-zinc-500">{{ row.goal }}</small>
+        </span>
+        <div class="relative h-3.5 overflow-hidden rounded border border-zinc-500 bg-zinc-100">
+          <div
+            v-if="row.noise !== null"
+            class="absolute inset-y-0 left-0 z-[1] bg-[repeating-linear-gradient(135deg,#71717a59_0_3px,transparent_3px_6px)]"
+            :style="{ width: row.noise }"
+          ></div>
+          <div
+            class="absolute inset-y-0 z-[1] border-x-2 border-dashed border-zinc-900 bg-[#4f8f5b]/20"
+            :style="row.zone"
+          ></div>
+          <div
+            class="absolute inset-y-0 left-0"
+            :class="row.fill"
+            :style="{ width: row.level }"
+            data-testid="row-fill"
+          ></div>
+        </div>
+        <span class="text-right font-mono tabular-nums">{{ row.value }}</span>
+        <span class="flex items-center gap-2 text-xs font-semibold" data-testid="row-judgment">
+          <span class="size-2.5 shrink-0 rounded-sm" :class="row.fill"></span>
+          {{ row.judgment }}
+        </span>
+      </div>
+      <div
+        class="grid grid-cols-[10.5rem_minmax(0,1fr)_6rem_10rem] gap-2.5 text-[10px] text-zinc-500"
+        aria-hidden="true"
+      >
+        <span class="relative col-start-2 h-3.5">
+          <span
+            v-for="tick in TICKS"
+            :key="tick"
+            class="absolute -translate-x-1/2 tabular-nums first:translate-x-0 last:-translate-x-full"
+            :style="{ left: percent(scalePosition(tick)) }"
+            >{{ formatDecimal(tick, 0) }}</span
+          >
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <button
+        id="round-again"
+        type="button"
+        :class="TEXT_BUTTON"
+        data-testid="round-again"
+        @click="view.retake === null ? rounds.again() : rounds.retake(view.retake)"
+      >
+        {{
+          view.retake === null
+            ? t('adjust.result.again')
+            : t('adjust.result.retake', { loudness: loudnessLow(view.retake) })
+        }}
+      </button>
+    </div>
+  </div>
+</template>

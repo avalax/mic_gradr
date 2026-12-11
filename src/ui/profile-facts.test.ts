@@ -74,12 +74,14 @@ describe('projectFacts', () => {
     expect(values(projectFacts(sampleProfile(), true))).toEqual({
       profile: 'Mikrofon (USB Audio Device)',
       adjustedAt: expect.stringMatching(/^08\.12\.2026/) as string,
-      recording: '10 s, enthalten',
+      recording: 'leise, normal, laut · je 10 s, enthalten',
     });
   });
 
-  it('names whether the file takes the sound recording, and when there is none', () => {
-    expect(values(projectFacts(sampleProfile(), false)).recording).toBe('10 s, nicht enthalten');
-    expect(values(projectFacts(sampleProfile({ recording: null }), true)).recording).toBe('keine');
+  it('names whether the file takes the recordings, and when there are none', () => {
+    expect(values(projectFacts(sampleProfile(), false)).recording).toBe(
+      'leise, normal, laut · je 10 s, nicht enthalten',
+    );
+    expect(values(projectFacts(sampleProfile({ recordings: null }), true)).recording).toBe('keine');
   });
 });

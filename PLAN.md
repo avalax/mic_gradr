@@ -17,7 +17,8 @@ level right before it counts. The sound never leaves the browser.
 The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html); they are the
 specification until the tabs are built. The tab "Aussteuern" is being rebuilt as a loop of
 recordings and results, planned step by step in
-[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md).
+[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md); the rounds are built,
+playing the recordings and the estimated position of the control ("Richtwert") follow.
 
 ## 2. User interface
 
@@ -45,16 +46,29 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   in the operating system (preset) or on the audio interface or microphone. The choice only decides
   the wording of the instruction; it is kept per microphone in `localStorage` (`src/adjust/`), since
   a headset and an audio interface are set in different places, and a microphone measured for the
-  first time takes the choice on the screen. Under the meter the instruction names the control, the
-  direction and the change in dB (`guidance.ts`); on Windows it links to the sound settings
-  (`ms-settings:sound`), the only system that offers a web page such an address. Where it can name
-  no change of the control (no speech, a processed signal, too much noise), the advice of the tab
-  "Check level" stands there. Beside the stage the side column "Steps" marks what is done and takes the
-  position of the control, which the user may note for the profile (free text, kept as long as the
-  page). The text column
-  holds the text to read aloud (the opening of "The North Wind and the Sun", the usual text for
-  speech samples) and the help on where the control of the operating system lies, with the system
-  of the browser chosen first (`operating-system.ts`, after the user agent).
+  first time takes the choice on the screen. The stage shows the rounds (below) in two views:
+  - **Recording** (`RecordingView.vue`): the text to read aloud (the opening of "The North Wind and
+    the Sun", the usual text for speech samples) with its round and loudness in the heading
+    ("1st time: quiet") and its type after the loudness, a time bar that runs once per recording,
+    and the read words marked in the colour of the level at the moment they were read. Below it
+    three tiles (`TakeTiles.vue`), a radio group with a column each on a shared dB axis: the chosen
+    tile follows the microphone live with the held speech peak of the meter, a recorded one shows
+    its peak; the head names the state, ● records and ■ aborts. A silent or processed signal is
+    named under the tiles with the advice of "Check level".
+  - **Result** (`ResultView.vue`): the verdict of the round with the usual peak, the instruction
+    that names the control, the direction and the change in dB (`round-view.ts`), on Windows with
+    the link to the sound settings (`ms-settings:sound`, the only system that offers a web page such
+    an address), and one row per recording with its peak against its own range and its judgment.
+    "Record again" starts the next round; a recording read too loud or too quiet is recorded anew on
+    its own. A completed adjustment links to "Check level" and to the profile.
+
+  Every fill of the tab (column, row, word mark) is green inside the range of its loudness, yellow
+  above, gray below and red when clipped; range edges are dashed in the colour of the text. Beside
+  the stage the side column "Steps" marks what is done and takes the position of the control,
+  which the user may note for the profile (free text, kept as long as the page). The text column
+  says how the tab goes and where the control of the operating system lies, with the system of the
+  browser chosen first (`operating-system.ts`, after the user agent).
+
 - **Check level** ("Prüfen", `src/ui/LevelTab.vue`, id `pegel`): where the finished adjustment is
   tested by speaking freely; the name says so, since "Level" alone did not. The same stage with the
   advice under the meter, the mean and the history of the last 10 s, and the side column "Values"
@@ -74,11 +88,16 @@ the view. A second button "Start measurement" on the stage, green or outlined, w
 dropped by the user. They share the verdict line (`VerdictLine.vue`, with the signal-to-noise
 ratio instead of the peak when that is too low).
 
-**Adjusted:** the level counts as adjusted once the verdict stayed "in the target range" for 10 s of
-audio time without a break (`ADJUSTED_AFTER_SECONDS`, counted per block in the microphone store).
-The tab then reads "Level adjusted", and the profile comes into being (section 6); leaving the
-target range starts the count afresh, and the next completion replaces the profile. The tab "Adjust
-level" otherwise names the change at the control under its name ("Lower the control by about 6 dB").
+**Rounds** (`src/adjust/round-store.ts`): the same text is recorded quiet, usual and loud. A
+recording starts the values of the meter afresh and ends with the block that reaches the length the
+settings name, in audio time of the measurement (a watch with `flush: 'sync'`, so that this block
+belongs to it); its values are those of the meter (`readTake`) and its sound the fresh samples since
+the start. A recording without speech keeps its tile chosen. After each recording the next missing
+loudness is chosen; after the third the result follows. A round whose three recordings lie in their
+ranges completes the adjustment: the tab reads "Level adjusted", and the profile comes into being
+(section 6); the next completion replaces it. Stopping the measurement aborts a running recording;
+another microphone starts again with round 1. Under its name the tab names the round while it
+records and the change at the control after it ("Lower the control by about 6 dB").
 
 ## 4. Level measurement
 
@@ -109,6 +128,16 @@ Pure logic in `src/level/`, without Vue and without the browser; a lint zone kee
   because no control is marked in dB. A clipped signal drops at least by the reserve above the
   target (6 dB with the preset), at least 1 dB where the target reaches 0 dBFS, since the clipped
   peak hides how high it really was.
+- **Round** (`round.ts`): each loudness has its range. Quiet reaches from 20 dB above the noise floor
+  of the quiet recording up to the start of the target, usual is the target range, loud reaches from
+  its end up to −3 dBFS. A recording lies below, inside or above its range, or is clipped. The
+  verdict of the round, the most urgent first: clipping, too high (usual above its range or loud
+  above −3 dBFS), too low (usual below its range), noise too high (quiet below its range), repeat a
+  recording (quiet read too loud or loud too quiet), in the target range. The change moves the usual
+  peak to the middle of the target, but only so far that the loud one stays at or below −3 dBFS. A
+  clipped round lowers at least by the larger of the two steps, the usual peak to the middle and the
+  loud one to −3 dBFS, and at least by 1 dB, since the clipped peak hides how high it really was.
+  Where the limit leaves no room for usual and loud, the result asks to read loud more quietly.
 
 The values above are assumptions. They were checked on the reading text of the app, spoken by the
 Windows speech synthesizer (voice Hedda, 48 kHz, 21 s) with added uniform noise: at gains of −18,
@@ -154,8 +183,8 @@ imports from the components.
   value when it is left or stepped; a value the range cannot take (off the scale, a fraction, the
   start not below the end) gives way to the one that applies. The range is kept in `localStorage` as
   JSON (`preference.ts`); a stored text the settings would not accept gives the preset. The section
-  "Sound recording" (`RecordingSettings.vue`) chooses 5, 10, 20 or 30 s, preset 10 s, kept in
-  `localStorage`.
+  "Sound recording" (`RecordingSettings.vue`) chooses the length of each recording of a round, 3, 5
+  or 10 s, preset 5 s, kept in `localStorage`.
 - **Store** (`microphone-store.ts`): idle, starting, live or error. Each start begins a new meter. A
   start that a stop or a newer start overtook closes what it opened and reports nothing. When the
   browser ends the track (the device was unplugged), the measurement ends with "disconnected". After
@@ -163,9 +192,11 @@ imports from the components.
   If the browser processes the signal anyway, the verdict is "measurement not reliable". The store
   holds the target range: verdict, adjustment, meters, history and the texts that name the range
   follow a change at once. The profile table judges its peak against the range that applies. It
-  keeps the fresh samples of the last 30 s, the longest recording, in a ring
-  (`src/level/sample-tail.ts`), filled before the meter, so that the block that completes the
-  adjustment belongs to the recording; the ring begins afresh with the values.
+  keeps the fresh samples of the last 10 s, the longest recording, in a ring
+  (`src/level/sample-tail.ts`), filled before the meter, so that the block that ends a recording
+  belongs to it; the ring begins afresh with the values, so that a recording holds its own sound
+  alone. A late frame leaves a gap (above): in the acceptance tests a recording of 3 s once lacked
+  27 ms.
 - **Acceptance tests** replace `getUserMedia` with a tone in syllables of 300 ms
   (`e2e/support/microphone-stub.ts`), the same in Chrome and Firefox; the fake microphones of the
   browsers differ (a file in Chrome, a steady tone in Firefox). Firefox starts an `AudioContext` only
@@ -180,31 +211,32 @@ imports from the components.
 `src/profile/` and `src/project/`, after the project of cam_gradr, smaller: there is exactly one
 profile, without a name, a list or a way to delete it.
 
-- **Profile** (`profile-store.ts`): made in the block that completes the adjustment (a watch with
-  `flush: 'sync'`, so that the values are those of that block): the name of the microphone, the
-  place of the control, the speech peak, the mean, the signal-to-noise ratio, the noted position of
-  the control, the time and the sound of the seconds the settings name. Pauses of digital silence
+- **Profile** (`profile-store.ts`): made when a round completes the adjustment (the round store
+  tells it): the name of the microphone, the place of the control, the speech peak, the mean and
+  the signal-to-noise ratio of the usual recording, the noted position of the control, the time and
+  the three recordings of the round. Pauses of digital silence
   give an infinite signal-to-noise ratio, which no JSON file can hold; the profile keeps it as not
   measured. It is kept in the IndexedDB of the
   starter (`src/storage/`, store `profile`), until the next completion or a loaded project replaces
   it. Version 2 of the database drops the store `notes` of the sample app of the starter, which
   version 1 had made in browsers that opened the app back then. A refused storage is named in the
-  profile card; the profile then lasts as long as the page. A profile kept before there were sound
-  recordings loads without one.
+  profile card; the profile then lasts as long as the page. A profile kept before the rounds loads
+  without recordings.
 - **Project file** (`project.ts`): JSON in the format `mic_gradr-project/1` with the profile and
   when it was saved, under the name `mic_gradr-project.json` (as `cam_gradr-project.json`; the
   mockup had a German file name). Reading checks every entry of the profile and names the first
-  wrong one; the reasons are kept as keys and translated when shown. Beside the profile stands its
-  sound recording, as cam_gradr keeps its still images: a WAV file with one channel of 16-bit
-  samples (`wav.ts`) written as Base64 (`base64.ts`, from cam_gradr), with the encoding
-  `wav-base64`; 10 s at 48 kHz make 1.3 MB. Without the checkbox, or in a profile without a sound
-  recording, the entry is missing, and such a file loads with none. Reading takes only the WAV files
-  it writes; anything else is "the sound recording is not valid".
+  wrong one; the reasons are kept as keys and translated when shown. Beside the profile stand its
+  recordings under `recordings.quiet`, `.usual` and `.loud`, as cam_gradr keeps its still images:
+  each a WAV file with one channel of 16-bit samples (`wav.ts`) written as Base64 (`base64.ts`, from
+  cam_gradr), with the encoding `wav-base64`; 5 s at 48 kHz make 640 KB each. Without the checkbox,
+  or in a profile without recordings, the entry is missing, and such a file loads with none.
+  Reading takes only the three WAV files it writes; anything else is "a sound recording is not
+  valid".
 - **Saving and loading** (`project-store.ts`, `project-file.ts`, `ProjectBar.vue`): where the
   browser has the system dialogs (Chrome, Edge) the file is chosen there, and saving returns to the
   folder of the last file; otherwise (Firefox) the file is downloaded and loaded through the file
   input. Saving needs a profile. There is no message after saving; a failure floats at the bottom of
   the page (`ProjectStatus.vue`) with the reason in the words of the app (`file-problem.ts`), and
   what the browser threw goes to the console. The checkbox for the sound recording is preset and
-  not kept beyond the page, as the checkboxes of cam_gradr. The app plays the recording nowhere; the
-  mockups show no player.
+  not kept beyond the page, as the checkboxes of cam_gradr. Playing the recordings follows in step 4
+  of the plan.

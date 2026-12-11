@@ -107,28 +107,40 @@ describe('useMicrophoneStore', () => {
     ).toEqual({ peak: { from: -18, to: -10 }, mean: { from: -30, to: -20 } });
   });
 
-  it('keeps the sound of the last seconds the settings name, up to the newest block', async () => {
+  it('keeps the sound of the last seconds, up to the newest block, and the length of a recording', async () => {
     const { store, tap } = setup();
-    expect(store.recordingSeconds).toBe(10);
+    expect(store.recordingSeconds).toBe(5);
     await store.start();
-    expect(store.recording()).toBeNull();
+    expect(store.recordingOf(5).samples).toHaveLength(0);
     tap.feed(4, -20, -30);
-    expect(store.recording()?.samples).toHaveLength(192_000);
+    expect(store.measuredSeconds).toBeCloseTo(4, 6);
+    expect(store.recordingOf(5).samples).toHaveLength(192_000);
     tap.feed(10, -8, -20);
     tap.feed(0.02, -1, -10);
-    const recording = store.recording();
-    expect(recording?.sampleRate).toBe(48_000);
-    expect(recording?.samples).toHaveLength(480_000);
-    // The oldest sample is 10 s old, the newest one belongs to the last block.
-    expect(recording?.samples[0]).toBeCloseTo(10 ** (-8 / 20), 6);
-    expect(recording?.samples.at(-1)).toBeCloseTo(10 ** (-1 / 20), 6);
-    store.setRecordingSeconds(30);
-    expect(store.recording()?.samples).toHaveLength(672_960);
+    const recording = store.recordingOf(5);
+    expect(recording.sampleRate).toBe(48_000);
+    expect(recording.samples).toHaveLength(240_000);
+    // The oldest sample is 5 s old, the newest one belongs to the last block.
+    expect(recording.samples[0]).toBeCloseTo(10 ** (-8 / 20), 6);
+    expect(recording.samples.at(-1)).toBeCloseTo(10 ** (-1 / 20), 6);
+    expect(store.recordingOf(30).samples).toHaveLength(480_000);
+    store.setRecordingSeconds(10);
     // Forgetting the values forgets the sound.
     store.resetValues();
-    expect(store.recording()).toBeNull();
+    expect(store.measuredSeconds).toBe(0);
+    expect(store.recordingOf(5).samples).toHaveLength(0);
     setActivePinia(createPinia());
-    expect(useMicrophoneStore().recordingSeconds).toBe(30);
+    expect(useMicrophoneStore().recordingSeconds).toBe(10);
+  });
+
+  it('reads the values since the last reset as one recording', async () => {
+    const { store, tap } = setup();
+    await store.start();
+    tap.speak(3, -30, -40);
+    store.resetValues();
+    tap.speak(3, -8, -20);
+    expect(store.takeReadings()).toMatchObject({ clips: 0 });
+    expect(store.takeReadings().peak).toBeCloseTo(-8, 6);
   });
 
   it('opens the chosen microphone, at once while it measures and else at the start', async () => {
@@ -168,26 +180,6 @@ describe('useMicrophoneStore', () => {
     await store.start();
     tap.speak(3, -2, -14);
     expect(store.adjustment).toEqual({ direction: 'lower', decibels: 7, atLeast: false });
-  });
-
-  it('counts the level as adjusted after 10 s in the target range without a break', async () => {
-    const { store, tap } = setup();
-    await store.start();
-    tap.speak(9.8, -8, -20);
-    expect(store.verdict).toBe('inTarget');
-    expect(store.adjusted).toBe(false);
-    tap.speak(0.4, -8, -20);
-    expect(store.adjusted).toBe(true);
-    // Leaving the target range starts the count afresh.
-    tap.speak(4, -2, -14);
-    expect(store.adjusted).toBe(false);
-    tap.speak(4, -8, -20);
-    expect(store.verdict).toBe('inTarget');
-    expect(store.adjusted).toBe(false);
-    tap.speak(10, -8, -20);
-    store.resetValues();
-    tap.speak(3, -8, -20);
-    expect(store.adjusted).toBe(false);
   });
 
   it('names the measured microphone only while it is measured and the browser tells it', async () => {

@@ -15,6 +15,8 @@
     "lower": "Lower the control by about {value} dB",
     "raise": "Raise the control by about {value} dB",
     "lowerAtLeast": "Lower the control by at least {value} dB",
-    "adjusted": "Level adjusted"
+    "adjusted": "Level adjusted",
+    "round": "Round {round} · recording",
+    "recording": "Round {round} · recording runs"
   }
 }

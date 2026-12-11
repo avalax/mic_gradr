@@ -1,15 +1,13 @@
 {
   "intro": {
-    "choose": "Wähle, wo die Eingangslautstärke eingestellt wird, und lies den Text vor. Die Anzeige nennt, in welche Richtung der Regler zu ändern ist, und folgt der Änderung sofort.",
-    "finish": "Ändere den Regler, bis das Urteil „Pegel im Zielbereich“ lautet. Damit ist die Aussteuerung abgeschlossen und das Profil entsteht."
+    "choose": "Wähle, wo die Eingangslautstärke eingestellt wird, und nimm den Text dreimal auf: leise, normal und laut. Das Ergebnis nennt für jede Aufnahme den Pegel und, um wie viel der Regler zu ändern ist.",
+    "finish": "Ändere den Regler und nimm erneut auf, bis das Ergebnis „Pegel im Zielbereich“ lautet. Damit ist die Aussteuerung abgeschlossen und das Profil entsteht."
   },
   "sample": {
-    "title": "Text zum Einspielen",
     "text": "Einst stritten sich Nordwind und Sonne, wer von ihnen beiden wohl der Stärkere wäre, als ein Wanderer, der in einen warmen Mantel gehüllt war, des Weges daherkam."
   },
-  "hint": "Lies den Text zum Einspielen in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.",
   "placeholder": "Für die Aussteuerung ist der Zugriff auf das Mikrofon erforderlich.",
-  "privacy": "Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die letzten {seconds} s vor dem Abschluss der Aussteuerung, für das Profil.",
+  "privacy": "Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die drei Aufnahmen; die der letzten Runde behält das Profil.",
   "place": {
     "question": "Wo wird die Eingangslautstärke eingestellt?",
     "os": {
@@ -26,62 +24,110 @@
   "steps": {
     "band": "Ablauf",
     "place": "Ort des Reglers wählen",
-    "read": "Text vorlesen",
-    "noSpeech": "noch keine Sprache",
-    "peak": "Spitze {value} dBFS",
-    "change": "Regler ändern",
+    "record": "Aufnahme",
+    "recordDetail": "leise, normal, laut, je {seconds} s",
+    "result": "Ergebnis",
     "untilTarget": "bis der Pegel im Zielbereich liegt",
     "position": "Stellung des Reglers (freiwillig)",
     "positionNote": "Mit dem Abschluss entsteht das {profile}; es übernimmt diese Angabe.",
     "profileLink": "Profil"
   },
-  "instruction": {
-    "openSettings": "Soundeinstellungen öffnen",
-    "os": {
-      "noSignal": {
-        "title": "Stummschaltung prüfen",
-        "text": "Das Mikrofon liefert Stille. Prüfe, ob es am Gerät oder im Betriebssystem stummgeschaltet ist und ob der Regler über 0 steht."
-      },
-      "tooLow": {
-        "title": "Regler im Betriebssystem erhöhen",
-        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Steht der Regler bereits auf 100, verringere den Abstand zum Mikrofon."
-      },
-      "tooHigh": {
-        "title": "Regler im Betriebssystem senken",
-        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter."
-      },
-      "clipping": {
-        "title": "Regler im Betriebssystem deutlich senken",
-        "text": "{clips}: Das Signal ist abgeschnitten. Senke um mindestens {value} dB."
-      }
+  "band": {
+    "recording": "Aufnahme · Runde {round} · {device}",
+    "result": "Ergebnis · Runde {round} · {device}"
+  },
+  "loudness": {
+    "quiet": {
+      "name": "Leise",
+      "low": "leise",
+      "hint": "Lies den Text so leise, wie du beim Sprechen werden kannst."
     },
-    "device": {
-      "noSignal": {
-        "title": "Anschluss und Regler prüfen",
-        "text": "Das Mikrofon liefert Stille. Prüfe das Kabel, die Stummschaltung am Gerät und, bei einem Kondensatormikrofon, die Phantomspeisung (48 V)."
-      },
-      "tooLow": {
-        "title": "Regler am Gerät aufdrehen",
-        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Reicht der Regler nicht aus, verringere den Abstand zum Mikrofon. Die Eingangslautstärke des Betriebssystems bleibt unverändert."
-      },
-      "tooHigh": {
-        "title": "Regler am Gerät zurückdrehen",
-        "text": "Um etwa {value} dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter. Die Eingangslautstärke des Betriebssystems bleibt unverändert."
-      },
-      "clipping": {
-        "title": "Regler am Gerät deutlich zurückdrehen",
-        "text": "{clips}: Das Signal ist abgeschnitten, bevor es den Rechner erreicht. Der Regler des Betriebssystems behebt das nicht."
-      }
+    "usual": {
+      "name": "Normal",
+      "low": "normal",
+      "hint": "Lies den Text in üblicher Lautstärke und im üblichen Abstand zum Mikrofon."
     },
-    "holding": {
-      "title": "Keine Änderung erforderlich",
-      "text": "Sprich weiter. Bleiben die Spitzen {seconds} s lang im Zielbereich, ist die Aussteuerung abgeschlossen."
+    "loud": {
+      "name": "Laut",
+      "low": "laut",
+      "hint": "Lies den Text so laut, wie du beim Sprechen höchstens wirst."
+    }
+  },
+  "reading": {
+    "title": "Text zum Einspielen · {count}. Mal: {loudness}",
+    "seconds": "{seconds} s",
+    "left": "Aufnahme · noch {seconds} s",
+    "silent": "Während der Aufnahme „{loudness}“ lag kein Sprachsignal an. Nimm sie erneut auf und lies dabei den Text."
+  },
+  "tile": {
+    "group": "Lautstärke der Aufnahme",
+    "ready": "bereit",
+    "recording": "● nimmt auf",
+    "done": "✓ aufgenommen",
+    "redo": "neu aufnehmen",
+    "silent": "keine Sprache",
+    "next": "als Nächstes",
+    "open": "offen",
+    "goal": "Ziel {from} bis {to} dBFS",
+    "goalTo": "Ziel bis {to} dBFS",
+    "record": "Aufnehmen",
+    "abort": "Abbrechen"
+  },
+  "result": {
+    "verdicts": {
+      "clipping": "Übersteuerung",
+      "tooHigh": "Pegel zu hoch",
+      "tooLow": "Pegel zu niedrig",
+      "noiseTooHigh": "Rauschabstand zu gering",
+      "retake": "Aufnahme wiederholen",
+      "inTarget": "Pegel im Zielbereich"
     },
-    "adjusted": {
-      "title": "Aussteuerung abgeschlossen",
-      "text": "Keine Änderung erforderlich. Reserve bis 0 dBFS: {value} dB."
+    "unit": "dBFS normal",
+    "group": "Aufnahmen der Runde",
+    "judgment": {
+      "snr": "Rauschabstand {value} dB",
+      "inside": "im Ziel",
+      "usualInside": "im Zielbereich",
+      "usualAbove": "zu hoch",
+      "usualBelow": "zu niedrig",
+      "above": "über {value} dBFS",
+      "below": "unter {value} dBFS",
+      "nearNoise": "zu nah am Rauschen",
+      "clipped": "übersteuert"
     },
-    "toProfile": "Zum Profil"
+    "instruction": {
+      "os": {
+        "lower": "Regler im Betriebssystem senken",
+        "raise": "Regler im Betriebssystem erhöhen",
+        "clipping": "Regler im Betriebssystem deutlich senken"
+      },
+      "device": {
+        "lower": "Regler am Gerät zurückdrehen",
+        "raise": "Regler am Gerät aufdrehen",
+        "clipping": "Regler am Gerät deutlich zurückdrehen"
+      },
+      "lower": "Um etwa {value} dB. Normal liegt dann im Zielbereich, laut unter {limit} dBFS. Nimm danach erneut auf.",
+      "raise": "Um etwa {value} dB, bis normal im Zielbereich liegt. Laut bleibt dann unter {limit} dBFS. Nimm danach erneut auf.",
+      "clipping": "{clips} beim Aufnehmen: Das Signal ist abgeschnitten. Senke um mindestens {value} dB und nimm erneut auf.",
+      "deviceNote": "Die Eingangslautstärke des Betriebssystems bleibt unverändert.",
+      "spreadTitle": "Laut etwas leiser lesen",
+      "spread": "Normal und laut liegen zu weit auseinander, um beide in ihren Bereich zu bringen. Lies laut etwas leiser und nimm erneut auf.",
+      "noiseTitle": "Abstand zum Mikrofon verringern",
+      "noise": "Die leise Aufnahme liegt nur {value} dB über dem Grundrauschen ({noise} dBFS). Verringere den Abstand zum Mikrofon, senke danach den Regler und nimm erneut auf.",
+      "retakeTitle": "„{loudness}“ neu aufnehmen",
+      "retakeQuiet": "Die leise Aufnahme liegt über {value} dBFS. Lies den Text leiser und nimm „leise“ neu auf.",
+      "retakeLoud": "Die laute Aufnahme liegt unter {value} dBFS. Lies den Text lauter und nimm „laut“ neu auf.",
+      "doneTitle": "Aussteuerung abgeschlossen",
+      "done": "Keine Änderung erforderlich. Das Profil hält die drei Aufnahmen fest. Testen lässt sie sich mit freiem Sprechen im Reiter {check}.",
+      "checkLink": "Prüfen",
+      "toProfile": "Zum Profil"
+    },
+    "clips": {
+      "one": "1 Übersteuerung",
+      "other": "{count} Übersteuerungen"
+    },
+    "again": "Erneut aufnehmen",
+    "retake": "„{loudness}“ neu aufnehmen"
   },
   "help": {
     "title": "Wo der Regler des Betriebssystems liegt",
@@ -98,6 +144,7 @@
       "linux": "Einstellungen › Audio › Eingabe › Mikrofon wählen › Lautstärke (GNOME); sonst in der Lautstärkeregelung des Desktops unter „Eingabegeräte“."
     },
     "noAccess": "Ein Browser kann diesen Regler weder lesen noch ändern.",
+    "openSettings": "Soundeinstellungen öffnen",
     "conference": "Konferenzprogramme können den Regler selbsttätig verstellen. Ändert sich der Pegel ohne Zutun, schalte dort die automatische Anpassung des Mikrofons ab."
   }
 }

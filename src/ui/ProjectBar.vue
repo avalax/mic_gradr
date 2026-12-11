@@ -16,8 +16,8 @@ const { t } = useI18n();
 const project = useProjectStore();
 const { withRecording } = storeToRefs(project);
 const { profile } = storeToRefs(useProfileStore());
-// The checkbox for the sound recording shows while the profile has one.
-const hasRecording = computed(() => (profile.value?.recording ?? null) !== null);
+// The checkbox for the recordings shows while the profile has them.
+const hasRecording = computed(() => (profile.value?.recordings ?? null) !== null);
 
 function checked(event: Event): boolean {
   return (event.target as HTMLInputElement).checked;
