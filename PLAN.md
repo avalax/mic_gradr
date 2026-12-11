@@ -127,6 +127,16 @@ imports from the components.
   frame is skipped, or its samples would count twice. An `AudioWorklet` would deliver every sample
   exactly once, but needs a module of its own in the worklet scope; the analyser is enough for peaks
   and levels.
+- **Settings** (`MicrophoneSettings.vue`, `ProcessingSettings.vue`), the first two sections of the
+  menu behind the gear, after the camera of cam_gradr: the microphone is chosen in a list with the
+  default one first; a choice applies at once and starts the values afresh, and it is not kept
+  beyond the page. Below it what the browser reports about the track (sample rate, channels,
+  resolution, latency, muted), "not reported" where it says nothing; Firefox reports only the
+  channels. The processing section names what the browser really does and offers to measure with
+  the processing of conferencing programs (kept in `localStorage`): the app then asks for gain
+  control, noise and echo suppression, and judges the level it gets, since that is what the user
+  wants to see. Without that choice a processing the browser applies anyway makes the verdict
+  "measurement not reliable", whose advice points to this section.
 - **Store** (`microphone-store.ts`): idle, starting, live or error. Each start begins a new meter. A
   start that a stop or a newer start overtook closes what it opened and reports nothing. When the
   browser ends the track (the device was unplugged), the measurement ends with "disconnected". After

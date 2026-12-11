@@ -21,5 +21,45 @@
     "inUse": "The microphone is in use or cannot be read. Close other programs that use it and start the measurement again.",
     "disconnected": "The microphone was disconnected. Connect it and start the measurement again.",
     "unknown": "The measurement could not be started."
+  },
+  "settings": {
+    "device": "Measured microphone",
+    "default": "Default microphone",
+    "unnamed": "Microphone {number}",
+    "facts": {
+      "sampleRate": "Sample rate",
+      "channelCount": "Channels",
+      "sampleSize": "Resolution",
+      "latency": "Latency",
+      "muted": "Muted on the device"
+    },
+    "values": {
+      "hertz": "{value} Hz",
+      "kilohertz": "{value} kHz",
+      "mono": "1 (mono)",
+      "stereo": "2 (stereo)",
+      "monoShort": "mono",
+      "stereoShort": "stereo",
+      "channels": "{count} channels",
+      "bits": "{value} bit",
+      "milliseconds": "{value} ms",
+      "yes": "yes",
+      "no": "no",
+      "notReported": "not reported"
+    },
+    "note": "What the browser reports about the device. Where it reports nothing, it says “not reported”.",
+    "waiting": "What the browser reports appears once the measurement runs."
+  },
+  "processing": {
+    "raw": "For the measurement the app asks for the unprocessed signal. The list names what the browser really delivers.",
+    "processed": "The app asks for the signal with the processing that conferencing programs use. The list names what the browser really delivers.",
+    "facts": {
+      "autoGainControl": "Automatic gain control",
+      "noiseSuppression": "Noise suppression",
+      "echoCancellation": "Echo cancellation"
+    },
+    "on": "on",
+    "off": "off",
+    "use": "Measure with the processing that conferencing programs in the browser use (the level is then not the one of the input)"
   }
 }

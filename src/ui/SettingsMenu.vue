@@ -4,17 +4,23 @@ import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useLanguageStore } from '../lang/language-store';
+import { useMicrophoneStore } from '../microphone/microphone-store';
 import { useThemeStore } from '../theme/theme-store';
 
 import { CHEVRON_PATH, GEAR_PATHS } from './icons';
 import LanguageSettings from './LanguageSettings.vue';
 import LineIcon from './LineIcon.vue';
+import { microphoneSummary } from './microphone-facts';
+import MicrophoneSettings from './MicrophoneSettings.vue';
+import ProcessingSettings from './ProcessingSettings.vue';
 import ThemeSettings from './ThemeSettings.vue';
 
 // The sections of the menu in their order, each with its content; the heading is
 // `settings.sections.<key>`. Settings of the app's own subject come first, language and appearance
 // last.
 const SECTIONS = [
+  { key: 'microphone', body: MicrophoneSettings },
+  { key: 'processing', body: ProcessingSettings },
   { key: 'language', body: LanguageSettings },
   { key: 'theme', body: ThemeSettings },
 ] as const;
@@ -26,7 +32,7 @@ const { t } = useI18n();
 const open = ref(false);
 const gear = useTemplateRef<HTMLButtonElement>('gear');
 // Expanded section (at most one); when collapsed, a short summary of the state is shown on the right.
-const section = ref<Section | null>('language');
+const section = ref<Section | null>('microphone');
 
 function toggle(next: Section): void {
   section.value = section.value === next ? null : next;
@@ -34,8 +40,11 @@ function toggle(next: Section): void {
 
 const { summary: languageSummary } = storeToRefs(useLanguageStore());
 const { summary: themeSummary } = storeToRefs(useThemeStore());
+const { devices, selectedDeviceId, facts, processing } = storeToRefs(useMicrophoneStore());
 
 const summaries = computed<Record<Section, string>>(() => ({
+  microphone: microphoneSummary(devices.value, selectedDeviceId.value, facts.value),
+  processing: t(`microphone.processing.${processing.value ? 'on' : 'off'}`),
   language: languageSummary.value,
   theme: themeSummary.value,
 }));

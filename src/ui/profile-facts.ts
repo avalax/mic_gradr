@@ -3,11 +3,7 @@ import { formatDateTime, formatDecimal } from '../lang/format';
 import { distanceTo, SPEECH_TARGET } from '../level/verdict';
 import type { Profile } from '../profile/profile';
 
-export interface Fact {
-  key: string;
-  label: string;
-  value: string;
-}
+import type { Fact } from './fact';
 
 // Where the peak of the profile lies against the target range. A profile comes into being in it,
 // but a loaded file may say otherwise, and the table names what it holds.

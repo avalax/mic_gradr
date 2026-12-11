@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { flushPromises } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -19,6 +20,7 @@ const named = (name: string): Error => new DOMException(name, name);
 
 describe('useMicrophoneStore', () => {
   beforeEach(() => {
+    localStorage.clear();
     setActivePinia(createPinia());
   });
 
@@ -49,6 +51,57 @@ describe('useMicrophoneStore', () => {
     await store.start();
     tap.speak(3, -8, -20);
     expect(store.verdict).toBe('unreliable');
+  });
+
+  it('asks for the processing of conferencing programs on request and judges what it gets', async () => {
+    const { store, tap, microphone } = setup({ autoGainControl: true });
+    expect(store.processing).toBe(false);
+    await store.start();
+    expect(microphone.state.request).toEqual({ deviceId: null, processing: false });
+    await store.setProcessing(true);
+    expect(microphone.state.request).toEqual({ deviceId: 'usb', processing: true });
+    expect(microphone.state.opened).toBe(2);
+    tap.speak(3, -8, -20);
+    expect(store.verdict).toBe('inTarget');
+    // The choice stays in the browser.
+    setActivePinia(createPinia());
+    const again = useMicrophoneStore();
+    expect(again.processing).toBe(true);
+    await again.setProcessing(false);
+    setActivePinia(createPinia());
+    expect(useMicrophoneStore().processing).toBe(false);
+  });
+
+  it('opens the chosen microphone, at once while it measures and else at the start', async () => {
+    const { store, microphone, tap } = setup();
+    await store.selectDevice('array');
+    expect(microphone.state.opened).toBe(0);
+    await store.start();
+    expect(microphone.state.request?.deviceId).toBe('array');
+    expect(store.selectedDeviceId).toBe('array');
+    tap.speak(3, -8, -20);
+    await store.selectDevice(null);
+    // A new microphone starts the values afresh.
+    expect(store.readings.speechPeak).toBeNull();
+    expect(microphone.state.request?.deviceId).toBeNull();
+    expect(store.selectedDeviceId).toBe('usb');
+  });
+
+  it('reports the facts of the track and when its source falls silent', async () => {
+    const { store, microphone } = setup();
+    expect(store.facts).toBeNull();
+    await store.start();
+    expect(store.facts).toMatchObject({ sampleRate: 48_000, channelCount: 1, muted: false });
+    microphone.state.muted?.(true);
+    expect(store.facts?.muted).toBe(true);
+    store.stop();
+    expect(store.facts).toBeNull();
+    // A track that was let go no longer reports.
+    await store.start();
+    const old = microphone.state.muted;
+    await store.start();
+    old?.(true);
+    expect(store.facts?.muted).toBe(false);
   });
 
   it('names the change at the control as a guide value', async () => {

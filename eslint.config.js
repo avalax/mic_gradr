@@ -161,7 +161,16 @@ export default tseslint.config(
     rules: {
       'import-x/no-restricted-paths': [
         'error',
-        { zones: [{ target: './src/microphone', from: './src/ui' }] },
+        {
+          zones: [
+            {
+              target: './src/microphone',
+              from: './src/ui',
+              // Keeping a choice in the browser is no component; it only lives with them.
+              except: ['./stored-preference.ts'],
+            },
+          ],
+        },
       ],
     },
   },

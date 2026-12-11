@@ -1,6 +1,8 @@
 {
   "title": "Settings",
   "sections": {
+    "microphone": "Microphone",
+    "processing": "Processing by the browser",
     "language": "Language",
     "theme": "Appearance"
   }
