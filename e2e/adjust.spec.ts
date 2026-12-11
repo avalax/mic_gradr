@@ -42,16 +42,16 @@ test.describe('Adjust level', () => {
       /dBFS/,
     );
 
-    // The tab "Pegel" shows the same measurement with all its values.
-    await app.openTab('Pegel');
+    // The tab "Prüfen" shows the same measurement with all its values.
+    await app.openTab('Prüfen');
     await expect(verdict).toHaveText('Pegel im Zielbereich');
     await expect(app.page.getByTestId('level-history')).toBeVisible();
     await expect(app.page.locator('[data-value="heldPeak"]')).toContainText('dBFS');
-    await expect(app.tab('Pegel')).toContainText('im Zielbereich');
+    await expect(app.tab('Prüfen')).toContainText('im Zielbereich');
 
     await toggle.click();
     await expect(toggle).toHaveText('Messung starten');
     await expect(app.page.getByTestId('stage-band')).toHaveText('Keine Messung');
-    await expect(app.tab('Pegel')).toContainText('Keine Messung');
+    await expect(app.tab('Prüfen')).toContainText('Keine Messung');
   });
 });

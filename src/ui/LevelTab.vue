@@ -14,7 +14,7 @@ import StageAdvice from './StageAdvice.vue';
 import { targetValues } from './target-texts';
 import VerdictLine from './VerdictLine.vue';
 
-// The tab "Level": the running measurement with all its values. What to change at the control is
+// The tab "Check level": the running measurement with all its values. What to change at the control is
 // the subject of the tab "Adjust level", to which the text column leads.
 defineEmits<{ goto: ['adjust'] }>();
 

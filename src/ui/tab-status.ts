@@ -53,7 +53,7 @@ export function adjustStatus(
   return { ...status, text: t(`app.status.${key}`, { value: change.decibels }) };
 }
 
-// The tab "Level": the peak the verdict is about and the verdict in short, once there is speech.
+// The tab "Check level": the peak the verdict is about and the verdict in short, once there is speech.
 export function levelStatus(verdict: Verdict | null, peak: number | null): TabStatus {
   if (verdict === null) {
     return { level: 'off', fill: 0, text: t('app.status.noMeasurement') };

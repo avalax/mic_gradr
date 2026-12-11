@@ -18,9 +18,9 @@ describe('MeanMeter', () => {
     expect(fill.classes()).toContain('bg-[#4f8f5b]');
   });
 
-  it('is gray outside its range and empty without speech', () => {
+  it('is gray below its range, yellow above it and empty without speech', () => {
     expect(meter(-30).get('[data-testid="mean-fill"]').classes()).toContain('bg-zinc-500');
-    expect(meter(-10).get('[data-testid="mean-fill"]').classes()).toContain('bg-zinc-500');
+    expect(meter(-10).get('[data-testid="mean-fill"]').classes()).toContain('bg-[#c9962a]');
     const silent = meter(null);
     expect(silent.find('[data-testid="mean-fill"]').exists()).toBe(false);
     expect(silent.get('[data-testid="mean-value"]').text()).toBe('–');

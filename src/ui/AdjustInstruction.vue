@@ -14,7 +14,7 @@ import StageAdvice from './StageAdvice.vue';
 
 // The instruction under the meter of the tab "Adjust level": which control to change, in which
 // direction and by about how much. Where it has nothing to say about the control, the advice of the
-// tab "Level" stands there.
+// tab "Check level" stands there.
 const props = defineProps<{ verdict: Verdict }>();
 defineEmits<{ goto: ['profil'] }>();
 

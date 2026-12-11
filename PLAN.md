@@ -47,15 +47,18 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   direction and the change in dB (`guidance.ts`); on Windows it links to the sound settings
   (`ms-settings:sound`), the only system that offers a web page such an address. Where it can name
   no change of the control (no speech, a processed signal, too much noise), the advice of the tab
-  "Level" stands there. Beside the stage the side column "Steps" marks what is done and takes the
+  "Check level" stands there. Beside the stage the side column "Steps" marks what is done and takes the
   position of the control, which the user may note for the profile (free text, kept as long as the
   page). The text column
   holds the text to read aloud (the opening of "The North Wind and the Sun", the usual text for
   speech samples) and the help on where the control of the operating system lies, with the system
   of the browser chosen first (`operating-system.ts`, after the user agent).
-- **Level** (`src/ui/LevelTab.vue`): the same stage with the advice under the meter, the mean and the
-  history of the last 10 s, and the side column "Values" with every measured value and "Reset
-  values".
+- **Check level** ("Prüfen", `src/ui/LevelTab.vue`, id `pegel`): where the finished adjustment is
+  tested by speaking freely; the name says so, since "Level" alone did not. The same stage with the
+  advice under the meter, the mean and the history of the last 10 s, and the side column "Values"
+  with every measured value and "Reset values". As every range of the app, the bars are green
+  inside their range, yellow above and gray below: the peak bar follows the verdict, the mean bar
+  its own range.
 - **Profile** (`src/ui/ProfileTab.vue`), after the export of cam_gradr: on the left the one profile
   as a table that cannot be changed, on the right the card "Save project" with what the file holds,
   the checkbox "Include the sound recording" while the profile has one, and the buttons "Save
