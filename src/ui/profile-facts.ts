@@ -1,9 +1,8 @@
 import { t } from '../lang';
 import { formatDateTime, formatDecimal } from '../lang/format';
 import { distanceTo } from '../level/verdict';
-import type { Recording } from '../level/sample-tail';
 import type { TargetRange } from '../level/verdict';
-import type { Profile } from '../profile/profile';
+import type { Profile, Recordings } from '../profile/profile';
 
 import type { Fact } from './fact';
 
@@ -55,17 +54,18 @@ export function profileFacts(profile: Profile, target: TargetRange): Fact[] {
   ];
 }
 
-// The length of the sound recording, in whole seconds, and whether the file takes it.
-function recordingText(recording: Recording | null, included: boolean): string {
-  if (recording === null) {
+// The length of each recording, in whole seconds, and whether the file takes them.
+function recordingText(recordings: Recordings | null, included: boolean): string {
+  if (recordings === null) {
     return t('project.values.noRecording');
   }
-  const seconds = formatDecimal(recording.samples.length / recording.sampleRate, 0);
+  const { samples, sampleRate } = recordings.usual;
+  const seconds = formatDecimal(samples.length / sampleRate, 0);
   return t(`project.values.${included ? 'included' : 'excluded'}`, { seconds });
 }
 
 // What the project file holds: the profile, named by its microphone, when it was adjusted, and its
-// sound recording as the checkbox includes it.
+// recordings as the checkbox includes them.
 export function projectFacts(profile: Profile | null, withRecording: boolean): Fact[] {
   if (profile === null) {
     return [{ key: 'profile', label: t('project.facts.profile'), value: t('project.none') }];
@@ -76,7 +76,7 @@ export function projectFacts(profile: Profile | null, withRecording: boolean): F
     {
       key: 'recording',
       label: t('project.facts.recording'),
-      value: recordingText(profile.recording, withRecording),
+      value: recordingText(profile.recordings, withRecording),
     },
   ];
 }

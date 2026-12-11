@@ -7,8 +7,8 @@
   },
   "none": "keines",
   "values": {
-    "included": "{seconds} s, enthalten",
-    "excluded": "{seconds} s, nicht enthalten",
+    "included": "leise, normal, laut · je {seconds} s, enthalten",
+    "excluded": "leise, normal, laut · je {seconds} s, nicht enthalten",
     "noRecording": "keine"
   },
   "withRecording": "Tonaufnahme mitspeichern",
@@ -20,6 +20,6 @@
     "openFailed": "Die Projektdatei ließ sich nicht öffnen.",
     "profileMissing": "Das Profil fehlt.",
     "profileField": "Im Profil fehlt die Angabe „{field}“ oder sie ist ungültig.",
-    "recordingInvalid": "Die Tonaufnahme ist ungültig."
+    "recordingInvalid": "Eine Tonaufnahme ist ungültig."
   }
 }

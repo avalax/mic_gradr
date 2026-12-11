@@ -53,4 +53,31 @@ export class AppPage {
     await this.measureToggle.click();
     await expect(this.measureToggle).toHaveText('Messung beenden');
   }
+
+  // Sets the length of each recording in the settings and closes them again.
+  async chooseRecordingSeconds(label: string): Promise<void> {
+    await this.page.getByTestId('settings-button').click();
+    await this.page.getByTestId('section-recording').click();
+    await this.page.getByTestId('recording-options').getByRole('radio', { name: label }).click();
+    await this.page.keyboard.press('Escape');
+    await expect(this.page.getByTestId('settings-panel')).toBeHidden();
+  }
+
+  // The tile of a loudness of the round on the tab "Adjust level": quiet, usual or loud.
+  tile(loudness: Loudness): Locator {
+    return this.page.getByTestId(`tile-${loudness}`);
+  }
+
+  // Records the chosen loudness and waits until the recording is done: its tile then shows it, or,
+  // after the last recording of the round, the result has taken the place of the tiles.
+  async record(loudness: Loudness): Promise<void> {
+    await expect(this.tile(loudness)).toHaveAttribute('aria-checked', 'true');
+    await this.page.getByTestId(`record-${loudness}`).click();
+    await expect(this.tile(loudness)).toHaveAttribute('data-state', 'recording');
+    await expect(
+      this.page.locator(`[data-testid="tile-${loudness}"]:not([data-state="done"])`),
+    ).toHaveCount(0);
+  }
 }
+
+export type Loudness = 'quiet' | 'usual' | 'loud';

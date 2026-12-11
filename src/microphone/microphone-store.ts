@@ -2,8 +2,8 @@ import { defineStore } from 'pinia';
 import { computed, ref, shallowRef } from 'vue';
 
 import { t } from '../lang';
-import { addBlock, emptyMeter, historyOf, readMeter } from '../level/meter';
-import type { Meter } from '../level/meter';
+import { addBlock, emptyMeter, historyOf, readMeter, readTake } from '../level/meter';
+import type { Meter, TakeReadings } from '../level/meter';
 import { createSampleTail } from '../level/sample-tail';
 import type { Recording, SampleTail } from '../level/sample-tail';
 import { adjustment, isValidTarget, judge } from '../level/verdict';
@@ -41,9 +41,6 @@ export type MeasureStatus = 'idle' | 'starting' | 'live' | 'error';
 
 const HISTORY_SLOTS = 100;
 
-// The level is adjusted once the verdict stayed "in the target range" this long without a break.
-export const ADJUSTED_AFTER_SECONDS = 10;
-
 // The sound is kept as long as the longest recording the settings offer.
 const KEPT_SECONDS = Math.max(...RECORDING_CHOICES);
 
@@ -76,7 +73,7 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   const processing = ref(processingPreference.read() === 'on');
   // Where peaks and mean should lie; the one for speech unless the settings say otherwise.
   const target = ref<TargetRange>(targetPreference.read());
-  // How many seconds before the completion the profile keeps as its sound recording.
+  // How long each recording of the tab "Adjust level" lasts.
   const recordingSeconds = ref(Number(recordingPreference.read()) as RecordingSeconds);
   const meter = shallowRef<Meter>(emptyMeter());
   const readings = computed(() => readMeter(meter.value));
@@ -93,11 +90,8 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   );
   // What to change at the control, as a guide value.
   const change = computed<Adjustment>(() => adjustment(readings.value, target.value, signal.value));
-  // Audio time since the verdict last turned to "in the target range"; 0 outside of it.
-  const secondsInTarget = ref(0);
-  const adjusted = computed(
-    () => verdict.value === 'inTarget' && secondsInTarget.value >= ADJUSTED_AFTER_SECONDS,
-  );
+  // Audio time since the values began, in seconds: a recording lasts until it reaches its length.
+  const measuredSeconds = computed(() => meter.value.time);
   // The measured microphone; null while none is measured or the browser does not tell it.
   const deviceId = computed(() => {
     const id = facts.value?.deviceId ?? '';
@@ -186,11 +180,10 @@ export const useMicrophoneStore = defineStore('microphone', () => {
       muted.value = started.facts.muted;
       selectedDeviceId.value = started.facts.deviceId === '' ? null : started.facts.deviceId;
       const reading = await holder.tap(started.stream, ({ levels, seconds, fresh, sampleRate }) => {
-        // The sound first: the block that completes the adjustment belongs to its recording.
+        // The sound first: the block that completes a recording belongs to it.
         tail ??= createSampleTail(sampleRate, KEPT_SECONDS);
         tail.push(fresh);
         meter.value = addBlock(meter.value, levels, seconds);
-        secondsInTarget.value = verdict.value === 'inTarget' ? secondsInTarget.value + seconds : 0;
       });
       if (!isCurrent()) {
         reading.stop();
@@ -210,14 +203,18 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   // Forgets what was measured so far; a running measurement goes on from now.
   function resetValues(): void {
     meter.value = emptyMeter();
-    secondsInTarget.value = 0;
     tail = null;
   }
 
-  // The sound of the last seconds the settings name, or less where the measurement is shorter; null
-  // before the first block.
-  function recording(): Recording | null {
-    return tail === null ? null : tail.latest(recordingSeconds.value);
+  // What the values since the last reset hold, as one recording.
+  function takeReadings(): TakeReadings {
+    return readTake(meter.value);
+  }
+
+  // The sound of the given last seconds, or less where the values began later; empty before the
+  // first block.
+  function recordingOf(seconds: number): Recording {
+    return tail === null ? { sampleRate: 0, samples: new Float32Array(0) } : tail.latest(seconds);
   }
 
   // A running measurement starts afresh with a new choice; one that is off takes it at its start.
@@ -271,7 +268,7 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     history,
     verdict,
     adjustment: change,
-    adjusted,
+    measuredSeconds,
     deviceId,
     deviceLabel,
     devices,
@@ -285,7 +282,8 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     setProcessing,
     setTarget,
     setRecordingSeconds,
-    recording,
+    recordingOf,
+    takeReadings,
     stop,
     resetValues,
   };

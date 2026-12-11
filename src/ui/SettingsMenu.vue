@@ -52,7 +52,7 @@ const summaries = computed<Record<Section, string>>(() => ({
   microphone: microphoneSummary(devices.value, selectedDeviceId.value, facts.value),
   processing: t(`microphone.processing.${processing.value ? 'on' : 'off'}`),
   target: targetSummary(target.value),
-  recording: t('profile.recording.seconds', { seconds: recordingSeconds.value }),
+  recording: t('profile.recording.summary', { seconds: recordingSeconds.value }),
   language: languageSummary.value,
   theme: themeSummary.value,
 }));

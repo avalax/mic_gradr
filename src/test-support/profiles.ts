@@ -27,7 +27,7 @@ export function sampleProfile(changes: Partial<Profile> = {}): Profile {
     snr: 39,
     controlPosition: '47',
     adjustedAt: '2026-12-08T13:36:00.000Z',
-    recording: sampleRecording(),
+    recordings: { quiet: sampleRecording(), usual: sampleRecording(), loud: sampleRecording() },
     ...changes,
   };
 }

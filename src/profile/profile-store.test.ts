@@ -5,12 +5,14 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAdjustStore } from '../adjust/adjust-store';
+import { useRoundStore } from '../adjust/round-store';
 import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from '../microphone/microphone-store';
 import { failingStorage } from '../test-support/failing-storage';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 import { emptyProfileStorage, sampleProfile } from '../test-support/profiles';
 
 import { setProfileStorage, useProfileStore } from './profile-store';
+import type { StoredProfile } from './profile-store';
 
 describe('useProfileStore', () => {
   let tap: ReturnType<typeof fakeTap>;
@@ -36,7 +38,16 @@ describe('useProfileStore', () => {
     expect(store.warning).toBeNull();
   });
 
-  it('makes the profile when the adjustment is completed, and keeps it in the browser', async () => {
+  // Records the three loudnesses of a round at the given peaks.
+  function round(quiet: number, usual: number, loud: number): void {
+    const rounds = useRoundStore();
+    for (const peak of [quiet, usual, loud]) {
+      rounds.record();
+      tap.speak(5.2, peak, peak - 10.8);
+    }
+  }
+
+  it('makes the profile when a round completes the adjustment, and keeps it in the browser', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-08T13:36:00Z') });
     const storage = emptyProfileStorage();
     const store = useProfileStore();
@@ -44,9 +55,11 @@ describe('useProfileStore', () => {
     adjust.chooseGainPlace('device');
     adjust.noteControlPosition('  Regler auf 2 Uhr ');
     await useMicrophoneStore().start();
-    tap.speak(9, -8.4, -19.2);
+    round(-14, -2, -1);
+    await flushPromises();
     expect(store.profile).toBeNull();
-    tap.speak(2, -8.4, -19.2);
+    useRoundStore().again();
+    round(-20, -8.4, -4.5);
     await flushPromises();
     expect(store.profile).toMatchObject({
       device: 'Mikrofon (USB Audio Device)',
@@ -55,29 +68,25 @@ describe('useProfileStore', () => {
       adjustedAt: '2026-12-08T13:36:00.000Z',
     });
     expect(store.profile?.peak).toBeCloseTo(-8.4, 6);
-    // The sound of the last 10 s, at the sample rate of the reading.
-    expect(store.profile?.recording?.sampleRate).toBe(48_000);
-    expect(store.profile?.recording?.samples).toHaveLength(480_000);
     expect(store.profile?.mean).toBeCloseTo(-19.2, 6);
+    // The three recordings of the round, at the sample rate of the reading.
+    expect(store.profile?.recordings?.usual.sampleRate).toBe(48_000);
+    expect(store.profile?.recordings?.loud.samples).toHaveLength(240_000);
     expect(await storage.list()).toEqual([{ name: 'profile', ...store.profile }]);
-
-    // A later note does not change the profile; the next completion makes a new one.
-    adjust.noteControlPosition('50');
-    expect(store.profile?.controlPosition).toBe('Regler auf 2 Uhr');
-    tap.speak(4, -2, -14);
-    tap.speak(16, -8.4, -19.2);
-    await flushPromises();
-    expect(store.profile?.controlPosition).toBe('50');
   });
 
   it('keeps an infinite signal-to-noise ratio as not measured', async () => {
     const store = useProfileStore();
     await useMicrophoneStore().start();
-    for (let syllable = 0; syllable < 60; syllable += 1) {
-      tap.feed(0.14, -8, -20);
-      tap.feed(0.06, -Infinity, -Infinity);
+    const rounds = useRoundStore();
+    for (const peak of [-20, -8, -4.5]) {
+      rounds.record();
+      for (let syllable = 0; syllable < 27; syllable += 1) {
+        tap.feed(0.14, peak, peak - 12);
+        tap.feed(0.06, -Infinity, -Infinity);
+      }
     }
-    expect(useMicrophoneStore().readings.snr).toBe(Infinity);
+    await flushPromises();
     expect(store.profile?.snr).toBeNull();
   });
 
@@ -89,13 +98,17 @@ describe('useProfileStore', () => {
     expect(again.profile).toEqual(sampleProfile());
   });
 
-  it('brings back a profile kept before there were sound recordings, without one', async () => {
+  it('brings back a profile kept before the rounds, without recordings and without what is gone', async () => {
     const storage = emptyProfileStorage();
-    const { recording: _recording, ...values } = sampleProfile();
-    await storage.save({ name: 'profile', ...values });
+    const { recordings: _recordings, ...values } = sampleProfile();
+    await storage.save({
+      name: 'profile',
+      ...values,
+      recording: { sampleRate: 1 },
+    } as StoredProfile);
     const store = useProfileStore();
     await store.load();
-    expect(store.profile).toEqual(sampleProfile({ recording: null }));
+    expect(store.profile).toEqual(sampleProfile({ recordings: null }));
   });
 
   it('names what the browser storage refused and keeps the profile for the page', async () => {

@@ -4,6 +4,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAdjustStore } from '../adjust/adjust-store';
+import { useRoundStore } from '../adjust/round-store';
 import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from '../microphone/microphone-store';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 
@@ -15,6 +16,8 @@ const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Ch
 const named = (name: string): Error => new DOMException(name, name);
 
 describe('AdjustTab', () => {
+  type Wrapper = ReturnType<typeof mount>;
+
   let microphone: ReturnType<typeof fakeMicrophone>;
   let tap: ReturnType<typeof fakeTap>;
 
@@ -30,83 +33,179 @@ describe('AdjustTab', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    document.body.replaceChildren();
   });
 
-  const band = (wrapper: ReturnType<typeof mount>) =>
-    wrapper.get('[data-testid="stage-band"]').text();
-  const instruction = (wrapper: ReturnType<typeof mount>) =>
-    wrapper.get('[data-testid="instruction"]');
-  const step = (wrapper: ReturnType<typeof mount>, key: string) =>
-    wrapper.get(`[data-step="${key}"]`);
+  const band = (wrapper: Wrapper) => wrapper.get('[data-testid="stage-band"]').text();
+  const tile = (wrapper: Wrapper, loudness: string) =>
+    wrapper.get(`[data-testid="tile-${loudness}"]`);
+  const step = (wrapper: Wrapper, key: string) => wrapper.get(`[data-step="${key}"]`);
+  const title = (wrapper: Wrapper) => wrapper.get('[data-testid="instruction-title"]').text();
+
+  async function live(): Promise<Wrapper> {
+    const wrapper = mount(AdjustTab, { attachTo: document.body });
+    await useMicrophoneStore().start();
+    await flushPromises();
+    return wrapper;
+  }
+
+  // Records the chosen loudness at the given peak, by its button.
+  async function recordAt(wrapper: Wrapper, loudness: string, peak: number): Promise<void> {
+    await wrapper.get(`[data-testid="record-${loudness}"]`).trigger('click');
+    tap.speak(5.2, peak, peak - 10);
+    await flushPromises();
+  }
+
+  async function round(wrapper: Wrapper, quiet: number, usual: number, loud: number) {
+    await recordAt(wrapper, 'quiet', quiet);
+    await recordAt(wrapper, 'usual', usual);
+    await recordAt(wrapper, 'loud', loud);
+  }
 
   it('explains the tab, offers the place of the control and waits for the measurement', () => {
     const wrapper = mount(AdjustTab);
-    expect(wrapper.get('aside').text()).toContain(
-      'Wähle, wo die Eingangslautstärke eingestellt wird',
-    );
-    expect(wrapper.get('[data-testid="sample-text"]').text()).toContain('Nordwind und Sonne');
-    const places = wrapper.get('[data-testid="gain-place"]');
-    expect(places.attributes('aria-labelledby')).toBe('gain-place-question');
-    expect(places.get('[aria-checked="true"]').text()).toContain('Im Betriebssystem');
-    expect(band(wrapper)).toBe('Keine Messung');
+    const aside = wrapper.get('aside').text();
+    expect(aside).toContain('nimm den Text dreimal auf: leise, normal und laut');
+    expect(aside).toContain('Aufgezeichnet werden allein die drei Aufnahmen');
     expect(wrapper.get('[data-testid="stage-placeholder"]').text()).toBe(
       'Für die Aussteuerung ist der Zugriff auf das Mikrofon erforderlich.',
     );
-    expect(step(wrapper, 'place').text()).toContain('Im Betriebssystem');
     expect(step(wrapper, 'place').attributes('data-done')).toBe('true');
-    expect(step(wrapper, 'read').text()).toContain('noch keine Sprache');
-    expect(step(wrapper, 'read').attributes('aria-current')).toBe('step');
+    expect(step(wrapper, 'record').text()).toContain('leise, normal, laut, je 5 s');
+    expect(step(wrapper, 'record').attributes('aria-current')).toBe('step');
+    expect(wrapper.get('[data-testid="gain-place"]').findAll('[role="radio"]')).toHaveLength(2);
   });
 
-  it('shows the verdict, the peak and the meter of the running measurement', async () => {
-    const wrapper = mount(AdjustTab);
-    const started = useMicrophoneStore().start();
-    await flushPromises();
-    expect(band(wrapper)).toBe('Messung läuft · Mikrofon (USB Audio Device)');
-    expect(wrapper.get('[data-testid="verdict"]').text()).toBe('Kein Signal');
-    expect(wrapper.get('[data-testid="peak-value"]').text()).toBe('−∞ dBFS Spitze');
-    tap.speak(3, -2.6, -15);
-    await flushPromises();
-    expect(wrapper.get('[data-testid="verdict"]').text()).toBe('Pegel zu hoch');
-    expect(wrapper.get('[data-testid="verdict"] span').classes()).toContain('bg-[#c9962a]');
-    expect(wrapper.get('[data-testid="peak-value"]').text()).toBe('−2,6 dBFS Spitze');
-    expect(wrapper.get('[data-testid="level-meter"]').attributes('data-verdict')).toBe('tooHigh');
-    expect(instruction(wrapper).text()).toContain('Regler im Betriebssystem senken');
-    expect(instruction(wrapper).get('a').attributes('href')).toBe('ms-settings:sound');
-    expect(wrapper.get('[data-testid="stage-hint"]').text()).toBe(
-      'Lies den Text zum Einspielen in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.',
+  it('shows the text to read and the three tiles of the round, the chosen one live', async () => {
+    const wrapper = await live();
+    expect(band(wrapper)).toBe('Aufnahme · Runde 1 · Mikrofon (USB Audio Device)');
+    expect(wrapper.get('[data-testid="reading-title"]').text()).toBe(
+      'Text zum Einspielen · 1. Mal: leise',
     );
-    expect(step(wrapper, 'read').text()).toContain('Spitze −2,6 dBFS');
-    expect(step(wrapper, 'change').attributes('aria-current')).toBe('step');
-    await started;
+    expect(wrapper.get('[data-testid="reading-left"]').text()).toBe('5 s');
+    expect(wrapper.get('[data-testid="stage-hint"]').text()).toContain('so leise');
+    expect(tile(wrapper, 'quiet').attributes('data-state')).toBe('ready');
+    expect(tile(wrapper, 'quiet').attributes('aria-checked')).toBe('true');
+    expect(tile(wrapper, 'usual').attributes('data-state')).toBe('next');
+    expect(tile(wrapper, 'loud').attributes('data-state')).toBe('open');
+    expect(wrapper.get('[data-testid="value-quiet"]').text()).toBe('–');
+    tap.speak(1, -20, -30);
+    await flushPromises();
+    expect(wrapper.get('[data-testid="value-quiet"]').text()).toBe('−20,0 dBFS');
+    const fill = wrapper.get('[data-testid="column-quiet"] [data-testid="column-fill"]');
+    expect(fill.classes()).toContain('bg-[#4f8f5b]');
+    expect(wrapper.text()).toContain('Ziel −12 bis −6 dBFS');
   });
 
-  it('words the instruction after the place of the control', async () => {
-    const wrapper = mount(AdjustTab);
-    await useMicrophoneStore().start();
-    tap.speak(3, -2.6, -15);
-    await wrapper.get('[data-option="device"]').trigger('click');
-    expect(instruction(wrapper).get('[data-testid="instruction-title"]').text()).toBe(
-      'Regler am Gerät zurückdrehen',
+  it('records a loudness while the time runs, marks the read words and goes on', async () => {
+    const wrapper = await live();
+    await wrapper.get('[data-testid="record-quiet"]').trigger('click');
+    expect(tile(wrapper, 'quiet').attributes('data-state')).toBe('recording');
+    expect(wrapper.get('[data-testid="record-quiet"]').text()).toBe('Abbrechen');
+    tap.speak(2.4, -20, -30);
+    await flushPromises();
+    expect(wrapper.get('[data-testid="reading-left"]').text()).toBe('Aufnahme · noch 3 s');
+    expect(wrapper.get('[data-testid="reading-time"]').attributes('style')).toContain('width: 4');
+    const marked = wrapper
+      .get('[data-testid="reading-text"]')
+      .findAll('span')
+      .filter((word) => word.classes().some((name) => name.startsWith('shadow-')));
+    expect(marked.length).toBeGreaterThan(5);
+    expect(marked[0]?.classes()).toContain('shadow-[inset_0_-0.42em_0_#4f8f5b73]');
+    tap.speak(2.8, -20, -30);
+    await flushPromises();
+    expect(tile(wrapper, 'quiet').attributes('data-state')).toBe('done');
+    expect(tile(wrapper, 'usual').attributes('data-state')).toBe('ready');
+    expect(wrapper.get('[data-testid="reading-title"]').text()).toContain('2. Mal: normal');
+    // The focus goes with the recording to the button of the next loudness.
+    expect(document.activeElement?.id).toBe('record-usual');
+    // The marks of the next loudness are measured against the noise of the quiet recording.
+    await wrapper.get('[data-testid="record-usual"]').trigger('click');
+    tap.speak(2.4, -2, -12);
+    await flushPromises();
+    const yellow = wrapper
+      .get('[data-testid="reading-text"]')
+      .findAll('span')
+      .filter((word) => word.classes().includes('shadow-[inset_0_-0.42em_0_#c9962a8c]'));
+    expect(yellow.length).toBeGreaterThan(5);
+  });
+
+  it('keeps a loudness chosen whose recording held no speech', async () => {
+    const wrapper = await live();
+    await wrapper.get('[data-testid="record-quiet"]').trigger('click');
+    tap.feed(5.2, -90, -90);
+    await flushPromises();
+    expect(tile(wrapper, 'quiet').attributes('data-state')).toBe('silent');
+    expect(wrapper.get('[data-testid="reading-silent"]').text()).toBe(
+      'Während der Aufnahme „leise“ lag kein Sprachsignal an. Nimm sie erneut auf und lies dabei den Text.',
     );
-    expect(instruction(wrapper).find('a').exists()).toBe(false);
-    expect(step(wrapper, 'place').text()).toContain('Am Audiointerface oder Mikrofon');
-    expect(wrapper.find('[data-testid="device-help"]').exists()).toBe(true);
+    expect(wrapper.get('[data-testid="advice"]').text()).toContain('liefert Stille');
   });
 
-  it('completes the adjustment after 10 s in the target range', async () => {
-    const wrapper = mount(AdjustTab);
-    await useMicrophoneStore().start();
-    tap.speak(3, -8.4, -20);
+  it('chooses a tile by click or arrow key and aborts a recording', async () => {
+    const wrapper = await live();
+    await tile(wrapper, 'quiet').trigger('keydown', { key: 'ArrowDown' });
+    expect(tile(wrapper, 'usual').attributes('aria-checked')).toBe('true');
+    expect(document.activeElement?.id).toBe('tile-usual');
+    await tile(wrapper, 'usual').trigger('keydown', { key: 'a' });
+    expect(tile(wrapper, 'usual').attributes('aria-checked')).toBe('true');
+    await tile(wrapper, 'loud').trigger('click');
+    expect(tile(wrapper, 'quiet').attributes('data-state')).toBe('next');
+    await wrapper.get('[data-testid="record-loud"]').trigger('click');
+    await wrapper.get('[data-testid="record-loud"]').trigger('click');
+    expect(tile(wrapper, 'loud').attributes('data-state')).toBe('ready');
+  });
+
+  it('shows the result of a round, words it after the place of the control and begins the next', async () => {
+    const wrapper = await live();
+    await round(wrapper, -14, -2, -1);
+    expect(band(wrapper)).toBe('Ergebnis · Runde 1 · Mikrofon (USB Audio Device)');
+    expect(wrapper.find('[data-testid="stage-hint"]').exists()).toBe(false);
+    expect(wrapper.get('[data-testid="round-verdict"]').text()).toBe('Pegel zu hoch');
+    expect(title(wrapper)).toBe('Regler im Betriebssystem senken');
+    expect(wrapper.get('[data-testid="instruction"] a').attributes('href')).toBe(
+      'ms-settings:sound',
+    );
+    expect(wrapper.get('[data-testid="row-usual"] [data-testid="row-judgment"]').text()).toBe(
+      'zu hoch',
+    );
+    expect(wrapper.get('[data-testid="row-quiet"]').text()).toContain('Ziel −');
+    expect(document.activeElement?.id).toBe('round-again');
+    await wrapper.get('[data-testid="gain-place"] [role="radio"]:last-child').trigger('click');
+    expect(title(wrapper)).toBe('Regler am Gerät zurückdrehen');
+    await wrapper.get('[data-testid="round-again"]').trigger('click');
     await flushPromises();
-    expect(instruction(wrapper).text()).toContain('Keine Änderung erforderlich');
-    tap.speak(8, -8.4, -20);
+    expect(band(wrapper)).toBe('Aufnahme · Runde 2 · Mikrofon (USB Audio Device)');
+    expect(document.activeElement?.id).toBe('record-quiet');
+  });
+
+  it('completes the adjustment and leads to "Prüfen" and to the profile', async () => {
+    const wrapper = await live();
+    // A focus elsewhere stays where it is when the result comes.
+    const field = wrapper.get('[data-testid="control-position"]');
+    await recordAt(wrapper, 'quiet', -20);
+    await recordAt(wrapper, 'usual', -9);
+    await wrapper.get('[data-testid="record-loud"]').trigger('click');
+    (field.element as HTMLInputElement).focus();
+    tap.speak(5.2, -4.5, -14.5);
     await flushPromises();
-    expect(instruction(wrapper).text()).toContain('Aussteuerung abgeschlossen');
-    expect(instruction(wrapper).text()).toContain('Reserve bis 0 dBFS: 8,4 dB.');
-    expect(step(wrapper, 'change').attributes('data-done')).toBe('true');
+    expect(document.activeElement).toBe(field.element);
+    expect(title(wrapper)).toBe('Aussteuerung abgeschlossen');
+    expect(step(wrapper, 'result').attributes('data-done')).toBe('true');
+    await wrapper.get('[data-testid="goto-pegel"]').trigger('click');
     await wrapper.get('[data-testid="goto-profile"]').trigger('click');
-    expect(wrapper.emitted('goto')).toEqual([['profil']]);
+    expect(wrapper.emitted('goto')).toEqual([['pegel'], ['profil']]);
+  });
+
+  it('records one loudness anew from the result', async () => {
+    const wrapper = await live();
+    await round(wrapper, -10, -9, -4.5);
+    const again = wrapper.get('[data-testid="round-again"]');
+    expect(again.text()).toBe('„leise“ neu aufnehmen');
+    await again.trigger('click');
+    await flushPromises();
+    expect(tile(wrapper, 'quiet').attributes('data-state')).toBe('redo');
+    expect(useRoundStore().round).toBe(1);
   });
 
   it('takes the position of the control for the profile and leads to it', async () => {
@@ -121,13 +220,11 @@ describe('AdjustTab', () => {
     expect(wrapper.emitted('goto')).toEqual([['profil']]);
   });
 
-  it('shows the advice where it cannot name a change of the control', async () => {
+  it('names a processed signal below the tiles', async () => {
     setMicrophoneApi(fakeMicrophone({ autoGainControl: true }).api);
-    const wrapper = mount(AdjustTab);
-    await useMicrophoneStore().start();
+    const wrapper = await live();
     tap.speak(3, -8, -20);
     await flushPromises();
-    expect(wrapper.find('[data-testid="instruction"]').exists()).toBe(false);
     expect(wrapper.get('[data-testid="advice"]').text()).toContain('bearbeitet das Signal');
   });
 
@@ -139,7 +236,7 @@ describe('AdjustTab', () => {
     expect(band(wrapper)).toBe('Messung startet …');
     await started;
     await flushPromises();
-    expect(band(wrapper)).toBe('Messung läuft · Mikrofon');
+    expect(band(wrapper)).toBe('Aufnahme · Runde 1 · Mikrofon');
   });
 
   it('shows the error of a failed start on the stage and names the state in the band', async () => {

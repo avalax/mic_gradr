@@ -15,6 +15,8 @@
     "lower": "Regler um etwa {value} dB senken",
     "raise": "Regler um etwa {value} dB erhöhen",
     "lowerAtLeast": "Regler um mindestens {value} dB senken",
-    "adjusted": "Aussteuerung abgeschlossen"
+    "adjusted": "Aussteuerung abgeschlossen",
+    "round": "Runde {round} · Aufnahme",
+    "recording": "Runde {round} · Aufnahme läuft"
   }
 }

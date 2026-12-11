@@ -41,10 +41,10 @@ describe('ProfileTab', () => {
       'Mikrofon (USB Audio Device)',
     );
     const recording = () => wrapper.get('[data-testid="project-facts"] [data-fact="recording"]');
-    expect(recording().text()).toBe('10 s, enthalten');
+    expect(recording().text()).toBe('leise, normal, laut · je 10 s, enthalten');
     useProjectStore().setWithRecording(false);
     await wrapper.vm.$nextTick();
-    expect(recording().text()).toBe('10 s, nicht enthalten');
+    expect(recording().text()).toBe('leise, normal, laut · je 10 s, nicht enthalten');
     expect(wrapper.find('[data-testid="profile-warning"]').exists()).toBe(false);
   });
 

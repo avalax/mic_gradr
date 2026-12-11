@@ -18,9 +18,10 @@
     "adjustedAt": "{time}"
   },
   "recording": {
-    "label": "Length of the sound recording",
+    "label": "Length of each recording",
     "seconds": "{seconds} s",
-    "note": "The profile keeps this many seconds before the completion of the adjustment as its sound recording. It leaves the browser only with the project."
+    "summary": "{seconds} s per recording",
+    "note": "Each of the three recordings, quiet, usual and loud, lasts this long. The profile keeps the recordings of the round that completed the adjustment; they leave the browser only with the project."
   },
   "warnings": {
     "loadFailed": "The profile could not be read from the browser storage.",

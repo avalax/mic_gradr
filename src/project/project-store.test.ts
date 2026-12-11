@@ -58,12 +58,12 @@ describe('useProjectStore', () => {
     expect(project.error).toBeNull();
   });
 
-  it('leaves the sound recording out when the checkbox says so', async () => {
+  it('leaves the recordings out when the checkbox says so', async () => {
     const project = useProjectStore();
     expect(project.withRecording).toBe(true);
     project.setWithRecording(false);
     await project.save(sampleProfile());
-    expect(JSON.parse(lastDownload().text)).not.toHaveProperty('recording');
+    expect(JSON.parse(lastDownload().text)).not.toHaveProperty('recordings');
   });
 
   it('replaces the profile with the one of a loaded file and saves under its name', async () => {
@@ -94,16 +94,19 @@ describe('useProjectStore', () => {
     await project.loadChosen(
       chosenFile(
         'kaputt.json',
-        JSON.stringify({ ...JSON.parse(projectText('47')), recording: { encoding: 'mp3' } }),
+        JSON.stringify({
+          ...JSON.parse(projectText('47')),
+          recordings: { quiet: { encoding: 'mp3' } },
+        }),
       ),
     );
     expect(project.error).toBe(
-      'Die Projektdatei ließ sich nicht öffnen. Die Tonaufnahme ist ungültig.',
+      'Die Projektdatei ließ sich nicht öffnen. Eine Tonaufnahme ist ungültig.',
     );
     // The message follows a switch of the language.
     setLocale('en');
     expect(project.error).toBe(
-      'The project file could not be opened. The sound recording is not valid.',
+      'The project file could not be opened. A sound recording is not valid.',
     );
     expect(profile.profile).toEqual(sampleProfile());
     // Saving clears the message and keeps the default name.

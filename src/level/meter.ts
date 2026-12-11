@@ -113,6 +113,29 @@ export function readMeter(meter: Meter): Readings {
   };
 }
 
+// What one recording of the tab "Adjust level" holds, from a meter that began with it: the highest
+// peak of its speech, the mean of its speech, the level of its pauses and its clippings. A recording
+// is never longer than the window.
+export interface TakeReadings {
+  // Highest peak of speech in dBFS; null without speech.
+  peak: number | null;
+  mean: number | null;
+  noiseFloor: number | null;
+  clips: number;
+}
+
+export function readTake(meter: Meter): TakeReadings {
+  const { blocks } = meter;
+  const noiseFloor = noiseFloorOf(blocks);
+  const speech = speechOf(blocks, noiseFloor);
+  return {
+    peak: speech.length === 0 ? null : toDecibels(Math.max(...speech.map((block) => block.peak))),
+    mean: meanOf(speech),
+    noiseFloor,
+    clips: blocks.filter((block) => block.clipStart).length,
+  };
+}
+
 // The peaks of the window as a history: the window divided into the given number of slots, oldest
 // first, each the highest peak of its slot in dBFS; minus infinity where no block fell into it.
 export function historyOf(meter: Meter, slots: number): number[] {

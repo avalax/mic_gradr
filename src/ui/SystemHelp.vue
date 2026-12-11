@@ -38,7 +38,7 @@ const options = computed(() =>
     <p class="text-xs text-zinc-600" data-testid="system-path">
       {{ t(`adjust.help.paths.${system}`) }}
       <a v-if="system === 'windows'" :href="WINDOWS_SOUND_SETTINGS" :class="LINK_BUTTON">
-        {{ t('adjust.instruction.openSettings') }}
+        {{ t('adjust.help.openSettings') }}
       </a>
     </p>
     <p class="text-xs text-zinc-500">{{ t('adjust.help.noAccess') }}</p>

@@ -103,15 +103,15 @@ describe('the settings of the microphone', () => {
     expect(useMicrophoneStore().target.peak.to).toBe(-6);
   });
 
-  it('chooses how many seconds the profile keeps as its sound recording', async () => {
+  it('chooses how long each recording of a round lasts', async () => {
     const wrapper = mount(RecordingSettings);
     const options = wrapper.findAll('[data-testid="recording-options"] button');
-    expect(options.map((option) => option.text())).toEqual(['5 s', '10 s', '20 s', '30 s']);
+    expect(options.map((option) => option.text())).toEqual(['3 s', '5 s', '10 s']);
     expect(wrapper.get('[data-testid="recording-options"]').attributes('aria-label')).toBe(
-      'Dauer der Tonaufnahme',
+      'Dauer je Aufnahme',
     );
     await options[2]?.trigger('click');
-    expect(useMicrophoneStore().recordingSeconds).toBe(20);
+    expect(useMicrophoneStore().recordingSeconds).toBe(10);
     expect(options[2]?.attributes('aria-checked')).toBe('true');
   });
 });

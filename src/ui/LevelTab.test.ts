@@ -24,7 +24,7 @@ describe('LevelTab', () => {
     expect(wrapper.get('aside').text()).toContain('Hier wird die fertige Aussteuerung geprüft.');
     expect(wrapper.get('aside').text()).toContain('der Mittelwert zwischen −24 und −16 dBFS');
     expect(wrapper.get('aside').text()).toContain(
-      'Aufgezeichnet werden allein die letzten 10 s vor dem Abschluss der Aussteuerung',
+      'Aufgezeichnet werden allein die drei Aufnahmen; die der letzten Runde behält das Profil.',
     );
     const link = wrapper.get('[data-testid="goto-adjust"]');
     expect(link.text()).toBe('Aussteuern');

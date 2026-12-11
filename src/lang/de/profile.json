@@ -18,9 +18,10 @@
     "adjustedAt": "{time} Uhr"
   },
   "recording": {
-    "label": "Dauer der Tonaufnahme",
+    "label": "Dauer je Aufnahme",
     "seconds": "{seconds} s",
-    "note": "So viele Sekunden vor dem Abschluss der Aussteuerung hält das Profil als Tonaufnahme fest. Sie verlässt den Browser nur mit dem Projekt."
+    "summary": "{seconds} s je Aufnahme",
+    "note": "So lange dauert jede der drei Aufnahmen leise, normal und laut. Das Profil behält die Aufnahmen der Runde, mit der die Aussteuerung abgeschlossen wurde; sie verlassen den Browser nur mit dem Projekt."
   },
   "warnings": {
     "loadFailed": "Das Profil konnte nicht aus dem Browserspeicher gelesen werden.",

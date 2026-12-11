@@ -60,7 +60,7 @@ describe('SettingsMenu', () => {
     expect(section('microphone').text()).toContain('Standardmikrofon');
     expect(section('processing').text()).toContain('aus');
     expect(section('target').text()).toContain('Spitzen −12 bis −6 dBFS');
-    expect(section('recording').text()).toContain('10 s');
+    expect(section('recording').text()).toContain('5 s je Aufnahme');
     expect(section('language').text()).toContain('(automatisch)');
     expect(section('theme').text()).toContain('System');
     expect(wrapper.find('[data-testid="microphone-choice"]').exists()).toBe(true);
@@ -70,9 +70,9 @@ describe('SettingsMenu', () => {
     useMicrophoneStore().setTarget({ peak: { from: -20, to: -14 }, mean: { from: -32, to: -24 } });
     await nextTick();
     expect(section('target').text()).toContain('Spitzen −20 bis −14 dBFS');
-    useMicrophoneStore().setRecordingSeconds(20);
+    useMicrophoneStore().setRecordingSeconds(10);
     await nextTick();
-    expect(section('recording').text()).toContain('20 s');
+    expect(section('recording').text()).toContain('10 s je Aufnahme');
     wrapper.unmount();
   });
 

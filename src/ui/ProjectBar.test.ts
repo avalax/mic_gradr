@@ -46,7 +46,7 @@ describe('ProjectBar', () => {
     expect(download).toHaveBeenCalledTimes(1);
   });
 
-  it('offers to include the sound recording while the profile has one', async () => {
+  it('offers to include the recordings while the profile has them', async () => {
     const wrapper = mount(ProjectBar);
     const checkbox = () => wrapper.find('[data-testid="project-recording"]');
     expect(checkbox().exists()).toBe(false);
@@ -56,7 +56,7 @@ describe('ProjectBar', () => {
     expect((checkbox().element as HTMLInputElement).checked).toBe(true);
     await checkbox().setValue(false);
     expect(useProjectStore().withRecording).toBe(false);
-    await useProfileStore().adopt(sampleProfile({ recording: null }));
+    await useProfileStore().adopt(sampleProfile({ recordings: null }));
     await wrapper.vm.$nextTick();
     expect(checkbox().exists()).toBe(false);
   });
