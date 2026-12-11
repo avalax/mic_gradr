@@ -55,6 +55,6 @@
     "tooHigh": "Die Spitzen liegen {value} dB über dem Zielbereich; laute Stellen übersteuern. Verringere die Eingangslautstärke.",
     "clipping": "{clips}: Das Signal ist abgeschnitten. Verringere die Eingangslautstärke um mindestens {value} dB.",
     "noiseTooHigh": "Die Spitzen liegen im Zielbereich, das Grundrauschen aber bei {value} dBFS. Verringere den Abstand zum Mikrofon und danach die Eingangslautstärke.",
-    "unreliable": "Der Browser bearbeitet das Signal selbsttätig (Verstärkungsregelung, Rausch- oder Echounterdrückung) und lässt sich hier nicht abschalten. Der angezeigte Pegel entspricht nicht dem Eingang des Mikrofons."
+    "unreliable": "Der Browser bearbeitet das Signal selbsttätig (Verstärkungsregelung, Rausch- oder Echounterdrückung) und lässt sich hier nicht abschalten. Der angezeigte Pegel entspricht nicht dem Eingang des Mikrofons. Näheres in den Einstellungen (Zahnrad) unter „Verarbeitung durch den Browser“."
   }
 }

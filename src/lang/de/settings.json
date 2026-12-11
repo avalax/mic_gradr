@@ -1,6 +1,8 @@
 {
   "title": "Einstellungen",
   "sections": {
+    "microphone": "Mikrofon",
+    "processing": "Verarbeitung durch den Browser",
     "language": "Sprache",
     "theme": "Darstellung"
   }

@@ -12,6 +12,7 @@ import { browserAudio, createAudioTap } from './level-tap';
 import type { LevelTap, OpenTap } from './level-tap';
 import { toMicrophoneError } from './microphone-error';
 import type { MicrophoneErrorCode } from './microphone-error';
+import { processingPreference } from './preference';
 import type { AudioDevice, MicrophoneApi, MicrophoneSession, TrackFacts } from './types';
 
 const holder: { api: MicrophoneApi; tap: OpenTap } = {
@@ -50,12 +51,27 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   const errorMessage = computed(() =>
     errorCode.value === null ? null : t(`microphone.errors.${errorCode.value}`),
   );
-  const facts = ref<TrackFacts | null>(null);
+  const opened = ref<TrackFacts | null>(null);
+  // The track says when its source falls silent and speaks again.
+  const muted = ref(false);
+  // What the browser reports about the measured track; null while nothing is measured.
+  const facts = computed<TrackFacts | null>(() =>
+    opened.value === null ? null : { ...opened.value, muted: muted.value },
+  );
+  // The microphone chosen in the settings, or null for the default one; after the start the one the
+  // browser opened.
+  const selectedDeviceId = ref<string | null>(null);
+  // The processing of conferencing programs, on request.
+  const processing = ref(processingPreference.read() === 'on');
   const meter = shallowRef<Meter>(emptyMeter());
   const readings = computed(() => readMeter(meter.value));
   // The peaks of the last 10 s, in slots of 100 ms.
   const history = computed(() => historyOf(meter.value, HISTORY_SLOTS));
-  const signal = computed<Signal>(() => (isProcessed(facts.value) ? 'processed' : 'raw'));
+  // A processing the browser applies although the signal of the input was asked for makes the
+  // measurement unreliable; asked for, it is what the user wants to see.
+  const signal = computed<Signal>(() =>
+    !processing.value && isProcessed(facts.value) ? 'processed' : 'raw',
+  );
   // The verdict on the running measurement; null while nothing is measured.
   const verdict = computed<Verdict | null>(() =>
     status.value === 'live' ? judge(readings.value, SPEECH_TARGET, signal.value) : null,
@@ -92,7 +108,7 @@ export const useMicrophoneStore = defineStore('microphone', () => {
       holder.api.close(session);
       session = null;
     }
-    facts.value = null;
+    opened.value = null;
   }
 
   function fail(code: MicrophoneErrorCode): void {
@@ -133,18 +149,28 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     errorCode.value = null;
     resetValues();
     try {
-      const opened = await holder.api.open(null, () => {
-        if (isCurrent()) {
-          fail('disconnected');
-        }
+      const request = { deviceId: selectedDeviceId.value, processing: processing.value };
+      const started = await holder.api.open(request, {
+        ended: () => {
+          if (isCurrent()) {
+            fail('disconnected');
+          }
+        },
+        muted: (now) => {
+          if (isCurrent()) {
+            muted.value = now;
+          }
+        },
       });
       if (!isCurrent()) {
-        holder.api.close(opened);
+        holder.api.close(started);
         return;
       }
-      session = opened;
-      facts.value = opened.facts;
-      const reading = await holder.tap(opened.stream, (levels, seconds) => {
+      session = started;
+      opened.value = started.facts;
+      muted.value = started.facts.muted;
+      selectedDeviceId.value = started.facts.deviceId === '' ? null : started.facts.deviceId;
+      const reading = await holder.tap(started.stream, (levels, seconds) => {
         meter.value = addBlock(meter.value, levels, seconds);
         secondsInTarget.value = verdict.value === 'inTarget' ? secondsInTarget.value + seconds : 0;
       });
@@ -169,6 +195,25 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     secondsInTarget.value = 0;
   }
 
+  // A running measurement starts afresh with a new choice; one that is off takes it at its start.
+  async function restartIfRunning(): Promise<void> {
+    if (status.value === 'live' || status.value === 'starting') {
+      await start();
+    }
+  }
+
+  // Another microphone: it applies at once and starts the values afresh.
+  async function selectDevice(id: string | null): Promise<void> {
+    selectedDeviceId.value = id;
+    await restartIfRunning();
+  }
+
+  async function setProcessing(on: boolean): Promise<void> {
+    processing.value = on;
+    processingPreference.write(on ? 'on' : 'off');
+    await restartIfRunning();
+  }
+
   // A measurement that is off has nothing to report: the error of a failed start goes with it.
   function stop(): void {
     attempt += 1;
@@ -188,7 +233,13 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     adjusted,
     deviceId,
     deviceLabel,
+    devices,
+    facts,
+    selectedDeviceId,
+    processing,
     start,
+    selectDevice,
+    setProcessing,
     stop,
     resetValues,
   };

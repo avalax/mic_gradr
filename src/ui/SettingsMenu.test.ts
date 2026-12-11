@@ -3,6 +3,8 @@ import { mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { useMicrophoneStore } from '../microphone/microphone-store';
+
 import SettingsMenu from './SettingsMenu.vue';
 
 function panel(wrapper: ReturnType<typeof mount>) {
@@ -48,17 +50,20 @@ describe('SettingsMenu', () => {
     wrapper.unmount();
   });
 
-  it('expands the first section and shows a summary of every section', async () => {
+  it('expands the microphone first and shows a summary of every section', async () => {
     const wrapper = mountAttached();
     await wrapper.get('[data-testid="settings-button"]').trigger('click');
-    const language = wrapper.get('[data-testid="section-language"]');
-    const theme = wrapper.get('[data-testid="section-theme"]');
-    expect(language.attributes('aria-expanded')).toBe('true');
-    expect(theme.attributes('aria-expanded')).toBe('false');
-    expect(language.text()).toContain('(automatisch)');
-    expect(theme.text()).toContain('System');
-    expect(wrapper.find('[data-testid="language-options"]').exists()).toBe(true);
+    const section = (key: string) => wrapper.get(`[data-testid="section-${key}"]`);
+    expect(section('microphone').attributes('aria-expanded')).toBe('true');
+    expect(section('theme').attributes('aria-expanded')).toBe('false');
+    expect(section('microphone').text()).toContain('Standardmikrofon');
+    expect(section('processing').text()).toContain('aus');
+    expect(section('language').text()).toContain('(automatisch)');
+    expect(section('theme').text()).toContain('System');
+    expect(wrapper.find('[data-testid="microphone-choice"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="theme-options"]').exists()).toBe(false);
+    await useMicrophoneStore().setProcessing(true);
+    expect(section('processing').text()).toContain('an');
     wrapper.unmount();
   });
 
@@ -68,7 +73,7 @@ describe('SettingsMenu', () => {
     const theme = () => wrapper.get('[data-testid="section-theme"]');
     await theme().trigger('click');
     expect(theme().attributes('aria-expanded')).toBe('true');
-    expect(wrapper.get('[data-testid="section-language"]').attributes('aria-expanded')).toBe(
+    expect(wrapper.get('[data-testid="section-microphone"]').attributes('aria-expanded')).toBe(
       'false',
     );
     expect(wrapper.find('[data-testid="theme-options"]').exists()).toBe(true);
@@ -83,6 +88,7 @@ describe('SettingsMenu', () => {
   it('switches the texts of the menu with the language at once', async () => {
     const wrapper = mountAttached();
     await wrapper.get('[data-testid="settings-button"]').trigger('click');
+    await wrapper.get('[data-testid="section-language"]').trigger('click');
     await wrapper.get('[data-option="en"]').trigger('click');
     expect(wrapper.get('[data-testid="section-language"]').text()).toContain('Language');
     expect(wrapper.get('[data-testid="section-language"]').text()).toContain('English');
@@ -98,7 +104,7 @@ describe('SettingsMenu', () => {
     await wrapper.get('[data-testid="settings-button"]').trigger('click');
     const chevron = (section: string) =>
       wrapper.get(`[data-testid="section-${section}"] svg`).classes();
-    expect(chevron('language')).toContain('rotate-180');
+    expect(chevron('microphone')).toContain('rotate-180');
     expect(chevron('theme')).not.toContain('rotate-180');
     wrapper.unmount();
   });

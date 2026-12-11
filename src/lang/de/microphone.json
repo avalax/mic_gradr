@@ -21,5 +21,45 @@
     "inUse": "Das Mikrofon ist belegt oder nicht lesbar. Beende andere Programme, die es verwenden, und starte die Messung erneut.",
     "disconnected": "Das Mikrofon wurde getrennt. Schließe es an und starte die Messung erneut.",
     "unknown": "Die Messung konnte nicht gestartet werden."
+  },
+  "settings": {
+    "device": "Gemessenes Mikrofon",
+    "default": "Standardmikrofon",
+    "unnamed": "Mikrofon {number}",
+    "facts": {
+      "sampleRate": "Abtastrate",
+      "channelCount": "Kanäle",
+      "sampleSize": "Auflösung",
+      "latency": "Verzögerung",
+      "muted": "Stummschaltung am Gerät"
+    },
+    "values": {
+      "hertz": "{value} Hz",
+      "kilohertz": "{value} kHz",
+      "mono": "1 (Mono)",
+      "stereo": "2 (Stereo)",
+      "monoShort": "Mono",
+      "stereoShort": "Stereo",
+      "channels": "{count} Kanäle",
+      "bits": "{value} Bit",
+      "milliseconds": "{value} ms",
+      "yes": "ja",
+      "no": "nein",
+      "notReported": "nicht gemeldet"
+    },
+    "note": "Angaben des Browsers zum Gerät. Meldet er eine Angabe nicht, steht dort „nicht gemeldet“.",
+    "waiting": "Die Angaben des Browsers erscheinen, sobald die Messung läuft."
+  },
+  "processing": {
+    "raw": "Für die Messung fordert die App das unbearbeitete Signal an. Die Liste nennt, was der Browser tatsächlich liefert.",
+    "processed": "Die App fordert das Signal mit der Verarbeitung an, wie sie Konferenzprogramme verwenden. Die Liste nennt, was der Browser tatsächlich liefert.",
+    "facts": {
+      "autoGainControl": "Automatische Verstärkungsregelung",
+      "noiseSuppression": "Rauschunterdrückung",
+      "echoCancellation": "Echounterdrückung"
+    },
+    "on": "an",
+    "off": "aus",
+    "use": "Mit der Verarbeitung messen, wie sie Konferenzprogramme im Browser verwenden (der Pegel ist dann nicht der des Eingangs)"
   }
 }

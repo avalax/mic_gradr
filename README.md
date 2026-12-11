@@ -43,9 +43,15 @@ nor change it. The app measures its effect on the level instead.
 **Where is the control of my operating system?** The tab "Adjust level" names the way to it for
 Windows, macOS and Linux. On Windows a link opens the sound settings.
 
+**How do I measure another microphone?** Settings (the gear) → Microphone. The list names every
+microphone the browser offers; a choice applies at once. Below it is what the browser reports about
+the device.
+
 **What does "Measurement not reliable" mean?** The browser processes the signal (automatic gain
 control, noise or echo suppression) although the app asked for the signal as it is. The level shown
-is then not the level of the input.
+is then not the level of the input. Settings → Processing by the browser names what it does. There
+you can also measure with that processing on purpose, to see the level a conferencing program in the
+browser gets.
 
 **Can I change the language?** The app follows your browser (English or German). You can change it in
 settings → Language.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Fact } from './profile-facts';
+import type { Fact } from './fact';
 
 // A table of facts: the name on the left, the value on the right, divided by dashed lines.
 defineProps<{ facts: readonly Fact[] }>();

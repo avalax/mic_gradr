@@ -3,6 +3,7 @@ import type { BlockListener, OpenTap } from '../microphone/level-tap';
 import type {
   AudioDevice,
   MicrophoneApi,
+  MicrophoneRequest,
   MicrophoneSession,
   TrackFacts,
 } from '../microphone/types';
@@ -12,6 +13,11 @@ const RAW: TrackFacts = {
   autoGainControl: false,
   noiseSuppression: false,
   echoCancellation: false,
+  sampleRate: 48_000,
+  channelCount: 1,
+  sampleSize: 16,
+  latency: 0.01,
+  muted: false,
 };
 
 const DEVICES: readonly AudioDevice[] = [
@@ -28,6 +34,9 @@ export function fakeMicrophone(facts: Partial<TrackFacts> = {}) {
     opened: 0,
     closed: 0,
     ended: null as (() => void) | null,
+    muted: null as ((muted: boolean) => void) | null,
+    // What the last start asked for.
+    request: null as MicrophoneRequest | null,
     deviceChange: null as (() => void) | null,
     // A promise the next open waits for, so that a test can act while the start is under way.
     gate: null as Promise<unknown> | null,
@@ -35,14 +44,20 @@ export function fakeMicrophone(facts: Partial<TrackFacts> = {}) {
   const api: MicrophoneApi = {
     enumerate: () =>
       state.failure === null ? Promise.resolve([...state.devices]) : Promise.reject(state.failure),
-    open: async (_deviceId, onEnded) => {
+    open: async (request, events) => {
+      state.request = request;
       await state.gate;
       if (state.failure !== null) {
         throw state.failure;
       }
       state.opened += 1;
-      state.ended = onEnded;
-      return { stream: {} as MediaStream, facts: { ...RAW, ...facts } } satisfies MicrophoneSession;
+      state.ended = events.ended;
+      state.muted = events.muted;
+      const deviceId = request.deviceId ?? facts.deviceId ?? RAW.deviceId;
+      return {
+        stream: {} as MediaStream,
+        facts: { ...RAW, ...facts, deviceId },
+      } satisfies MicrophoneSession;
     },
     close: () => {
       state.closed += 1;
