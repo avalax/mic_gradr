@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useMicrophoneStore } from '../microphone/microphone-store';
 import { useProfileStore } from '../profile/profile-store';
 
 import { LINK_BUTTON } from './control-styles';
@@ -17,6 +18,7 @@ defineEmits<{ goto: ['adjust'] }>();
 
 const { t } = useI18n();
 const { profile, warning } = storeToRefs(useProfileStore());
+const { target } = storeToRefs(useMicrophoneStore());
 
 const project = computed(() => projectFacts(profile.value));
 </script>
@@ -49,7 +51,7 @@ const project = computed(() => projectFacts(profile.value));
       <template v-else>
         <p class="text-xs text-zinc-600">{{ t('profile.description') }}</p>
         <div class="rounded-lg border border-zinc-300 bg-surface px-3 py-1.5">
-          <FactList :facts="profileFacts(profile)" data-testid="profile-facts" />
+          <FactList :facts="profileFacts(profile, target)" data-testid="profile-facts" />
         </div>
       </template>
       <p

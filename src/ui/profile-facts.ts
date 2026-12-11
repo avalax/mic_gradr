@@ -1,14 +1,15 @@
 import { t } from '../lang';
 import { formatDateTime, formatDecimal } from '../lang/format';
-import { distanceTo, SPEECH_TARGET } from '../level/verdict';
+import { distanceTo } from '../level/verdict';
+import type { TargetRange } from '../level/verdict';
 import type { Profile } from '../profile/profile';
 
 import type { Fact } from './fact';
 
-// Where the peak of the profile lies against the target range. A profile comes into being in it,
-// but a loaded file may say otherwise, and the table names what it holds.
-function peakPlace(peak: number): 'tooHigh' | 'tooLow' | 'inTarget' {
-  const distance = distanceTo(peak, SPEECH_TARGET.peak);
+// Where the peak of the profile lies against the target range of the settings. A profile comes into
+// being in it, but a loaded file or a changed range may say otherwise, and the table names that.
+function peakPlace(peak: number, target: TargetRange): 'tooHigh' | 'tooLow' | 'inTarget' {
+  const distance = distanceTo(peak, target.peak);
   if (distance > 0) {
     return 'tooHigh';
   }
@@ -21,10 +22,10 @@ const microphoneName = (profile: Profile): string =>
 const adjustedAt = (profile: Profile): string =>
   t('profile.values.adjustedAt', { time: formatDateTime(profile.adjustedAt) });
 
-const peakText = (peak: number): string =>
+const peakText = (peak: number, target: TargetRange): string =>
   t('profile.values.peak', {
     value: formatDecimal(peak),
-    verdict: t(`level.short.${peakPlace(peak)}`),
+    verdict: t(`level.short.${peakPlace(peak, target)}`),
   });
 
 const level = (value: number | null, digits: number, key: 'dbfs' | 'db'): string =>
@@ -33,7 +34,7 @@ const level = (value: number | null, digits: number, key: 'dbfs' | 'db'): string
     : t(`level.values.${key}`, { value: formatDecimal(value, digits) });
 
 // The table of the profile, translated when shown.
-export function profileFacts(profile: Profile): Fact[] {
+export function profileFacts(profile: Profile, target: TargetRange): Fact[] {
   const fact = (key: keyof Profile, value: string): Fact => ({
     key,
     label: t(`profile.facts.${key}`),
@@ -42,7 +43,7 @@ export function profileFacts(profile: Profile): Fact[] {
   return [
     fact('device', microphoneName(profile)),
     fact('gainPlace', t(`adjust.place.${profile.gainPlace}.label`)),
-    fact('peak', peakText(profile.peak)),
+    fact('peak', peakText(profile.peak, target)),
     fact('mean', level(profile.mean, 1, 'dbfs')),
     fact('snr', level(profile.snr, 0, 'db')),
     fact(

@@ -12,6 +12,7 @@ describe('LevelTab', () => {
   let tap: ReturnType<typeof fakeTap>;
 
   beforeEach(() => {
+    localStorage.clear();
     setActivePinia(createPinia());
     tap = fakeTap();
     setMicrophoneApi(fakeMicrophone().api);
@@ -25,6 +26,19 @@ describe('LevelTab', () => {
     expect(link.text()).toBe('Aussteuern');
     await link.trigger('click');
     expect(wrapper.emitted('goto')).toEqual([['adjust']]);
+  });
+
+  it('follows the target range of the settings in its text and its verdict', async () => {
+    const wrapper = mount(LevelTab);
+    const microphone = useMicrophoneStore();
+    await microphone.start();
+    tap.speak(3, -8, -19);
+    microphone.setTarget({ peak: { from: -20, to: -14 }, mean: { from: -32, to: -24 } });
+    await flushPromises();
+    expect(wrapper.get('aside').text()).toContain(
+      'zwischen −20 und −14 dBFS, der Mittelwert zwischen −32 und −24 dBFS',
+    );
+    expect(wrapper.get('[data-testid="verdict"]').text()).toBe('Pegel zu hoch');
   });
 
   it('shows verdict, peak, mean, history and values of the running measurement', async () => {

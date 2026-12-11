@@ -13,6 +13,8 @@ import LineIcon from './LineIcon.vue';
 import { microphoneSummary } from './microphone-facts';
 import MicrophoneSettings from './MicrophoneSettings.vue';
 import ProcessingSettings from './ProcessingSettings.vue';
+import TargetSettings from './TargetSettings.vue';
+import { targetSummary } from './target-texts';
 import ThemeSettings from './ThemeSettings.vue';
 
 // The sections of the menu in their order, each with its content; the heading is
@@ -21,6 +23,7 @@ import ThemeSettings from './ThemeSettings.vue';
 const SECTIONS = [
   { key: 'microphone', body: MicrophoneSettings },
   { key: 'processing', body: ProcessingSettings },
+  { key: 'target', body: TargetSettings },
   { key: 'language', body: LanguageSettings },
   { key: 'theme', body: ThemeSettings },
 ] as const;
@@ -40,11 +43,12 @@ function toggle(next: Section): void {
 
 const { summary: languageSummary } = storeToRefs(useLanguageStore());
 const { summary: themeSummary } = storeToRefs(useThemeStore());
-const { devices, selectedDeviceId, facts, processing } = storeToRefs(useMicrophoneStore());
+const { devices, selectedDeviceId, facts, processing, target } = storeToRefs(useMicrophoneStore());
 
 const summaries = computed<Record<Section, string>>(() => ({
   microphone: microphoneSummary(devices.value, selectedDeviceId.value, facts.value),
   processing: t(`microphone.processing.${processing.value ? 'on' : 'off'}`),
+  target: targetSummary(target.value),
   language: languageSummary.value,
   theme: themeSummary.value,
 }));

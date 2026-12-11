@@ -4,15 +4,15 @@ import { computed, ref, shallowRef } from 'vue';
 import { t } from '../lang';
 import { addBlock, emptyMeter, historyOf, readMeter } from '../level/meter';
 import type { Meter } from '../level/meter';
-import { adjustment, judge, SPEECH_TARGET } from '../level/verdict';
-import type { Adjustment, Signal, Verdict } from '../level/verdict';
+import { adjustment, isValidTarget, judge } from '../level/verdict';
+import type { Adjustment, Signal, TargetRange, Verdict } from '../level/verdict';
 
 import { createBrowserMicrophone } from './browser-microphone';
 import { browserAudio, createAudioTap } from './level-tap';
 import type { LevelTap, OpenTap } from './level-tap';
 import { toMicrophoneError } from './microphone-error';
 import type { MicrophoneErrorCode } from './microphone-error';
-import { processingPreference } from './preference';
+import { processingPreference, targetPreference } from './preference';
 import type { AudioDevice, MicrophoneApi, MicrophoneSession, TrackFacts } from './types';
 
 const holder: { api: MicrophoneApi; tap: OpenTap } = {
@@ -63,6 +63,8 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   const selectedDeviceId = ref<string | null>(null);
   // The processing of conferencing programs, on request.
   const processing = ref(processingPreference.read() === 'on');
+  // Where peaks and mean should lie; the one for speech unless the settings say otherwise.
+  const target = ref<TargetRange>(targetPreference.read());
   const meter = shallowRef<Meter>(emptyMeter());
   const readings = computed(() => readMeter(meter.value));
   // The peaks of the last 10 s, in slots of 100 ms.
@@ -74,12 +76,10 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   );
   // The verdict on the running measurement; null while nothing is measured.
   const verdict = computed<Verdict | null>(() =>
-    status.value === 'live' ? judge(readings.value, SPEECH_TARGET, signal.value) : null,
+    status.value === 'live' ? judge(readings.value, target.value, signal.value) : null,
   );
   // What to change at the control, as a guide value.
-  const change = computed<Adjustment>(() =>
-    adjustment(readings.value, SPEECH_TARGET, signal.value),
-  );
+  const change = computed<Adjustment>(() => adjustment(readings.value, target.value, signal.value));
   // Audio time since the verdict last turned to "in the target range"; 0 outside of it.
   const secondsInTarget = ref(0);
   const adjusted = computed(
@@ -214,6 +214,17 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     await restartIfRunning();
   }
 
+  // Another target range applies at once to verdict, display and instruction; one the settings would
+  // not accept is refused and the one before stays.
+  function setTarget(next: TargetRange): boolean {
+    if (!isValidTarget(next)) {
+      return false;
+    }
+    target.value = next;
+    targetPreference.write(next);
+    return true;
+  }
+
   // A measurement that is off has nothing to report: the error of a failed start goes with it.
   function stop(): void {
     attempt += 1;
@@ -237,9 +248,11 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     facts,
     selectedDeviceId,
     processing,
+    target,
     start,
     selectDevice,
     setProcessing,
+    setTarget,
     stop,
     resetValues,
   };

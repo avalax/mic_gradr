@@ -8,6 +8,7 @@ import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 
 import MicrophoneSettings from './MicrophoneSettings.vue';
 import ProcessingSettings from './ProcessingSettings.vue';
+import TargetSettings from './TargetSettings.vue';
 
 describe('the settings of the microphone', () => {
   let microphone: ReturnType<typeof fakeMicrophone>;
@@ -66,5 +67,38 @@ describe('the settings of the microphone', () => {
     expect(wrapper.get('[data-testid="processing-intro"]').text()).toContain(
       'mit der Verarbeitung an',
     );
+  });
+
+  it('takes the target range in whole dBFS and refuses a range it cannot judge', async () => {
+    const wrapper = mount(TargetSettings);
+    expect(wrapper.findAll('label').map((label) => label.text())).toEqual([
+      'Spitzen von',
+      'bis (dBFS)',
+      'Mittelwert von',
+      'bis (dBFS)',
+    ]);
+    const field = (name: string) => wrapper.get(`[data-testid="target-${name}"]`);
+    const enter = async (name: string, value: string) => {
+      (field(name).element as HTMLInputElement).value = value;
+      await field(name).trigger('change');
+    };
+    const shown = (name: string) => (field(name).element as HTMLInputElement).value;
+    expect(['peak-from', 'peak-to', 'mean-from', 'mean-to'].map((name) => shown(name))).toEqual([
+      '-12',
+      '-6',
+      '-24',
+      '-16',
+    ]);
+    await enter('peak-from', '-20');
+    await enter('mean-to', '-20');
+    expect(useMicrophoneStore().target).toEqual({
+      peak: { from: -20, to: -6 },
+      mean: { from: -24, to: -20 },
+    });
+    await enter('peak-to', '-21');
+    expect(shown('peak-to')).toBe('-6');
+    await enter('mean-from', '');
+    expect(shown('mean-from')).toBe('-24');
+    expect(useMicrophoneStore().target.peak.to).toBe(-6);
   });
 });

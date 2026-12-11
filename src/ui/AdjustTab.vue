@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n';
 
 import { useAdjustStore } from '../adjust/adjust-store';
 import type { GainPlace } from '../adjust/adjust-store';
-import { SPEECH_TARGET } from '../level/verdict';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
 import AdjustInstruction from './AdjustInstruction.vue';
@@ -22,7 +21,7 @@ import VerdictLine from './VerdictLine.vue';
 defineEmits<{ goto: ['profil'] }>();
 
 const { t } = useI18n();
-const { readings } = storeToRefs(useMicrophoneStore());
+const { readings, target } = storeToRefs(useMicrophoneStore());
 const adjust = useAdjustStore();
 const { gainPlace } = storeToRefs(adjust);
 
@@ -83,7 +82,7 @@ const places = computed(() =>
           <LevelMeter
             :current="readings.current"
             :peak="readings.speechPeak"
-            :target="SPEECH_TARGET"
+            :target="target"
             :verdict="verdict"
           />
           <AdjustInstruction :verdict="verdict" @goto="$emit('goto', 'profil')" />

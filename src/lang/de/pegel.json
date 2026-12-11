@@ -1,6 +1,6 @@
 {
   "intro": {
-    "purpose": "Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert, mit allen Messwerten. Für Sprache liegen die Spitzen im Zielbereich zwischen −12 und −6 dBFS, der Mittelwert zwischen −24 und −16 dBFS.",
+    "purpose": "Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert, mit allen Messwerten. Für Sprache liegen die Spitzen im Zielbereich zwischen {peakFrom} und {peakTo} dBFS, der Mittelwert zwischen {meanFrom} und {meanTo} dBFS.",
     "toAdjust": "Liegt der Pegel außerhalb, führt der Reiter {tab} zur richtigen Einstellung."
   },
   "hint": "Sprich in üblicher Lautstärke und im üblichen Abstand zum Mikrofon."

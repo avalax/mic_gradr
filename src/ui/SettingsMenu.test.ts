@@ -2,6 +2,7 @@
 import { mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
@@ -58,12 +59,16 @@ describe('SettingsMenu', () => {
     expect(section('theme').attributes('aria-expanded')).toBe('false');
     expect(section('microphone').text()).toContain('Standardmikrofon');
     expect(section('processing').text()).toContain('aus');
+    expect(section('target').text()).toContain('Spitzen −12 bis −6 dBFS');
     expect(section('language').text()).toContain('(automatisch)');
     expect(section('theme').text()).toContain('System');
     expect(wrapper.find('[data-testid="microphone-choice"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="theme-options"]').exists()).toBe(false);
     await useMicrophoneStore().setProcessing(true);
     expect(section('processing').text()).toContain('an');
+    useMicrophoneStore().setTarget({ peak: { from: -20, to: -14 }, mean: { from: -32, to: -24 } });
+    await nextTick();
+    expect(section('target').text()).toContain('Spitzen −20 bis −14 dBFS');
     wrapper.unmount();
   });
 

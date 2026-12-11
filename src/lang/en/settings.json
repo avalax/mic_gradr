@@ -3,6 +3,7 @@
   "sections": {
     "microphone": "Microphone",
     "processing": "Processing by the browser",
+    "target": "Target range",
     "language": "Language",
     "theme": "Appearance"
   }
