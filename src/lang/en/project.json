@@ -2,9 +2,16 @@
   "heading": "Save project",
   "facts": {
     "profile": "Profile",
-    "adjustedAt": "Adjusted"
+    "adjustedAt": "Adjusted",
+    "recording": "Sound recording"
   },
   "none": "none",
+  "values": {
+    "included": "{seconds} s, included",
+    "excluded": "{seconds} s, not included",
+    "noRecording": "none"
+  },
+  "withRecording": "Include the sound recording",
   "save": "Save project",
   "load": "Load project",
   "close": "Close message",
@@ -12,6 +19,7 @@
     "saveFailed": "The project could not be saved.",
     "openFailed": "The project file could not be opened.",
     "profileMissing": "The profile is missing.",
-    "profileField": "The profile lacks the entry “{field}”, or it is not valid."
+    "profileField": "The profile lacks the entry “{field}”, or it is not valid.",
+    "recordingInvalid": "The sound recording is not valid."
   }
 }

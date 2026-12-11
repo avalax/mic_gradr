@@ -69,6 +69,9 @@ export function fakeMicrophone(facts: Partial<TrackFacts> = {}) {
   return { api, state };
 }
 
+const SAMPLE_RATE = 48_000;
+const BLOCK_SAMPLES = 960;
+
 // A reading of levels for tests: the test hands in the blocks itself.
 export function fakeTap() {
   const state = {
@@ -85,11 +88,13 @@ export function fakeTap() {
       },
     };
   };
-  // Blocks of 20 ms at the given levels in dBFS, for the given time.
+  // Blocks of 20 ms at the given levels in dBFS, for the given time. The fresh samples of a block
+  // all have its peak, so that a recording shows which blocks it holds.
   function feed(seconds: number, peak: number, rms: number): void {
     const levels: SampleLevels = { peak: 10 ** (peak / 20), rms: 10 ** (rms / 20) };
     for (let block = 0; block < Math.round(seconds / 0.02); block += 1) {
-      state.listener?.(levels, 0.02);
+      const fresh = new Float32Array(BLOCK_SAMPLES).fill(levels.peak);
+      state.listener?.({ levels, seconds: 0.02, fresh, sampleRate: SAMPLE_RATE });
     }
   }
   // Speech as it comes: syllables at the given levels with pauses at −60 dBFS.

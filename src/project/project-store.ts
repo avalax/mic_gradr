@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { computed, shallowRef } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 
 import { t } from '../lang';
 import type { Profile } from '../profile/profile';
@@ -9,7 +9,7 @@ import type { ChosenFile } from '../ui/chosen-file';
 import { writeProblem } from '../ui/file-problem';
 import type { ReadProblem, WriteProblem } from '../ui/file-problem';
 
-import { PROJECT_FORMAT, parseProject, serializeProject } from './project';
+import { parseProject, serializeProject } from './project';
 import type { ProjectFileError } from './project';
 import { openProjectFile, saveProjectFile } from './project-file';
 import type { FileDialogs, ProjectFile } from './project-file';
@@ -30,6 +30,7 @@ const PROBLEM_TEXTS = {
   unknownFormat: 'file.unknownFormat',
   profileMissing: 'project.errors.profileMissing',
   profileField: 'project.errors.profileField',
+  recordingInvalid: 'project.errors.recordingInvalid',
 } as const satisfies Record<ProjectFileError['key'], string>;
 
 function describeFailure(failure: ProjectFailure): string {
@@ -51,13 +52,19 @@ export const useProjectStore = defineStore('project', () => {
   // The file that was loaded or saved last: saving suggests it again.
   const file = shallowRef<ProjectFile | null>(null);
   const error = computed(() => (failure.value === null ? null : describeFailure(failure.value)));
+  // Whether the file takes the sound recording of the profile ("Save sound recording"); preset, as
+  // the still images of cam_gradr.
+  const withRecording = ref(true);
+
+  function setWithRecording(next: boolean): void {
+    withRecording.value = next;
+  }
 
   async function save(profile: Profile): Promise<void> {
     dismiss();
-    const content = serializeProject({
-      format: PROJECT_FORMAT,
+    const content = serializeProject(profile, {
       savedAt: new Date().toISOString(),
-      profile,
+      withRecording: withRecording.value,
     });
     try {
       const saved = await saveProjectFile(content, file.value, PROJECT_FILE_NAME);
@@ -118,5 +125,5 @@ export const useProjectStore = defineStore('project', () => {
     failure.value = null;
   }
 
-  return { error, save, loadChosen, open, dismiss };
+  return { error, withRecording, setWithRecording, save, loadChosen, open, dismiss };
 });

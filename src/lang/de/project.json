@@ -2,9 +2,16 @@
   "heading": "Projekt speichern",
   "facts": {
     "profile": "Profil",
-    "adjustedAt": "Ausgesteuert"
+    "adjustedAt": "Ausgesteuert",
+    "recording": "Tonaufnahme"
   },
   "none": "keines",
+  "values": {
+    "included": "{seconds} s, enthalten",
+    "excluded": "{seconds} s, nicht enthalten",
+    "noRecording": "keine"
+  },
+  "withRecording": "Tonaufnahme mitspeichern",
   "save": "Projekt speichern",
   "load": "Projekt laden",
   "close": "Meldung schließen",
@@ -12,6 +19,7 @@
     "saveFailed": "Das Projekt ließ sich nicht speichern.",
     "openFailed": "Die Projektdatei ließ sich nicht öffnen.",
     "profileMissing": "Das Profil fehlt.",
-    "profileField": "Im Profil fehlt die Angabe „{field}“ oder sie ist ungültig."
+    "profileField": "Im Profil fehlt die Angabe „{field}“ oder sie ist ungültig.",
+    "recordingInvalid": "Die Tonaufnahme ist ungültig."
   }
 }

@@ -57,8 +57,9 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   history of the last 10 s, and the side column "Values" with every measured value and "Reset
   values".
 - **Profile** (`src/ui/ProfileTab.vue`), after the export of cam_gradr: on the left the one profile
-  as a table that cannot be changed, on the right the card "Save project" with what the file holds
-  and the buttons "Save project" and "Load project" (section 6). The tab names what it holds instead
+  as a table that cannot be changed, on the right the card "Save project" with what the file holds,
+  the checkbox "Include the sound recording" while the profile has one, and the buttons "Save
+  project" and "Load project" (section 6). The tab names what it holds instead
   of a result, without a scale.
 
 Both share the stage (`LevelStage.vue`: band, placeholder, error, the hint over the bottom edge
@@ -127,9 +128,13 @@ imports from the components.
   once per frame of the screen. Two frames lay at most 21 ms (Chrome) and 40 ms (Firefox) apart, so
   every sample is read; the blocks overlap, and each stands for the audio time since the one before,
   so that the meter counts every second once. In 7 of 182 frames no audio time had passed; such a
-  frame is skipped, or its samples would count twice. An `AudioWorklet` would deliver every sample
-  exactly once, but needs a module of its own in the worklet scope; the analyser is enough for peaks
-  and levels.
+  frame is skipped, or its samples would count twice. The newest samples of each block, as many as
+  the audio time since the one before, are its fresh samples; joined, they give the sound for the
+  recording. Measured with a 440 Hz tone in Chrome and Firefox: 6 s of a steady tone joined without
+  a single jump, and in the saved recording of a tone switched on and off every 300 ms the only
+  jumps were those of the about 33 switches. A frame later than the analyser reaches (a hidden page has none)
+  leaves a gap. An `AudioWorklet` would deliver every sample exactly once, but needs a module of its
+  own in the worklet scope; the analyser is enough for levels and recording.
 - **Settings** (`MicrophoneSettings.vue`, `ProcessingSettings.vue`), the first two sections of the
   menu behind the gear, after the camera of cam_gradr: the microphone is chosen in a list with the
   default one first; a choice applies at once and starts the values afresh, and it is not kept
@@ -143,14 +148,19 @@ imports from the components.
   (`TargetSettings.vue`) has a field for each end of the peak and the mean range. A field takes its
   value when it is left or stepped; a value the range cannot take (off the scale, a fraction, the
   start not below the end) gives way to the one that applies. The range is kept in `localStorage` as
-  JSON (`preference.ts`); a stored text the settings would not accept gives the preset.
+  JSON (`preference.ts`); a stored text the settings would not accept gives the preset. The section
+  "Sound recording" (`RecordingSettings.vue`) chooses 5, 10, 20 or 30 s, preset 10 s, kept in
+  `localStorage`.
 - **Store** (`microphone-store.ts`): idle, starting, live or error. Each start begins a new meter. A
   start that a stop or a newer start overtook closes what it opened and reports nothing. When the
   browser ends the track (the device was unplugged), the measurement ends with "disconnected". After
   "no microphone found", connecting a device starts the measurement by itself, as the stage promises.
   If the browser processes the signal anyway, the verdict is "measurement not reliable". The store
   holds the target range: verdict, adjustment, meters, history and the texts that name the range
-  follow a change at once. The profile table judges its peak against the range that applies.
+  follow a change at once. The profile table judges its peak against the range that applies. It
+  keeps the fresh samples of the last 30 s, the longest recording, in a ring
+  (`src/level/sample-tail.ts`), filled before the meter, so that the block that completes the
+  adjustment belongs to the recording; the ring begins afresh with the values.
 - **Acceptance tests** replace `getUserMedia` with a tone in syllables of 300 ms
   (`e2e/support/microphone-stub.ts`), the same in Chrome and Firefox; the fake microphones of the
   browsers differ (a file in Chrome, a steady tone in Firefox). Firefox starts an `AudioContext` only
@@ -168,20 +178,28 @@ profile, without a name, a list or a way to delete it.
 - **Profile** (`profile-store.ts`): made in the block that completes the adjustment (a watch with
   `flush: 'sync'`, so that the values are those of that block): the name of the microphone, the
   place of the control, the speech peak, the mean, the signal-to-noise ratio, the noted position of
-  the control and the time. Pauses of digital silence give an infinite signal-to-noise ratio, which
-  no JSON file can hold; the profile keeps it as not measured. It is kept in the IndexedDB of the
+  the control, the time and the sound of the seconds the settings name. Pauses of digital silence
+  give an infinite signal-to-noise ratio, which no JSON file can hold; the profile keeps it as not
+  measured. It is kept in the IndexedDB of the
   starter (`src/storage/`, store `profile`), until the next completion or a loaded project replaces
   it. Version 2 of the database drops the store `notes` of the sample app of the starter, which
   version 1 had made in browsers that opened the app back then. A refused storage is named in the
-  profile card; the profile then lasts as long as the page.
+  profile card; the profile then lasts as long as the page. A profile kept before there were sound
+  recordings loads without one.
 - **Project file** (`project.ts`): JSON in the format `mic_gradr-project/1` with the profile and
   when it was saved, under the name `mic_gradr-project.json` (as `cam_gradr-project.json`; the
   mockup had a German file name). Reading checks every entry of the profile and names the first
-  wrong one; the reasons are kept as keys and translated when shown.
+  wrong one; the reasons are kept as keys and translated when shown. Beside the profile stands its
+  sound recording, as cam_gradr keeps its still images: a WAV file with one channel of 16-bit
+  samples (`wav.ts`) written as Base64 (`base64.ts`, from cam_gradr), with the encoding
+  `wav-base64`; 10 s at 48 kHz make 1.3 MB. Without the checkbox, or in a profile without a sound
+  recording, the entry is missing, and such a file loads with none. Reading takes only the WAV files
+  it writes; anything else is "the sound recording is not valid".
 - **Saving and loading** (`project-store.ts`, `project-file.ts`, `ProjectBar.vue`): where the
   browser has the system dialogs (Chrome, Edge) the file is chosen there, and saving returns to the
   folder of the last file; otherwise (Firefox) the file is downloaded and loaded through the file
   input. Saving needs a profile. There is no message after saving; a failure floats at the bottom of
   the page (`ProjectStatus.vue`) with the reason in the words of the app (`file-problem.ts`), and
-  what the browser threw goes to the console. The sound recording of the mockups follows with its
-  section of the settings.
+  what the browser threw goes to the console. The checkbox for the sound recording is preset and
+  not kept beyond the page, as the checkboxes of cam_gradr. The app plays the recording nowhere; the
+  mockups show no player.

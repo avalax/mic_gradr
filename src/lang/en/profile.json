@@ -17,6 +17,11 @@
     "notGiven": "not given",
     "adjustedAt": "{time}"
   },
+  "recording": {
+    "label": "Length of the sound recording",
+    "seconds": "{seconds} s",
+    "note": "The profile keeps this many seconds before the completion of the adjustment as its sound recording. It leaves the browser only with the project."
+  },
   "warnings": {
     "loadFailed": "The profile could not be read from the browser storage.",
     "saveFailed": "The profile could not be saved in the browser storage; it only lasts while the page is open."

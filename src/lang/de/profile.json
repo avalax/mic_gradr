@@ -17,6 +17,11 @@
     "notGiven": "nicht angegeben",
     "adjustedAt": "{time} Uhr"
   },
+  "recording": {
+    "label": "Dauer der Tonaufnahme",
+    "seconds": "{seconds} s",
+    "note": "So viele Sekunden vor dem Abschluss der Aussteuerung hält das Profil als Tonaufnahme fest. Sie verlässt den Browser nur mit dem Projekt."
+  },
   "warnings": {
     "loadFailed": "Das Profil konnte nicht aus dem Browserspeicher gelesen werden.",
     "saveFailed": "Das Profil konnte nicht im Browserspeicher gespeichert werden; es gilt nur, solange die Seite geöffnet ist."

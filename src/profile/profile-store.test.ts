@@ -55,6 +55,9 @@ describe('useProfileStore', () => {
       adjustedAt: '2026-12-08T13:36:00.000Z',
     });
     expect(store.profile?.peak).toBeCloseTo(-8.4, 6);
+    // The sound of the last 10 s, at the sample rate of the reading.
+    expect(store.profile?.recording?.sampleRate).toBe(48_000);
+    expect(store.profile?.recording?.samples).toHaveLength(480_000);
     expect(store.profile?.mean).toBeCloseTo(-19.2, 6);
     expect(await storage.list()).toEqual([{ name: 'profile', ...store.profile }]);
 
@@ -84,6 +87,15 @@ describe('useProfileStore', () => {
     const again = useProfileStore();
     await again.load();
     expect(again.profile).toEqual(sampleProfile());
+  });
+
+  it('brings back a profile kept before there were sound recordings, without one', async () => {
+    const storage = emptyProfileStorage();
+    const { recording: _recording, ...values } = sampleProfile();
+    await storage.save({ name: 'profile', ...values });
+    const store = useProfileStore();
+    await store.load();
+    expect(store.profile).toEqual(sampleProfile({ recording: null }));
   });
 
   it('names what the browser storage refused and keeps the profile for the page', async () => {

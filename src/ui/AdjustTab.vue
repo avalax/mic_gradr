@@ -21,7 +21,7 @@ import VerdictLine from './VerdictLine.vue';
 defineEmits<{ goto: ['profil'] }>();
 
 const { t } = useI18n();
-const { readings, target } = storeToRefs(useMicrophoneStore());
+const { readings, target, recordingSeconds } = storeToRefs(useMicrophoneStore());
 const adjust = useAdjustStore();
 const { gainPlace } = storeToRefs(adjust);
 
@@ -55,7 +55,7 @@ const places = computed(() =>
         {{ t('adjust.sample.text') }}
       </p>
       <SystemHelp :place="gainPlace" />
-      <p class="text-xs text-zinc-500">{{ t('adjust.privacy') }}</p>
+      <p class="text-xs text-zinc-500">{{ t('adjust.privacy', { seconds: recordingSeconds }) }}</p>
     </aside>
 
     <div class="min-w-0 space-y-3 lg:col-start-1 lg:row-start-1">

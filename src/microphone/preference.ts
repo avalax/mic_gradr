@@ -11,6 +11,16 @@ const isProcessing = (value: unknown): value is Processing => value === 'off' ||
 // asks for the signal of the input ("off").
 export const processingPreference = storedPreference('processing', isProcessing, 'off');
 
+// The lengths of the sound recording the settings offer, in seconds; without a choice 10 s.
+export const RECORDING_CHOICES = [5, 10, 20, 30] as const;
+export type RecordingSeconds = (typeof RECORDING_CHOICES)[number];
+
+const RECORDING_TEXTS: ReadonlySet<unknown> = new Set(RECORDING_CHOICES.map(String));
+const isRecordingText = (value: unknown): value is `${RecordingSeconds}` =>
+  RECORDING_TEXTS.has(value);
+
+export const recordingPreference = storedPreference('recording', isRecordingText, '10');
+
 type Range = TargetRange['peak'];
 
 const isRange = (value: unknown): value is Range =>

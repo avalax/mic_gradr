@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setLevelTap, setMicrophoneApi } from '../microphone/microphone-store';
 import { useProfileStore } from '../profile/profile-store';
-import { PROJECT_FORMAT, serializeProject } from '../project/project';
+import { serializeProject } from '../project/project';
 import { useProjectStore } from '../project/project-store';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 import { chooseFile } from '../test-support/file-input';
@@ -46,12 +46,26 @@ describe('ProjectBar', () => {
     expect(download).toHaveBeenCalledTimes(1);
   });
 
+  it('offers to include the sound recording while the profile has one', async () => {
+    const wrapper = mount(ProjectBar);
+    const checkbox = () => wrapper.find('[data-testid="project-recording"]');
+    expect(checkbox().exists()).toBe(false);
+    await useProfileStore().adopt(sampleProfile());
+    await wrapper.vm.$nextTick();
+    expect(wrapper.get('label').text()).toBe('Tonaufnahme mitspeichern');
+    expect((checkbox().element as HTMLInputElement).checked).toBe(true);
+    await checkbox().setValue(false);
+    expect(useProjectStore().withRecording).toBe(false);
+    await useProfileStore().adopt(sampleProfile({ recording: null }));
+    await wrapper.vm.$nextTick();
+    expect(checkbox().exists()).toBe(false);
+  });
+
   it('loads a chosen project file', async () => {
     const wrapper = mount(ProjectBar);
-    const text = serializeProject({
-      format: PROJECT_FORMAT,
+    const text = serializeProject(sampleProfile(), {
       savedAt: '2026-12-08T14:00:00.000Z',
-      profile: sampleProfile(),
+      withRecording: true,
     });
     await chooseFile(wrapper, 'project-file', 'mein-projekt.json', text);
     expect(useProfileStore().profile).toEqual(sampleProfile());

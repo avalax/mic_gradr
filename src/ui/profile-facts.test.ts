@@ -70,10 +70,16 @@ describe('profileFacts', () => {
 
 describe('projectFacts', () => {
   it('names the profile the file holds, or that there is none', () => {
-    expect(values(projectFacts(null))).toEqual({ profile: 'keines' });
-    expect(values(projectFacts(sampleProfile()))).toEqual({
+    expect(values(projectFacts(null, true))).toEqual({ profile: 'keines' });
+    expect(values(projectFacts(sampleProfile(), true))).toEqual({
       profile: 'Mikrofon (USB Audio Device)',
       adjustedAt: expect.stringMatching(/^08\.12\.2026/) as string,
+      recording: '10 s, enthalten',
     });
+  });
+
+  it('names whether the file takes the sound recording, and when there is none', () => {
+    expect(values(projectFacts(sampleProfile(), false)).recording).toBe('10 s, nicht enthalten');
+    expect(values(projectFacts(sampleProfile({ recording: null }), true)).recording).toBe('keine');
   });
 });

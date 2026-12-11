@@ -13,6 +13,7 @@ import LineIcon from './LineIcon.vue';
 import { microphoneSummary } from './microphone-facts';
 import MicrophoneSettings from './MicrophoneSettings.vue';
 import ProcessingSettings from './ProcessingSettings.vue';
+import RecordingSettings from './RecordingSettings.vue';
 import TargetSettings from './TargetSettings.vue';
 import { targetSummary } from './target-texts';
 import ThemeSettings from './ThemeSettings.vue';
@@ -24,6 +25,7 @@ const SECTIONS = [
   { key: 'microphone', body: MicrophoneSettings },
   { key: 'processing', body: ProcessingSettings },
   { key: 'target', body: TargetSettings },
+  { key: 'recording', body: RecordingSettings },
   { key: 'language', body: LanguageSettings },
   { key: 'theme', body: ThemeSettings },
 ] as const;
@@ -43,12 +45,14 @@ function toggle(next: Section): void {
 
 const { summary: languageSummary } = storeToRefs(useLanguageStore());
 const { summary: themeSummary } = storeToRefs(useThemeStore());
-const { devices, selectedDeviceId, facts, processing, target } = storeToRefs(useMicrophoneStore());
+const { devices, selectedDeviceId, facts, processing, target, recordingSeconds } =
+  storeToRefs(useMicrophoneStore());
 
 const summaries = computed<Record<Section, string>>(() => ({
   microphone: microphoneSummary(devices.value, selectedDeviceId.value, facts.value),
   processing: t(`microphone.processing.${processing.value ? 'on' : 'off'}`),
   target: targetSummary(target.value),
+  recording: t('profile.recording.seconds', { seconds: recordingSeconds.value }),
   language: languageSummary.value,
   theme: themeSummary.value,
 }));
