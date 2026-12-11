@@ -1,10 +1,11 @@
 # mic_gradr
 
-**Shows whether your microphone is set to the right level.** Speak as you usually do; the app
-measures the level the microphone delivers to the browser, judges it against the target range for
-speech and shows the peak, the mean and the noise.
+**Shows whether your microphone is set to the right level.** Read a short text quiet, usual and
+loud; the app judges each recording against its range, says which control to change and by about
+how much, and estimates the position for the control of your operating system. Then speak freely to
+test the setting with the peak, the mean and the noise.
 
-![The tab "Adjust level" of mic_gradr after the level of the speech was adjusted](docs/preview.png)
+![The tab "Adjust level" of mic_gradr after a second round brought the speech into its ranges](docs/preview.png)
 
 **Open the app: <https://avalax.github.io/mic_gradr/>**
 
@@ -22,22 +23,24 @@ in a project file you save.
    microphone.
 2. **Choose where the input volume is set:** in the operating system, or on the audio interface or
    the microphone. The app remembers the choice for each microphone.
-3. **Record the text three times** that the tab "Adjust level" shows: quiet, usual and loud, at your
+3. **Enter the position of the control** under "Steps": for the operating system its number from 0
+   to 100, for a knob on the device a note such as "2 o'clock". It is noted with each round.
+4. **Record the text three times** that the tab "Adjust level" shows: quiet, usual and loud, at your
    usual distance from the microphone. ● starts a recording, which lasts 5 s unless you choose 3 or
    10 s in settings → Sound recording; ■ aborts it. The tile of each loudness follows the level, and
    the read words are marked: green inside the range of that loudness, yellow above, gray below,
    red when clipped.
-4. **Read the result:** each recording against its own range, the verdict of the round and which
+5. **Read the result:** each recording against its own range, the verdict of the round and which
    control to change, in which direction and by about how much; ▷ plays a recording, as do the
-   tiles of the recorded ones. Change the control and choose "Record again" for the next round; a
+   tiles of the recorded ones. From two rounds whose positions lie at least 10 apart, the result
+   also names a guide position for the control of the operating system and shows it on its scale.
+   Change the control, enter its new position and choose "Record again" for the next round; a
    recording read too loud or too quiet is recorded anew on its own. When all three lie in their
-   ranges, the tab reads "Level adjusted". Enter the position of the control before each round: for
-   the operating system on its scale from 0 to 100, and from two rounds at least 10 apart the result
-   estimates the position for the target range; for a knob on the device as text ("2 o'clock").
-5. The tab **"Check level"** is where the finished adjustment is tested: speak freely and read all
+   ranges, the tab reads "Level adjusted".
+6. The tab **"Check level"** is where the finished adjustment is tested: speak freely and read all
    measured values, the held peak, the mean, the noise floor, the signal-to-noise ratio, the
    clippings and the headroom to 0 dBFS.
-6. The tab **"Profile"** keeps the setting with which the microphone lay in the target range: the
+7. The tab **"Profile"** keeps the setting with which the microphone lay in the target range: the
    microphone, the place and position of the control, the measured values and the three recordings
    of the round that completed the adjustment. **Save project** writes it to a file, with the
    recordings unless you clear "Include the sound recording"; **Load project** brings it back, on
@@ -87,6 +90,8 @@ replaces it. Only "Save project" puts it into a file.
 
 - The guide values in dB are approximate: neither the controls of the operating systems nor the knobs
   of audio interfaces are marked in dB. The display decides.
+- The guide position assumes that the control changes the level evenly in dB between two rounds,
+  which no operating system promises. The next round shows how close it came.
 
 ## License
 

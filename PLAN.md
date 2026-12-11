@@ -10,15 +10,14 @@ tries it again unknowingly. Measured values name what they were measured on.
 ## 1. Goal
 
 A single-page web app, purely client-side without a backend, that shows whether a microphone is set
-to the right level: the level of the moment, a verdict on it and which control to change in which
-direction. It is meant for anyone who speaks into a microphone (calls, recordings) and wants the
-level right before it counts. The sound never leaves the browser.
+to the right level: from three recordings of the same text, quiet, usual and loud, a verdict, which
+control to change in which direction and by about how much, and for the control of the operating
+system the position to set it to; then the level of the moment to test the setting. It is meant for
+anyone who speaks into a microphone (calls, recordings) and wants the level right before it counts.
+The sound never leaves the browser.
 
-The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html); they are the
-specification until the tabs are built. The tab "Aussteuern" is being rebuilt as a loop of
-recordings and results, planned step by step in
-[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md); the rounds, playing the
-recordings and the estimated position of the control ("Richtwert") are built.
+The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html). Every tab is built after
+them; where the app goes beyond them, the sections below say so.
 
 ## 2. User interface
 
@@ -43,10 +42,11 @@ recordings and the estimated position of the control ("Richtwert") are built.
 As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
 
 - **Adjust level** (`src/ui/AdjustTab.vue`): above the stage two cards for the place of the control,
-  in the operating system (preset) or on the audio interface or microphone. The choice only decides
-  the wording of the instruction; it is kept per microphone in `localStorage` (`src/adjust/`), since
-  a headset and an audio interface are set in different places, and a microphone measured for the
-  first time takes the choice on the screen. The stage shows the rounds (below) in two views:
+  in the operating system (preset) or on the audio interface or microphone. The choice decides the
+  wording of the instruction and whether the position of the control is a number with an estimate
+  (below); it is kept per microphone in `localStorage` (`src/adjust/`), since a headset and an audio
+  interface are set in different places, and a microphone measured for the first time takes the
+  choice on the screen. The stage shows the rounds (below) in two views:
   - **Recording** (`RecordingView.vue`): the text to read aloud (the opening of "The North Wind and
     the Sun", the usual text for speech samples) with its round and loudness in the heading
     ("1st time: quiet") and its type after the loudness, a time bar that runs once per recording,
@@ -77,9 +77,8 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   the stage the side column "Steps" marks what is done and takes the position of the control: a
   number from 0 to 100 for the operating system, free text for a knob on the device (kept as long
   as the page). Below the field it lists the rounds so far, each with its position and its usual
-  peak. The text column
-  says how the tab goes and where the control of the operating system lies, with the system of the
-  browser chosen first (`operating-system.ts`, after the user agent).
+  peak. The text column says how the tab goes and where the control of the operating system lies,
+  with the system of the browser chosen first (`operating-system.ts`, after the user agent).
 
 - **Check level** ("Prüfen", `src/ui/LevelTab.vue`, id `pegel`): where the finished adjustment is
   tested by speaking freely; the name says so, since "Level" alone did not. The same stage with the
@@ -90,8 +89,8 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
 - **Profile** (`src/ui/ProfileTab.vue`), after the export of cam_gradr: on the left the one profile
   as a table that cannot be changed, on the right the card "Save project" with what the file holds,
   the checkbox "Include the sound recording" while the profile has one, and the buttons "Save
-  project" and "Load project" (section 6). The tab names what it holds instead
-  of a result, without a scale.
+  project" and "Load project" (section 6). The tab names what it holds instead of a result, without
+  a scale.
 
 Both share the stage (`LevelStage.vue`: band, placeholder, error, the hint over the bottom edge
 while measuring). Before the measurement and after an error the placeholder only names what is
@@ -109,7 +108,11 @@ loudness is chosen; after the third the result follows. A round whose three reco
 ranges completes the adjustment: the tab reads "Level adjusted", and the profile comes into being
 (section 6); the next completion replaces it. Stopping the measurement aborts a running recording;
 another microphone starts again with round 1. Under its name the tab names the round while it
-records and the change at the control after it ("Lower the control by about 6 dB").
+records and the change at the control after it ("Lower the control by about 6 dB"). Before the
+rounds the tab gave a live instruction while the user spoke freely and completed after 10 s in the
+target range. It went when recordings of quiet and loud speech and the estimated position were
+wanted as well: mockups with the three as separate ways confused, and one loop of rounds covers
+them all.
 
 **Position and estimate** (`src/adjust/estimate.ts`): when the result of a round appears, the
 position in the field is noted with the round; afterwards the field belongs to the next round, since
@@ -168,8 +171,8 @@ The values above are assumptions. They were checked on the reading text of the a
 Windows speech synthesizer (voice Hedda, 48 kHz, 21 s) with added uniform noise: at gains of −18,
 −6, 0, +6 and +12 dB the verdicts were too low, in the target range, too high and twice clipping,
 stable over the whole text; the noise floor came out within 0.1 dB of the added −60, −50 and
-−35 dBFS. A synthesized voice has steadier pauses than a person; the values are checked again on a
-real microphone once the app measures one.
+−35 dBFS. A synthesized voice has steadier pauses than a person; the values, the ranges of a round
+among them, are still to be checked on a real microphone.
 
 ## 5. Microphone
 
@@ -239,11 +242,10 @@ profile, without a name, a list or a way to delete it.
 - **Profile** (`profile-store.ts`): made when a round completes the adjustment (the round store
   tells it): the name of the microphone, the place of the control, the speech peak, the mean and
   the signal-to-noise ratio of the usual recording, the position noted with the round, the time and
-  the three recordings of the round. Pauses of digital silence
-  give an infinite signal-to-noise ratio, which no JSON file can hold; the profile keeps it as not
-  measured. It is kept in the IndexedDB of the
-  starter (`src/storage/`, store `profile`), until the next completion or a loaded project replaces
-  it. Version 2 of the database drops the store `notes` of the sample app of the starter, which
+  the three recordings of the round. Pauses of digital silence give an infinite signal-to-noise
+  ratio, which no JSON file can hold; the profile keeps it as not measured. It is kept in the
+  IndexedDB of the starter (`src/storage/`, store `profile`), until the next completion or a loaded
+  project replaces it. Version 2 of the database drops the store `notes` of the sample app of the starter, which
   version 1 had made in browsers that opened the app back then. A refused storage is named in the
   profile card; the profile then lasts as long as the page. A profile kept before the rounds loads
   without recordings.
