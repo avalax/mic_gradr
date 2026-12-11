@@ -146,5 +146,9 @@
     "noAccess": "Ein Browser kann diesen Regler weder lesen noch ändern.",
     "openSettings": "Soundeinstellungen öffnen",
     "conference": "Konferenzprogramme können den Regler selbsttätig verstellen. Ändert sich der Pegel ohne Zutun, schalte dort die automatische Anpassung des Mikrofons ab."
+  },
+  "play": {
+    "start": "Aufnahme „{loudness}“ abspielen",
+    "stop": "Aufnahme „{loudness}“ anhalten"
   }
 }

@@ -12,20 +12,25 @@ import { useMicrophoneStore } from '../microphone/microphone-store';
 
 import { TEXT_BUTTON } from './control-styles';
 import { focusById } from './focus';
-import { SPEAKER_PATH, WAVE_PATHS } from './icons';
+import IconButton from './IconButton.vue';
+import { PLAY_PATH, SPEAKER_PATH, STOP_PATH, WAVE_PATHS } from './icons';
 import LineIcon from './LineIcon.vue';
-import { goalText, livePlace, loudnessName, PLACE_FILL } from './round-view';
+import { usePlayback } from './playback';
+import { goalText, livePlace, loudnessLow, loudnessName, PLACE_FILL } from './round-view';
 import { rovingTarget } from './roving';
 
 // The three recordings of a round as tiles side by side, one column of the level each, on a shared
 // scale from −60 dBFS at the bottom to 0 dBFS at the top. The head of a tile names its state and
-// chooses it (a radio group); the chosen tile follows the microphone and records.
+// chooses it (a radio group); the chosen tile follows the microphone and records, a recorded one
+// plays. While a recording runs nothing plays, so that the loudspeaker does not reach the microphone.
 type TileState = 'ready' | 'redo' | 'silent' | 'recording' | 'done' | 'next' | 'open';
 
 const { t } = useI18n();
 const rounds = useRoundStore();
 const { takes, chosen, recording, silent } = storeToRefs(rounds);
 const { readings, target } = storeToRefs(useMicrophoneStore());
+const playback = usePlayback();
+const { playing } = playback;
 
 const TICKS = [0, -6, -12, -24, -36, -48, -60] as const;
 
@@ -91,11 +96,15 @@ const tiles = computed(() =>
       value = take.peak;
     }
     const from = scalePosition(range.from);
+    const isPlaying = playing.value === loudness;
     return {
       loudness,
       index,
       state,
       isChosen,
+      take,
+      isPlaying,
+      play: t(`adjust.play.${isPlaying ? 'stop' : 'start'}`, { loudness: loudnessLow(loudness) }),
       label: t(LABEL[state]),
       zone: { bottom: percent(from), height: percent(Math.max(0, scalePosition(range.to) - from)) },
       column,
@@ -120,6 +129,11 @@ function onHeadKey(event: KeyboardEvent, index: number): void {
       focusById(`tile-${loudness}`);
     }
   }
+}
+
+function record(): void {
+  playback.stop();
+  rounds.record();
 }
 
 // When a recording ends, the next loudness is chosen: the focus follows to its button, so that the
@@ -225,7 +239,7 @@ watch(recording, async (now, before) => {
           type="button"
           :class="TEXT_BUTTON"
           :data-testid="`record-${tile.loudness}`"
-          @click="tile.state === 'recording' ? rounds.abort() : rounds.record()"
+          @click="tile.state === 'recording' ? rounds.abort() : record()"
         >
           <span
             class="mr-1.5 inline-block size-2.5 bg-current align-[-1px]"
@@ -233,6 +247,17 @@ watch(recording, async (now, before) => {
           ></span>
           {{ t(tile.state === 'recording' ? 'adjust.tile.abort' : 'adjust.tile.record') }}
         </button>
+        <IconButton
+          v-else-if="tile.take !== undefined"
+          :label="tile.play"
+          size="sm"
+          :on="tile.isPlaying"
+          :disabled="recording !== null"
+          :data-testid="`play-${tile.loudness}`"
+          @click="playback.toggle(tile.loudness, tile.take.recording)"
+        >
+          <path :d="tile.isPlaying ? STOP_PATH : PLAY_PATH" />
+        </IconButton>
       </span>
     </template>
   </div>

@@ -29,4 +29,12 @@ describe('IconButton', () => {
     await wrapper.setProps({ size: 'sm' });
     expect(wrapper.classes()).toContain('size-[26px]');
   });
+
+  it('stays inverted while its action runs', async () => {
+    const wrapper = mount(IconButton, { props: { label: 'Abspielen' } });
+    expect(wrapper.classes()).toContain('text-zinc-800');
+    await wrapper.setProps({ on: true });
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['bg-zinc-800', 'text-zinc-50']));
+    expect(wrapper.classes()).not.toContain('text-zinc-800');
+  });
 });

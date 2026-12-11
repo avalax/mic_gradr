@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSampleTail } from './sample-tail';
+import { createSampleTail, peakAt } from './sample-tail';
 
 const block = (...values: number[]): Float32Array => Float32Array.from(values);
 const values = (samples: Float32Array): number[] => [...samples];
@@ -25,5 +25,19 @@ describe('createSampleTail', () => {
     tail.push(block(1));
     tail.push(block(2, 3, 4, 5, 6));
     expect(values(tail.latest(1).samples)).toEqual([4, 5, 6]);
+  });
+});
+
+describe('peakAt', () => {
+  it('reads the peak of the 85 ms before a moment of the recording, as the meter would', () => {
+    // 100 samples per second: the span holds 9 of them.
+    const samples = new Float32Array(100);
+    samples[10] = 0.5;
+    samples[40] = -0.1;
+    const recording = { sampleRate: 100, samples };
+    expect(peakAt(recording, 0.15)).toBeCloseTo(-6.02, 2);
+    expect(peakAt(recording, 0.2)).toBe(-Infinity);
+    expect(peakAt(recording, 0.45)).toBeCloseTo(-20, 6);
+    expect(peakAt(recording, 0)).toBe(-Infinity);
   });
 });

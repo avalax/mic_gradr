@@ -146,5 +146,9 @@
     "noAccess": "A browser can neither read nor change this control.",
     "openSettings": "Open the sound settings",
     "conference": "Conferencing programs may change the control by themselves. If the level changes without your doing, switch off the automatic adjustment of the microphone there."
+  },
+  "play": {
+    "start": "Play the recording “{loudness}”",
+    "stop": "Stop the recording “{loudness}”"
   }
 }

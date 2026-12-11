@@ -9,8 +9,11 @@ import { formatDecimal } from '../lang/format';
 import { scalePosition } from '../level/decibel';
 import { LOUDNESSES, QUIET_ABOVE_NOISE_DB } from '../level/round';
 import type { RoundResult, RoundVerdict, Takes } from '../level/round';
+import { peakAt } from '../level/sample-tail';
 
 import { LINK_BUTTON, TEXT_BUTTON } from './control-styles';
+import IconButton from './IconButton.vue';
+import { PLAY_PATH, STOP_PATH } from './icons';
 import { detectSystem, WINDOWS_SOUND_SETTINGS } from './operating-system';
 import {
   goalText,
@@ -20,10 +23,12 @@ import {
   PLACE_FILL,
   roundInstructionOf,
 } from './round-view';
+import { usePlayback } from './playback';
 
 // Step 2 of a round: the verdict of the round and what to do, then one row per recording with its
-// peak against its own range and its judgment. "Record again" starts the next round; a recording
-// read too loud or too quiet is recorded anew on its own.
+// peak against its own range and its judgment. ▷ plays a recording; while it plays, its bar follows
+// the sound. "Record again" starts the next round; a recording read too loud or too quiet is recorded
+// anew on its own.
 const props = defineProps<{ takes: Takes; result: RoundResult }>();
 defineEmits<{ goto: ['pegel' | 'profil'] }>();
 
@@ -31,6 +36,7 @@ const { t } = useI18n();
 const rounds = useRoundStore();
 const { gainPlace } = storeToRefs(useAdjustStore());
 const system = detectSystem(navigator.userAgent);
+const { playing, position, toggle } = usePlayback();
 
 const DOT: Readonly<Record<RoundVerdict, string>> = {
   inTarget: 'bg-[#4f8f5b]',
@@ -51,11 +57,16 @@ const view = computed(() => {
     const place = judged.places[loudness];
     const from = scalePosition(range.from);
     const noise = range.from - QUIET_ABOVE_NOISE_DB;
+    const isPlaying = playing.value === loudness;
+    const level = isPlaying ? peakAt(take.recording, position.value) : take.peak;
     return {
       loudness,
+      recording: take.recording,
+      isPlaying,
+      play: t(`adjust.play.${isPlaying ? 'stop' : 'start'}`, { loudness: loudnessLow(loudness) }),
       goal: goalText(range),
       fill: PLACE_FILL[place],
-      level: percent(scalePosition(take.peak)),
+      level: percent(scalePosition(level)),
       zone: { left: percent(from), width: percent(Math.max(0, scalePosition(range.to) - from)) },
       noise: loudness === 'quiet' && Number.isFinite(noise) ? percent(scalePosition(noise)) : null,
       value: t('level.values.dbfs', { value: formatDecimal(take.peak) }),
@@ -134,9 +145,18 @@ const view = computed(() => {
       <div
         v-for="row in view.rows"
         :key="row.loudness"
-        class="grid grid-cols-[10.5rem_minmax(0,1fr)_6rem_10rem] items-center gap-2.5 text-[13px]"
+        class="grid grid-cols-[26px_10.5rem_minmax(0,1fr)_6rem_10rem] items-center gap-2.5 text-[13px]"
         :data-testid="`row-${row.loudness}`"
       >
+        <IconButton
+          :label="row.play"
+          size="sm"
+          :on="row.isPlaying"
+          data-testid="row-play"
+          @click="toggle(row.loudness, row.recording)"
+        >
+          <path :d="row.isPlaying ? STOP_PATH : PLAY_PATH" />
+        </IconButton>
         <span class="grid leading-tight">
           <b class="font-semibold">{{ loudnessName(row.loudness) }}</b>
           <small class="text-[11px] text-zinc-500">{{ row.goal }}</small>
@@ -165,10 +185,10 @@ const view = computed(() => {
         </span>
       </div>
       <div
-        class="grid grid-cols-[10.5rem_minmax(0,1fr)_6rem_10rem] gap-2.5 text-[10px] text-zinc-500"
+        class="grid grid-cols-[26px_10.5rem_minmax(0,1fr)_6rem_10rem] gap-2.5 text-[10px] text-zinc-500"
         aria-hidden="true"
       >
-        <span class="relative col-start-2 h-3.5">
+        <span class="relative col-start-3 h-3.5">
           <span
             v-for="tick in TICKS"
             :key="tick"
