@@ -16,10 +16,12 @@ const placeOf = (deviceId: string) =>
   storedPreference<GainPlace | 'unknown'>(`gainPlace.${deviceId}`, isStoredPlace, 'unknown');
 
 // The setting of the tab "Adjust level". The place of the control only decides the wording of the
-// instruction; "in the operating system" is preset.
+// instruction; "in the operating system" is preset. The position of the control is what the user
+// notes about it, for the profile; it lasts as long as the page.
 export const useAdjustStore = defineStore('adjust', () => {
   const microphone = useMicrophoneStore();
   const gainPlace = ref<GainPlace>('os');
+  const controlPosition = ref('');
 
   // A microphone that is measured brings its own choice; one measured for the first time keeps the
   // choice on the screen.
@@ -46,5 +48,14 @@ export const useAdjustStore = defineStore('adjust', () => {
     }
   }
 
-  return { gainPlace: readonly(gainPlace), chooseGainPlace };
+  function noteControlPosition(text: string): void {
+    controlPosition.value = text;
+  }
+
+  return {
+    gainPlace: readonly(gainPlace),
+    chooseGainPlace,
+    controlPosition: readonly(controlPosition),
+    noteControlPosition,
+  };
 });

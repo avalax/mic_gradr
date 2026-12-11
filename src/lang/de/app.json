@@ -1,9 +1,13 @@
 {
   "tabs": {
     "adjust": "Aussteuern",
-    "pegel": "Pegel"
+    "pegel": "Pegel",
+    "profil": "Profil"
   },
   "tablist": "Bereiche",
+  "hints": {
+    "profil": "Profil, Projekt"
+  },
   "footer": "{id} · Version {version} · Zeigt, ob ein Mikrofon richtig ausgesteuert ist.",
   "status": {
     "noMeasurement": "Keine Messung",

@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, ref, useTemplateRef } from 'vue';
+import { computed, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useMicrophoneStore } from './microphone/microphone-store';
+import { useProfileStore } from './profile/profile-store';
 import AdjustTab from './ui/AdjustTab.vue';
 import LevelTab from './ui/LevelTab.vue';
 import MeasureToggle from './ui/MeasureToggle.vue';
+import ProfileTab from './ui/ProfileTab.vue';
+import ProjectStatus from './ui/ProjectStatus.vue';
 import SettingsMenu from './ui/SettingsMenu.vue';
 import StatusGauge from './ui/StatusGauge.vue';
 import { APP_ID, APP_NAME } from './ui/app-info';
@@ -16,20 +19,28 @@ import { rovingTarget } from './ui/roving';
 import { adjustStatus, levelStatus } from './ui/tab-status';
 import type { TabStatus } from './ui/tab-status';
 
-type TabKey = 'adjust' | 'pegel';
+type TabKey = 'adjust' | 'pegel' | 'profil';
 
 const { t } = useI18n();
 
 const { verdict, readings, adjustment, adjusted } = storeToRefs(useMicrophoneStore());
 
-// Each tab briefly states its result under its name, with the mini scale. The texts are only
-// translated when displayed so that a language change reaches them. Each tab is at least as wide as
-// its longest text, so that the tabs do not move when a text changes.
+// The profile comes into being with the completion of the adjustment, on whichever tab, and the one
+// kept in the browser is there from the start.
+const profile = useProfileStore();
+onMounted(() => {
+  void profile.load();
+});
+
+// Each tab briefly states its result under its name, with the mini scale; the tab "Profile" only
+// names what it holds. The texts are only translated when displayed so that a language change
+// reaches them. Each tab is at least as wide as its longest text, so that the tabs do not move when
+// a text changes.
 const TABS: readonly {
   key: TabKey;
   width: string;
   label: () => string;
-  summary: () => TabStatus;
+  summary: () => TabStatus | string;
 }[] = [
   {
     key: 'adjust',
@@ -42,6 +53,12 @@ const TABS: readonly {
     width: 'min-w-52',
     label: () => t('app.tabs.pegel'),
     summary: () => levelStatus(verdict.value, readings.value.speechPeak),
+  },
+  {
+    key: 'profil',
+    width: 'min-w-28',
+    label: () => t('app.tabs.profil'),
+    summary: () => t('app.hints.profil'),
   },
 ];
 
@@ -70,8 +87,10 @@ function onTabKey(event: KeyboardEvent, index: number): void {
 
 const entries = computed(() =>
   TABS.map(({ key, width, label, summary }) => {
-    const status = summary();
-    return { key, width, label: label(), status, text: status.text };
+    const shown = summary();
+    return typeof shown === 'string'
+      ? { key, width, label: label(), status: null, text: shown }
+      : { key, width, label: label(), status: shown, text: shown.text };
   }),
 );
 </script>
@@ -110,7 +129,11 @@ const entries = computed(() =>
             @click="tab = entry.key"
             @keydown="onTabKey($event, index)"
           >
-            <StatusGauge :level="entry.status.level" :fill="entry.status.fill" />
+            <StatusGauge
+              v-if="entry.status !== null"
+              :level="entry.status.level"
+              :fill="entry.status.fill"
+            />
             <span>
               <span class="block">{{ entry.label }}</span>
               <small :id="`tab-hint-${entry.key}`" class="block text-[10px] text-zinc-500">{{
@@ -128,8 +151,9 @@ const entries = computed(() =>
 
       <div class="rounded-b-lg rounded-tr-lg border border-zinc-800 bg-surface p-3">
         <div :id="`panel-${tab}`" role="tabpanel" :aria-labelledby="`tab-${tab}`">
-          <AdjustTab v-if="tab === 'adjust'" />
-          <LevelTab v-else @goto="openTab" />
+          <AdjustTab v-if="tab === 'adjust'" @goto="openTab" />
+          <LevelTab v-else-if="tab === 'pegel'" @goto="openTab" />
+          <ProfileTab v-else @goto="openTab" />
         </div>
       </div>
     </div>
@@ -137,5 +161,7 @@ const entries = computed(() =>
     <footer class="text-xs text-zinc-500">
       {{ t('app.footer', { id: APP_ID, version: APP_VERSION }) }}
     </footer>
+
+    <ProjectStatus />
   </main>
 </template>

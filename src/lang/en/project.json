@@ -1,0 +1,17 @@
+{
+  "heading": "Save project",
+  "facts": {
+    "profile": "Profile",
+    "adjustedAt": "Adjusted"
+  },
+  "none": "none",
+  "save": "Save project",
+  "load": "Load project",
+  "close": "Close message",
+  "errors": {
+    "saveFailed": "The project could not be saved.",
+    "openFailed": "The project file could not be opened.",
+    "profileMissing": "The profile is missing.",
+    "profileField": "The profile lacks the entry “{field}”, or it is not valid."
+  }
+}

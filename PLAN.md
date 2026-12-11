@@ -47,27 +47,32 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   direction and the change in dB (`guidance.ts`); on Windows it links to the sound settings
   (`ms-settings:sound`), the only system that offers a web page such an address. Where it can name
   no change of the control (no speech, a processed signal, too much noise), the advice of the tab
-  "Level" stands there. Beside the stage the side column "Steps" marks what is done. The text column
+  "Level" stands there. Beside the stage the side column "Steps" marks what is done and takes the
+  position of the control, which the user may note for the profile (free text, kept as long as the
+  page). The text column
   holds the text to read aloud (the opening of "The North Wind and the Sun", the usual text for
   speech samples) and the help on where the control of the operating system lies, with the system
   of the browser chosen first (`operating-system.ts`, after the user agent).
 - **Level** (`src/ui/LevelTab.vue`): the same stage with the advice under the meter, the mean and the
   history of the last 10 s, and the side column "Values" with every measured value and "Reset
   values".
+- **Profile** (`src/ui/ProfileTab.vue`), after the export of cam_gradr: on the left the one profile
+  as a table that cannot be changed, on the right the card "Save project" with what the file holds
+  and the buttons "Save project" and "Load project" (section 6). The tab names what it holds instead
+  of a result, without a scale.
 
 Both share the stage (`LevelStage.vue`: band, placeholder, error, the hint over the bottom edge
 while measuring). Before the measurement and after an error the placeholder only names what is
 missing; the measurement starts with the switch in the header alone, the one colored main action of
 the view. A second button "Start measurement" on the stage, green or outlined, was mocked and
 dropped by the user. They share the verdict line (`VerdictLine.vue`, with the signal-to-noise
-ratio instead of the peak when that is too low). The tab "Profile" with the project follows. The
-IndexedDB of the starter (`src/storage/`) stays for it; nothing uses it yet.
+ratio instead of the peak when that is too low).
 
 **Adjusted:** the level counts as adjusted once the verdict stayed "in the target range" for 10 s of
 audio time without a break (`ADJUSTED_AFTER_SECONDS`, counted per block in the microphone store).
-The tab then reads "Level adjusted"; leaving the target range starts the count afresh. The tab
-"Adjust level" otherwise names the change at the control under its name ("Lower the control by about
-6 dB").
+The tab then reads "Level adjusted", and the profile comes into being (section 6); leaving the
+target range starts the count afresh, and the next completion replaces the profile. The tab "Adjust
+level" otherwise names the change at the control under its name ("Lower the control by about 6 dB").
 
 ## 4. Level measurement
 
@@ -135,3 +140,29 @@ imports from the components.
   autoplay allowed). With PulseAudio and its null sink the context runs, so the Firefox job installs
   and starts it (25 to 80 s, after updating the package lists of the image, which had gone
   stale). Chrome runs its context without a sound server.
+
+## 6. Profile and project
+
+`src/profile/` and `src/project/`, after the project of cam_gradr, smaller: there is exactly one
+profile, without a name, a list or a way to delete it.
+
+- **Profile** (`profile-store.ts`): made in the block that completes the adjustment (a watch with
+  `flush: 'sync'`, so that the values are those of that block): the name of the microphone, the
+  place of the control, the speech peak, the mean, the signal-to-noise ratio, the noted position of
+  the control and the time. Pauses of digital silence give an infinite signal-to-noise ratio, which
+  no JSON file can hold; the profile keeps it as not measured. It is kept in the IndexedDB of the
+  starter (`src/storage/`, store `profile`), until the next completion or a loaded project replaces
+  it. Version 2 of the database drops the store `notes` of the sample app of the starter, which
+  version 1 had made in browsers that opened the app back then. A refused storage is named in the
+  profile card; the profile then lasts as long as the page.
+- **Project file** (`project.ts`): JSON in the format `mic_gradr-project/1` with the profile and
+  when it was saved, under the name `mic_gradr-project.json` (as `cam_gradr-project.json`; the
+  mockup had a German file name). Reading checks every entry of the profile and names the first
+  wrong one; the reasons are kept as keys and translated when shown.
+- **Saving and loading** (`project-store.ts`, `project-file.ts`, `ProjectBar.vue`): where the
+  browser has the system dialogs (Chrome, Edge) the file is chosen there, and saving returns to the
+  folder of the last file; otherwise (Firefox) the file is downloaded and loaded through the file
+  input. Saving needs a profile. There is no message after saving; a failure floats at the bottom of
+  the page (`ProjectStatus.vue`) with the reason in the words of the app (`file-problem.ts`), and
+  what the browser threw goes to the console. The sound recording of the mockups follows with the
+  settings.

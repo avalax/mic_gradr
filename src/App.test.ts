@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import App from './App.vue';
 import { setLevelTap, setMicrophoneApi } from './microphone/microphone-store';
 import { fakeMicrophone, fakeTap } from './test-support/fake-microphone';
+import { emptyProfileStorage } from './test-support/profiles';
 import { APP_ID, APP_NAME } from './ui/app-info';
 import { APP_VERSION } from './ui/app-version';
 
@@ -26,6 +27,7 @@ describe('App', () => {
     tap = fakeTap();
     setMicrophoneApi(fakeMicrophone().api);
     setLevelTap(tap.open);
+    emptyProfileStorage();
   });
 
   afterEach(() => {
@@ -82,14 +84,30 @@ describe('App', () => {
 
   it('moves between the tabs with the arrow keys and opens them', async () => {
     const wrapper = mountApp();
-    const [adjust, level] = tabs(wrapper);
+    const [adjust, level, profile] = tabs(wrapper);
     await adjust?.trigger('keydown', { key: 'ArrowRight' });
     expect(level?.attributes('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(level?.element);
     // Other keys stay with the browser.
     await level?.trigger('keydown', { key: 'ArrowDown' });
     expect(level?.attributes('aria-selected')).toBe('true');
-    await level?.trigger('keydown', { key: 'Home' });
+    await level?.trigger('keydown', { key: 'End' });
+    expect(profile?.attributes('aria-selected')).toBe('true');
+    await profile?.trigger('keydown', { key: 'Home' });
+    expect(adjust?.attributes('aria-selected')).toBe('true');
+    wrapper.unmount();
+  });
+
+  it('names what the tab "Profile" holds, without a scale, and leads between it and the adjustment', async () => {
+    const wrapper = mountApp();
+    const [adjust, , profile] = tabs(wrapper);
+    expect(profile?.text()).toBe('ProfilProfil, Projekt');
+    expect(profile?.find('[data-testid="status-gauge"]').exists()).toBe(false);
+    await wrapper.get('[data-testid="goto-profile-note"]').trigger('click');
+    expect(profile?.attributes('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(profile?.element);
+    expect(wrapper.find('[data-testid="profile-card"]').exists()).toBe(true);
+    await wrapper.get('[data-testid="goto-adjust"]').trigger('click');
     expect(adjust?.attributes('aria-selected')).toBe('true');
     wrapper.unmount();
   });

@@ -18,7 +18,9 @@ import VerdictLine from './VerdictLine.vue';
 
 // The tab "Adjust level": where the level is set, the running measurement with the instruction for
 // the control, and the steps beside it. The text column holds the text to read aloud and where the
-// control of the operating system lies.
+// control of the operating system lies. The completion leads to the profile.
+defineEmits<{ goto: ['profil'] }>();
+
 const { t } = useI18n();
 const { readings } = storeToRefs(useMicrophoneStore());
 const adjust = useAdjustStore();
@@ -84,9 +86,9 @@ const places = computed(() =>
             :target="SPEECH_TARGET"
             :verdict="verdict"
           />
-          <AdjustInstruction :verdict="verdict" />
+          <AdjustInstruction :verdict="verdict" @goto="$emit('goto', 'profil')" />
         </LevelStage>
-        <AdjustSteps />
+        <AdjustSteps @goto="$emit('goto', 'profil')" />
       </div>
     </div>
   </section>

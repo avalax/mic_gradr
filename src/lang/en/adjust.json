@@ -1,7 +1,7 @@
 {
   "intro": {
     "choose": "Choose where the input volume is set, and read the text aloud. The display names in which direction to change the control, and follows the change at once.",
-    "finish": "Change the control until the verdict reads “Level in the target range”. The level is then adjusted."
+    "finish": "Change the control until the verdict reads “Level in the target range”. The level is then adjusted, and the profile comes into being."
   },
   "sample": {
     "title": "Text to read aloud",
@@ -30,7 +30,10 @@
     "noSpeech": "no speech yet",
     "peak": "Peak {value} dBFS",
     "change": "Change the control",
-    "untilTarget": "until the level lies in the target range"
+    "untilTarget": "until the level lies in the target range",
+    "position": "Position of the control (optional)",
+    "positionNote": "With the completion the {profile} comes into being; it takes over this entry.",
+    "profileLink": "profile"
   },
   "instruction": {
     "openSettings": "Open the sound settings",
@@ -77,7 +80,8 @@
     "adjusted": {
       "title": "Level adjusted",
       "text": "No change needed. Headroom to 0 dBFS: {value} dB."
-    }
+    },
+    "toProfile": "To the profile"
   },
   "help": {
     "title": "Where the control of the operating system is",

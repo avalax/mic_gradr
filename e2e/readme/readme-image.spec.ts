@@ -8,6 +8,7 @@ test('README picture', async ({ app }) => {
   test.slow();
   await installMicrophoneStub(app.page, { peak: -8, label: 'USB Microphone' });
   await app.open();
+  await app.page.getByTestId('control-position').fill('47');
   await app.measureToggle.click();
   await expect(app.verdict).toHaveText('Level in the target range');
   // The goal of the tab: the level is adjusted after 10 s in the target range.
