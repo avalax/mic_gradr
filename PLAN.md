@@ -130,4 +130,5 @@ imports from the components.
   with a sound server: on the CI runner, which has none, `resume()` stayed pending and the clock stood
   still, with every pref tried (`media.cubeb.force_null_context`, `media.cubeb.force_mock_context`,
   autoplay allowed). With PulseAudio and its null sink the context runs, so the Firefox job installs
-  and starts it (about 25 s). Chrome runs its context without a sound server.
+  and starts it (25 to 80 s, after updating the package lists of the image, which had gone
+  stale). Chrome runs its context without a sound server.
