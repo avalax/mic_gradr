@@ -1,6 +1,6 @@
 {
   "name": "mic-gradr",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Shows whether a microphone is set to the right level",
