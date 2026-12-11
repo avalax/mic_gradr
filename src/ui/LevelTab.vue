@@ -2,7 +2,6 @@
 import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
 
-import { SPEECH_TARGET } from '../level/verdict';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
 import { LINK_BUTTON } from './control-styles';
@@ -12,6 +11,7 @@ import LevelStage from './LevelStage.vue';
 import LevelValues from './LevelValues.vue';
 import MeanMeter from './MeanMeter.vue';
 import StageAdvice from './StageAdvice.vue';
+import { targetValues } from './target-texts';
 import VerdictLine from './VerdictLine.vue';
 
 // The tab "Level": the running measurement with all its values. What to change at the control is
@@ -19,13 +19,13 @@ import VerdictLine from './VerdictLine.vue';
 defineEmits<{ goto: ['adjust'] }>();
 
 const { t } = useI18n();
-const { readings, history } = storeToRefs(useMicrophoneStore());
+const { readings, history, target } = storeToRefs(useMicrophoneStore());
 </script>
 
 <template>
   <section class="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] lg:items-start lg:gap-6">
     <aside class="space-y-3 pb-4 lg:col-start-2 lg:row-start-1 lg:pb-0">
-      <p class="text-sm text-zinc-700">{{ t('pegel.intro.purpose') }}</p>
+      <p class="text-sm text-zinc-700">{{ t('pegel.intro.purpose', targetValues(target)) }}</p>
       <i18n-t keypath="pegel.intro.toAdjust" tag="p" class="text-sm text-zinc-700" scope="global">
         <template #tab>
           <button
@@ -53,12 +53,12 @@ const { readings, history } = storeToRefs(useMicrophoneStore());
         <LevelMeter
           :current="readings.current"
           :peak="readings.speechPeak"
-          :target="SPEECH_TARGET"
+          :target="target"
           :verdict="verdict"
         />
         <StageAdvice :verdict="verdict" />
-        <MeanMeter :mean="readings.mean" :range="SPEECH_TARGET.mean" />
-        <LevelHistory :history="history" :range="SPEECH_TARGET.peak" />
+        <MeanMeter :mean="readings.mean" :range="target.mean" />
+        <LevelHistory :history="history" :range="target.peak" />
       </LevelStage>
       <LevelValues />
     </div>

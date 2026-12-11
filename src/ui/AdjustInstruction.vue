@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n';
 
 import { useAdjustStore } from '../adjust/adjust-store';
 import type { Verdict } from '../level/verdict';
-import { SPEECH_TARGET } from '../level/verdict';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
 import { LINK_BUTTON } from './control-styles';
@@ -20,7 +19,7 @@ const props = defineProps<{ verdict: Verdict }>();
 defineEmits<{ goto: ['profil'] }>();
 
 const { t } = useI18n();
-const { readings, adjustment, adjusted } = storeToRefs(useMicrophoneStore());
+const { readings, adjustment, adjusted, target } = storeToRefs(useMicrophoneStore());
 const { gainPlace } = storeToRefs(useAdjustStore());
 const system = detectSystem(navigator.userAgent);
 
@@ -30,7 +29,7 @@ const instruction = computed(() =>
       verdict: props.verdict,
       readings: readings.value,
       change: adjustment.value,
-      target: SPEECH_TARGET,
+      target: target.value,
     },
     adjusted.value,
     gainPlace.value,

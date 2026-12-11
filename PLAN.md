@@ -95,11 +95,14 @@ Pure logic in `src/level/`, without Vue and without the browser; a lint zone kee
 - **Verdict** (`verdict.ts`), the most urgent first: no signal (nothing above −80 dBFS), measurement
   not reliable (the browser processes the signal), no speech, clipping, too high, too low, noise too
   high (signal-to-noise ratio below 30 dB), in the target range. Only the speech peak is judged
-  against the target range (speech: −12 to −6 dBFS); the mean range (−24 to −16 dBFS) is shown, not
-  judged. The noise only counts once the level is right.
+  against the target range (preset for speech: −12 to −6 dBFS); the mean range (−24 to −16 dBFS) is
+  shown, not judged. The noise only counts once the level is right. The settings accept a range in
+  whole dB on the scale of the meters (−60 to 0 dBFS) whose start lies below its end
+  (`isValidTarget`).
 - **Adjustment:** peaks outside the target move to its middle, in whole dB, as a guide value
   because no control is marked in dB. A clipped signal drops at least by the reserve above the
-  target (6 dB), since the clipped peak hides how high it really was.
+  target (6 dB with the preset), at least 1 dB where the target reaches 0 dBFS, since the clipped
+  peak hides how high it really was.
 
 The values above are assumptions. They were checked on the reading text of the app, spoken by the
 Windows speech synthesizer (voice Hedda, 48 kHz, 21 s) with added uniform noise: at gains of −18,
@@ -136,12 +139,18 @@ imports from the components.
   the processing of conferencing programs (kept in `localStorage`): the app then asks for gain
   control, noise and echo suppression, and judges the level it gets, since that is what the user
   wants to see. Without that choice a processing the browser applies anyway makes the verdict
-  "measurement not reliable", whose advice points to this section.
+  "measurement not reliable", whose advice points to this section. The section "Target range"
+  (`TargetSettings.vue`) has a field for each end of the peak and the mean range. A field takes its
+  value when it is left or stepped; a value the range cannot take (off the scale, a fraction, the
+  start not below the end) gives way to the one that applies. The range is kept in `localStorage` as
+  JSON (`preference.ts`); a stored text the settings would not accept gives the preset.
 - **Store** (`microphone-store.ts`): idle, starting, live or error. Each start begins a new meter. A
   start that a stop or a newer start overtook closes what it opened and reports nothing. When the
   browser ends the track (the device was unplugged), the measurement ends with "disconnected". After
   "no microphone found", connecting a device starts the measurement by itself, as the stage promises.
-  If the browser processes the signal anyway, the verdict is "measurement not reliable".
+  If the browser processes the signal anyway, the verdict is "measurement not reliable". The store
+  holds the target range: verdict, adjustment, meters, history and the texts that name the range
+  follow a change at once. The profile table judges its peak against the range that applies.
 - **Acceptance tests** replace `getUserMedia` with a tone in syllables of 300 ms
   (`e2e/support/microphone-stub.ts`), the same in Chrome and Firefox; the fake microphones of the
   browsers differ (a file in Chrome, a steady tone in Firefox). Firefox starts an `AudioContext` only
@@ -174,5 +183,5 @@ profile, without a name, a list or a way to delete it.
   folder of the last file; otherwise (Firefox) the file is downloaded and loaded through the file
   input. Saving needs a profile. There is no message after saving; a failure floats at the bottom of
   the page (`ProjectStatus.vue`) with the reason in the words of the app (`file-problem.ts`), and
-  what the browser threw goes to the console. The sound recording of the mockups follows with the
-  settings.
+  what the browser threw goes to the console. The sound recording of the mockups follows with its
+  section of the settings.

@@ -2,7 +2,7 @@
 // logic without Vue and without the browser.
 
 // The scale of every meter runs from this level to 0 dBFS.
-const SCALE_FLOOR_DB = -60;
+export const SCALE_FLOOR_DB = -60;
 
 // The level of an amplitude between 0 and 1: 0 dBFS at full scale, minus infinity for silence.
 export function toDecibels(amplitude: number): number {

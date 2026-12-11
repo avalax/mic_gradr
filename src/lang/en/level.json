@@ -17,6 +17,13 @@
     "valueText": "{value} dBFS, {verdict}",
     "scaleEnd": "0 dBFS"
   },
+  "target": {
+    "summary": "Peaks {from} to {to} dBFS",
+    "peakFrom": "Peaks from",
+    "meanFrom": "Mean from",
+    "to": "to (dBFS)",
+    "note": "The preset is the target range for speech. A change applies at once to the verdict, the display and the instruction."
+  },
   "short": {
     "noSignal": "no signal",
     "unreliable": "not reliable",

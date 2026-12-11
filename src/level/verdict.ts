@@ -1,4 +1,5 @@
 // The verdict on the readings and what to change: pure logic against a target range.
+import { SCALE_FLOOR_DB } from './decibel';
 import { SILENCE_DB } from './meter';
 import type { Readings } from './meter';
 
@@ -18,6 +19,18 @@ export const SPEECH_TARGET: TargetRange = {
   peak: { from: -12, to: -6 },
   mean: { from: -24, to: -16 },
 };
+
+const onScale = (level: number): boolean =>
+  Number.isSafeInteger(level) && level >= SCALE_FLOOR_DB && level <= 0;
+
+// A range the settings accept: whole dB on the scale of the meters, its start below its end.
+function isValidRange(range: Range): boolean {
+  return onScale(range.from) && onScale(range.to) && range.from < range.to;
+}
+
+export function isValidTarget(target: TargetRange): boolean {
+  return isValidRange(target.peak) && isValidRange(target.mean);
+}
 
 // Below this signal-to-noise ratio the noise is audible next to the speech.
 const MIN_SNR_DB = 30;
@@ -79,7 +92,8 @@ export interface Adjustment {
 const NO_CHANGE: Adjustment = { direction: 'none', decibels: 0, atLeast: false };
 
 // What to change at the control: peaks outside the target move to its middle; a clipped signal
-// drops at least by the reserve above the target. A processed signal gives no guide value.
+// drops at least by the reserve above the target, and at least by 1 dB where the target reaches
+// 0 dBFS. A processed signal gives no guide value.
 export function adjustment(
   readings: Readings,
   target: TargetRange,
@@ -87,7 +101,11 @@ export function adjustment(
 ): Adjustment {
   const verdict = judge(readings, target, signal);
   if (verdict === 'clipping') {
-    return { direction: 'lower', decibels: Math.round(-target.peak.to), atLeast: true };
+    return {
+      direction: 'lower',
+      decibels: Math.max(1, Math.round(-target.peak.to)),
+      atLeast: true,
+    };
   }
   if (readings.speechPeak === null || (verdict !== 'tooHigh' && verdict !== 'tooLow')) {
     return NO_CHANGE;

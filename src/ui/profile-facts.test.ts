@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { setLocale } from '../lang';
+import { SPEECH_TARGET } from '../level/verdict';
 import { sampleProfile } from '../test-support/profiles';
 
 import { profileFacts, projectFacts } from './profile-facts';
@@ -11,7 +12,7 @@ const values = (facts: { key: string; value: string }[]) =>
 
 describe('profileFacts', () => {
   it('names every entry of the profile', () => {
-    const facts = profileFacts(sampleProfile());
+    const facts = profileFacts(sampleProfile(), SPEECH_TARGET);
     expect(facts.map((fact) => fact.label)).toEqual([
       'Mikrofon',
       'Ort des Reglers',
@@ -36,6 +37,7 @@ describe('profileFacts', () => {
     const missing = values(
       profileFacts(
         sampleProfile({ device: '', mean: null, snr: null, controlPosition: '', peak: -3 }),
+        SPEECH_TARGET,
       ),
     );
     expect(missing).toMatchObject({
@@ -45,12 +47,21 @@ describe('profileFacts', () => {
       snr: '–',
       controlPosition: 'nicht angegeben',
     });
-    expect(values(profileFacts(sampleProfile({ peak: -20 }))).peak).toBe('−20,0 dBFS · zu niedrig');
+    expect(values(profileFacts(sampleProfile({ peak: -20 }), SPEECH_TARGET)).peak).toBe(
+      '−20,0 dBFS · zu niedrig',
+    );
+  });
+
+  it('judges the peak against the target range of the settings', () => {
+    const quieter = { peak: { from: -20, to: -14 }, mean: { from: -32, to: -24 } };
+    expect(values(profileFacts(sampleProfile(), quieter)).peak).toBe('−8,4 dBFS · zu hoch');
   });
 
   it('follows the language', () => {
     setLocale('en');
-    expect(values(profileFacts(sampleProfile({ gainPlace: 'device' })))).toMatchObject({
+    expect(
+      values(profileFacts(sampleProfile({ gainPlace: 'device' }), SPEECH_TARGET)),
+    ).toMatchObject({
       gainPlace: 'On the audio interface or microphone',
       adjustedAt: expect.stringMatching(/^Dec 8, 2026, \d+:36 [AP]M$/) as string,
     });

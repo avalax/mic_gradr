@@ -34,6 +34,8 @@ Everything runs in your browser. The sound never leaves your computer.
    writes it to a file; **Load project** brings it back, on this or another computer.
 
 The target range for speech: peaks between −12 and −6 dBFS, the mean between −24 and −16 dBFS.
+Settings → Target range changes it in whole dBFS; a change applies at once to the verdict, the
+display and the instruction, and the browser keeps it.
 
 ## Questions
 

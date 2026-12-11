@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Readings } from './meter';
-import { adjustment, distanceTo, judge, SPEECH_TARGET } from './verdict';
+import { adjustment, distanceTo, isValidTarget, judge, SPEECH_TARGET } from './verdict';
 import type { TargetRange } from './verdict';
 
 // Readings of speech in the target range; each test changes what it is about.
@@ -85,6 +85,8 @@ describe('adjustment', () => {
       decibels: 6,
       atLeast: true,
     });
+    const toFullScale = { ...SPEECH_TARGET, peak: { from: -6, to: 0 } };
+    expect(adjustment(readings({ clips: 1, speechPeak: 0 }), toFullScale).decibels).toBe(1);
   });
 
   it('changes nothing in the target range, with too much noise or without speech', () => {
@@ -95,5 +97,30 @@ describe('adjustment', () => {
     expect(adjustment(readings({ windowPeak: -55, speechPeak: null }), SPEECH_TARGET)).toEqual(
       none,
     );
+  });
+});
+
+describe('isValidTarget', () => {
+  const peaks = (from: number, to: number): TargetRange => ({
+    ...SPEECH_TARGET,
+    peak: { from, to },
+  });
+  const means = (from: number, to: number): TargetRange => ({
+    ...SPEECH_TARGET,
+    mean: { from, to },
+  });
+
+  it('accepts whole dB on the scale of the meters, each range rising', () => {
+    expect(isValidTarget(SPEECH_TARGET)).toBe(true);
+    expect(isValidTarget(peaks(-60, 0))).toBe(true);
+  });
+
+  it('refuses levels off the scale, fractions, missing numbers and empty ranges', () => {
+    expect(isValidTarget(peaks(-61, -6))).toBe(false);
+    expect(isValidTarget(peaks(-12, 1))).toBe(false);
+    expect(isValidTarget(peaks(-12.5, -6))).toBe(false);
+    expect(isValidTarget(peaks(NaN, -6))).toBe(false);
+    expect(isValidTarget(peaks(-6, -6))).toBe(false);
+    expect(isValidTarget(means(-16, -24))).toBe(false);
   });
 });

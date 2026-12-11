@@ -3,6 +3,7 @@ import { flushPromises } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { SPEECH_TARGET } from '../level/verdict';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 
 import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from './microphone-store';
@@ -70,6 +71,40 @@ describe('useMicrophoneStore', () => {
     await again.setProcessing(false);
     setActivePinia(createPinia());
     expect(useMicrophoneStore().processing).toBe(false);
+  });
+
+  it('judges against the target range of the settings and keeps it in the browser', async () => {
+    const { store, tap } = setup();
+    expect(store.target).toEqual(SPEECH_TARGET);
+    await store.start();
+    tap.speak(3, -8, -20);
+    expect(store.verdict).toBe('inTarget');
+    const quieter = { peak: { from: -20, to: -14 }, mean: { from: -32, to: -24 } };
+    expect(store.setTarget(quieter)).toBe(true);
+    expect(store.verdict).toBe('tooHigh');
+    expect(store.adjustment).toEqual({ direction: 'lower', decibels: 9, atLeast: false });
+    // A range the settings would not accept leaves the one before.
+    expect(store.setTarget({ ...quieter, peak: { from: -14, to: -20 } })).toBe(false);
+    expect(store.target).toEqual(quieter);
+    setActivePinia(createPinia());
+    expect(useMicrophoneStore().target).toEqual(quieter);
+  });
+
+  it('takes the target range for speech when the browser keeps none it would accept', () => {
+    const stored = (text: string) => {
+      localStorage.setItem('avalax.mic_gradr.target', text);
+      setActivePinia(createPinia());
+      return useMicrophoneStore().target;
+    };
+    expect(stored('{"peak":{"from":-12,"to":-6}')).toEqual(SPEECH_TARGET);
+    expect(stored('[]')).toEqual(SPEECH_TARGET);
+    expect(stored('{"peak":{"from":-12,"to":-6},"mean":{"from":-24}}')).toEqual(SPEECH_TARGET);
+    expect(stored('{"peak":{"from":-6,"to":-12},"mean":{"from":-24,"to":-16}}')).toEqual(
+      SPEECH_TARGET,
+    );
+    expect(
+      stored('{"peak":{"from":-18,"to":-10,"x":1},"mean":{"from":-30,"to":-20},"y":2}'),
+    ).toEqual({ peak: { from: -18, to: -10 }, mean: { from: -30, to: -20 } });
   });
 
   it('opens the chosen microphone, at once while it measures and else at the start', async () => {

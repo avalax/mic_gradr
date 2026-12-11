@@ -17,6 +17,13 @@
     "valueText": "{value} dBFS, {verdict}",
     "scaleEnd": "0 dBFS"
   },
+  "target": {
+    "summary": "Spitzen {from} bis {to} dBFS",
+    "peakFrom": "Spitzen von",
+    "meanFrom": "Mittelwert von",
+    "to": "bis (dBFS)",
+    "note": "Vorbelegt ist der Zielbereich für Sprache. Eine Änderung gilt sofort für Urteil, Anzeige und Anweisung."
+  },
   "short": {
     "noSignal": "kein Signal",
     "unreliable": "nicht verlässlich",
