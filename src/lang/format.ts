@@ -12,3 +12,12 @@ export function formatDecimal(value: number, digits = 1): string {
     .format(value)
     .replace('-', '−');
 }
+
+// A point in time (ISO 8601) as date and time in the current language ("08.12.2026, 14:36" or
+// "Dec 8, 2026, 2:36 PM").
+export function formatDateTime(iso: string): string {
+  return new Intl.DateTimeFormat(i18n.global.locale.value, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(iso));
+}

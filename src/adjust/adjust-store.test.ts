@@ -19,8 +19,15 @@ describe('useAdjustStore', () => {
     setLevelTap(fakeTap().open);
   });
 
-  it('presets the control of the operating system', () => {
+  it('presets the control of the operating system, and no position of the control', () => {
     expect(useAdjustStore().gainPlace).toBe('os');
+    expect(useAdjustStore().controlPosition).toBe('');
+  });
+
+  it('keeps what the user notes about the position of the control', () => {
+    const adjust = useAdjustStore();
+    adjust.noteControlPosition('47');
+    expect(adjust.controlPosition).toBe('47');
   });
 
   it('keeps the choice with the measured microphone', async () => {

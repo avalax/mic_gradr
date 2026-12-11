@@ -1,9 +1,13 @@
 {
   "tabs": {
     "adjust": "Adjust level",
-    "pegel": "Level"
+    "pegel": "Level",
+    "profil": "Profile"
   },
   "tablist": "Sections",
+  "hints": {
+    "profil": "Profile, project"
+  },
   "footer": "{id} · version {version} · Shows whether a microphone is set to the right level.",
   "status": {
     "noMeasurement": "No measurement",

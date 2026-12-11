@@ -2,18 +2,24 @@ import { createI18n } from 'vue-i18n';
 
 import deAdjust from './de/adjust.json' with { type: 'json' };
 import deApp from './de/app.json' with { type: 'json' };
+import deFile from './de/file.json' with { type: 'json' };
 import deLanguage from './de/language.json' with { type: 'json' };
 import deLevel from './de/level.json' with { type: 'json' };
 import deMicrophone from './de/microphone.json' with { type: 'json' };
 import dePegel from './de/pegel.json' with { type: 'json' };
+import deProfile from './de/profile.json' with { type: 'json' };
+import deProject from './de/project.json' with { type: 'json' };
 import deSettings from './de/settings.json' with { type: 'json' };
 import deTheme from './de/theme.json' with { type: 'json' };
 import enAdjust from './en/adjust.json' with { type: 'json' };
 import enApp from './en/app.json' with { type: 'json' };
+import enFile from './en/file.json' with { type: 'json' };
 import enLanguage from './en/language.json' with { type: 'json' };
 import enLevel from './en/level.json' with { type: 'json' };
 import enMicrophone from './en/microphone.json' with { type: 'json' };
 import enPegel from './en/pegel.json' with { type: 'json' };
+import enProfile from './en/profile.json' with { type: 'json' };
+import enProject from './en/project.json' with { type: 'json' };
 import enSettings from './en/settings.json' with { type: 'json' };
 import enTheme from './en/theme.json' with { type: 'json' };
 import { DEFAULT_LOCALE, detectLocale } from './locales';
@@ -29,6 +35,9 @@ const en = {
   level: enLevel,
   adjust: enAdjust,
   pegel: enPegel,
+  profile: enProfile,
+  project: enProject,
+  file: enFile,
 };
 
 // `en` is the reference: its keys type every `t('…')` call. `messages.test.ts` checks that the
@@ -55,6 +64,9 @@ const de = translation({
   level: deLevel,
   adjust: deAdjust,
   pegel: dePegel,
+  profile: deProfile,
+  project: deProject,
+  file: deFile,
 });
 
 export const messages = { en, de };

@@ -1,7 +1,7 @@
 {
   "intro": {
     "choose": "Wähle, wo die Eingangslautstärke eingestellt wird, und lies den Text vor. Die Anzeige nennt, in welche Richtung der Regler zu ändern ist, und folgt der Änderung sofort.",
-    "finish": "Ändere den Regler, bis das Urteil „Pegel im Zielbereich“ lautet. Damit ist die Aussteuerung abgeschlossen."
+    "finish": "Ändere den Regler, bis das Urteil „Pegel im Zielbereich“ lautet. Damit ist die Aussteuerung abgeschlossen und das Profil entsteht."
   },
   "sample": {
     "title": "Text zum Einspielen",
@@ -30,7 +30,10 @@
     "noSpeech": "noch keine Sprache",
     "peak": "Spitze {value} dBFS",
     "change": "Regler ändern",
-    "untilTarget": "bis der Pegel im Zielbereich liegt"
+    "untilTarget": "bis der Pegel im Zielbereich liegt",
+    "position": "Stellung des Reglers (freiwillig)",
+    "positionNote": "Mit dem Abschluss entsteht das {profile}; es übernimmt diese Angabe.",
+    "profileLink": "Profil"
   },
   "instruction": {
     "openSettings": "Soundeinstellungen öffnen",
@@ -77,7 +80,8 @@
     "adjusted": {
       "title": "Aussteuerung abgeschlossen",
       "text": "Keine Änderung erforderlich. Reserve bis 0 dBFS: {value} dB."
-    }
+    },
+    "toProfile": "Zum Profil"
   },
   "help": {
     "title": "Wo der Regler des Betriebssystems liegt",

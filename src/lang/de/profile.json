@@ -1,0 +1,24 @@
+{
+  "heading": "Profil",
+  "description": "Das Profil hält fest, mit welcher Einstellung das Mikrofon im Zielbereich lag. Es gibt genau ein Profil; es entsteht mit dem Abschluss der Aussteuerung.",
+  "empty": "Ein Profil entsteht mit dem Abschluss der Aussteuerung. Der Pegel liegt noch nicht im Zielbereich.",
+  "toAdjust": "Zum Reiter „Aussteuern“",
+  "facts": {
+    "device": "Mikrofon",
+    "gainPlace": "Ort des Reglers",
+    "peak": "Spitze",
+    "mean": "Mittelwert",
+    "snr": "Rauschabstand",
+    "controlPosition": "Stellung des Reglers",
+    "adjustedAt": "Ausgesteuert"
+  },
+  "values": {
+    "peak": "{value} dBFS · {verdict}",
+    "notGiven": "nicht angegeben",
+    "adjustedAt": "{time} Uhr"
+  },
+  "warnings": {
+    "loadFailed": "Das Profil konnte nicht aus dem Browserspeicher gelesen werden.",
+    "saveFailed": "Das Profil konnte nicht im Browserspeicher gespeichert werden; es gilt nur, solange die Seite geöffnet ist."
+  }
+}

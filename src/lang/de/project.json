@@ -1,0 +1,17 @@
+{
+  "heading": "Projekt speichern",
+  "facts": {
+    "profile": "Profil",
+    "adjustedAt": "Ausgesteuert"
+  },
+  "none": "keines",
+  "save": "Projekt speichern",
+  "load": "Projekt laden",
+  "close": "Meldung schließen",
+  "errors": {
+    "saveFailed": "Das Projekt ließ sich nicht speichern.",
+    "openFailed": "Die Projektdatei ließ sich nicht öffnen.",
+    "profileMissing": "Das Profil fehlt.",
+    "profileField": "Im Profil fehlt die Angabe „{field}“ oder sie ist ungültig."
+  }
+}

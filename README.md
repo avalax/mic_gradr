@@ -26,9 +26,12 @@ Everything runs in your browser. The sound never leaves your computer.
    direction and by about how much.
 4. **Change the control** until the verdict reads "Level in the target range". The display follows
    every change at once. When the peaks stay in the target range for 10 s, the tab reads "Level
-   adjusted".
+   adjusted". If you like, note the position of the control beforehand ("47", "knob at 2 o'clock").
 5. The tab **"Level"** shows all measured values: the held peak, the mean, the noise floor, the
    signal-to-noise ratio, the clippings and the headroom to 0 dBFS.
+6. The tab **"Profile"** keeps the setting with which the microphone lay in the target range: the
+   microphone, the place and position of the control and the measured values. **Save project**
+   writes it to a file; **Load project** brings it back, on this or another computer.
 
 The target range for speech: peaks between −12 and −6 dBFS, the mean between −24 and −16 dBFS.
 
@@ -50,7 +53,10 @@ settings → Language.
 **Which version do I have?** The line at the bottom of the page names it. A preview of a pull request
 adds its number.
 
-**Where does my sound go?** Nowhere. The app measures it in your browser and keeps nothing.
+**Where does my sound go?** Nowhere. The app measures it in your browser and keeps no sound.
+
+**Where is my profile kept?** In your browser, until the next adjustment or a loaded project
+replaces it. Only "Save project" puts it into a file.
 
 ## Known limits
 

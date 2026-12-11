@@ -19,7 +19,7 @@ describe('createIndexedDbStorage', () => {
 
   beforeEach(() => {
     factory = new IDBFactory();
-    storage = createIndexedDbStorage<Entry>(factory, 'test-db', 'notes');
+    storage = createIndexedDbStorage<Entry>(factory, 'test-db', 'profile');
   });
 
   it('is empty at the start', async () => {
@@ -53,13 +53,13 @@ describe('createIndexedDbStorage', () => {
 
   it('keeps data across several accesses with the same database', async () => {
     await storage.save(first);
-    const again = createIndexedDbStorage<Entry>(factory, 'test-db', 'notes');
+    const again = createIndexedDbStorage<Entry>(factory, 'test-db', 'profile');
     expect(await again.list()).toEqual([first]);
   });
 
   it('keeps different database names apart', async () => {
     await storage.save(first);
-    const other = createIndexedDbStorage<Entry>(factory, 'andere-db', 'notes');
+    const other = createIndexedDbStorage<Entry>(factory, 'andere-db', 'profile');
     expect(await other.list()).toEqual([]);
   });
 
@@ -69,7 +69,7 @@ describe('createIndexedDbStorage', () => {
         throw new Error('gesperrt');
       },
     } as unknown as IDBFactory;
-    await expect(createIndexedDbStorage<Entry>(broken, 'x', 'notes').list()).rejects.toThrow(
+    await expect(createIndexedDbStorage<Entry>(broken, 'x', 'profile').list()).rejects.toThrow(
       'gesperrt',
     );
   });
@@ -83,12 +83,12 @@ describe('createIndexedDbStorage', () => {
         return failingRequest;
       },
     } as unknown as IDBFactory;
-    await expect(createIndexedDbStorage<Entry>(failing, 'x', 'notes').list()).rejects.toThrow(
+    await expect(createIndexedDbStorage<Entry>(failing, 'x', 'profile').list()).rejects.toThrow(
       'IndexedDB error',
     );
   });
 
-  it('leaves the entries of an existing store untouched when it opens the database again', async () => {
+  it('drops the notes of the first version and creates the stores of today', async () => {
     const old = factory.open('test-db', 1);
     old.addEventListener('upgradeneeded', () => {
       old.result.createObjectStore('notes', { keyPath: 'name' }).put(first);
@@ -98,7 +98,13 @@ describe('createIndexedDbStorage', () => {
     });
     old.result.close();
 
-    expect(await storage.list()).toEqual([first]);
+    expect(await storage.list()).toEqual([]);
+    const current = factory.open('test-db');
+    await new Promise((resolve) => {
+      current.addEventListener('success', resolve);
+    });
+    expect([...current.result.objectStoreNames]).toEqual(['profile']);
+    current.result.close();
   });
 
   it('reports transaction errors', async () => {
@@ -123,8 +129,8 @@ describe('createIndexedDbStorage', () => {
         return request;
       },
     } as unknown as IDBFactory;
-    await expect(createIndexedDbStorage<Entry>(failing, 'x', 'notes').save(first)).rejects.toThrow(
-      'IndexedDB error',
-    );
+    await expect(
+      createIndexedDbStorage<Entry>(failing, 'x', 'profile').save(first),
+    ).rejects.toThrow('IndexedDB error');
   });
 });

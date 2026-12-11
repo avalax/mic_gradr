@@ -17,6 +17,7 @@ import StageAdvice from './StageAdvice.vue';
 // direction and by about how much. Where it has nothing to say about the control, the advice of the
 // tab "Level" stands there.
 const props = defineProps<{ verdict: Verdict }>();
+defineEmits<{ goto: ['profil'] }>();
 
 const { t } = useI18n();
 const { readings, adjustment, adjusted } = storeToRefs(useMicrophoneStore());
@@ -52,6 +53,15 @@ const instruction = computed(() =>
       <a v-if="instruction.settingsLink" :href="WINDOWS_SOUND_SETTINGS" :class="LINK_BUTTON">
         {{ t('adjust.instruction.openSettings') }}
       </a>
+      <button
+        v-if="adjusted"
+        type="button"
+        :class="LINK_BUTTON"
+        data-testid="goto-profile"
+        @click="$emit('goto', 'profil')"
+      >
+        {{ t('adjust.instruction.toProfile') }}
+      </button>
     </p>
   </div>
   <StageAdvice v-else :verdict="verdict" />

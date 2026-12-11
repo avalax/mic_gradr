@@ -9,10 +9,12 @@ export interface NamedStorage<T extends { name: string }> {
 // One store per kind; the first opening creates them.
 // To add a kind later: add it to the list, raise the version by one and create only the stores that
 // are missing (`if (!db.objectStoreNames.contains(store))`), so that the existing ones keep their
-// entries, with a test that opens a database of the earlier version. With a single version that
-// check would be a branch no test can reach, so it is not here yet.
-const STORES = ['notes'] as const;
-const VERSION = 1;
+// entries, with a test that opens a database of the earlier version. Up to now no version had a
+// store that the next one keeps, so that check would be a branch no test can reach.
+const STORES = ['profile'] as const;
+// Version 1 held the notes of the sample app of the starter; version 2 drops them.
+const VERSION = 2;
+const DROPPED = ['notes'];
 
 type StoreName = (typeof STORES)[number];
 
@@ -31,6 +33,11 @@ function open(factory: IDBFactory, name: string): Promise<IDBDatabase> {
   const request = factory.open(name, VERSION);
   request.addEventListener('upgradeneeded', () => {
     const db = request.result;
+    for (const store of DROPPED) {
+      if (db.objectStoreNames.contains(store)) {
+        db.deleteObjectStore(store);
+      }
+    }
     for (const store of STORES) {
       db.createObjectStore(store, { keyPath: 'name' });
     }

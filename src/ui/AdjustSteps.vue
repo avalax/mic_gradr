@@ -7,13 +7,18 @@ import { useAdjustStore } from '../adjust/adjust-store';
 import { formatDecimal } from '../lang/format';
 import { useMicrophoneStore } from '../microphone/microphone-store';
 
+import { FIELD, LINK_BUTTON } from './control-styles';
 import SideColumn from './SideColumn.vue';
 
 // The side column of the tab "Adjust level": the three steps, each with its state. A filled number
-// marks a step that is done; the first open step is the current one.
+// marks a step that is done; the first open step is the current one. Below them the position of the
+// control, which the user may note for the profile.
+defineEmits<{ goto: ['profil'] }>();
+
 const { t } = useI18n();
 const { readings, adjusted } = storeToRefs(useMicrophoneStore());
-const { gainPlace } = storeToRefs(useAdjustStore());
+const adjust = useAdjustStore();
+const { gainPlace, controlPosition } = storeToRefs(adjust);
 
 const steps = computed(() => {
   const peak = readings.value.speechPeak;
@@ -67,5 +72,27 @@ const current = computed(() => steps.value.find((step) => !step.done)?.key);
         <span class="col-start-2 text-zinc-600">{{ step.detail }}</span>
       </li>
     </ol>
+    <label class="mt-auto flex flex-col gap-1 text-zinc-600">
+      {{ t('adjust.steps.position') }}
+      <input
+        type="text"
+        :class="FIELD"
+        :value="controlPosition"
+        data-testid="control-position"
+        @input="adjust.noteControlPosition(($event.target as HTMLInputElement).value)"
+      />
+    </label>
+    <i18n-t keypath="adjust.steps.positionNote" tag="p" class="text-zinc-500" scope="global">
+      <template #profile>
+        <button
+          type="button"
+          :class="LINK_BUTTON"
+          data-testid="goto-profile-note"
+          @click="$emit('goto', 'profil')"
+        >
+          {{ t('adjust.steps.profileLink') }}
+        </button>
+      </template>
+    </i18n-t>
   </SideColumn>
 </template>

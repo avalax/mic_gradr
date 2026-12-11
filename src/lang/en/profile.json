@@ -1,0 +1,24 @@
+{
+  "heading": "Profile",
+  "description": "The profile records with which setting the microphone lay in the target range. There is exactly one profile; it comes into being with the completion of the adjustment.",
+  "empty": "A profile comes into being with the completion of the adjustment. The level does not lie in the target range yet.",
+  "toAdjust": "To the tab “Adjust level”",
+  "facts": {
+    "device": "Microphone",
+    "gainPlace": "Place of the control",
+    "peak": "Peak",
+    "mean": "Mean",
+    "snr": "Signal-to-noise ratio",
+    "controlPosition": "Position of the control",
+    "adjustedAt": "Adjusted"
+  },
+  "values": {
+    "peak": "{value} dBFS · {verdict}",
+    "notGiven": "not given",
+    "adjustedAt": "{time}"
+  },
+  "warnings": {
+    "loadFailed": "The profile could not be read from the browser storage.",
+    "saveFailed": "The profile could not be saved in the browser storage; it only lasts while the page is open."
+  }
+}

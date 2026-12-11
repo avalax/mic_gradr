@@ -3,6 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { useAdjustStore } from '../adjust/adjust-store';
 import { setLevelTap, setMicrophoneApi, useMicrophoneStore } from '../microphone/microphone-store';
 import { fakeMicrophone, fakeTap } from '../test-support/fake-microphone';
 
@@ -104,6 +105,20 @@ describe('AdjustTab', () => {
     expect(instruction(wrapper).text()).toContain('Aussteuerung abgeschlossen');
     expect(instruction(wrapper).text()).toContain('Reserve bis 0 dBFS: 8,4 dB.');
     expect(step(wrapper, 'change').attributes('data-done')).toBe('true');
+    await wrapper.get('[data-testid="goto-profile"]').trigger('click');
+    expect(wrapper.emitted('goto')).toEqual([['profil']]);
+  });
+
+  it('takes the position of the control for the profile and leads to it', async () => {
+    const wrapper = mount(AdjustTab);
+    const field = wrapper.get('[data-testid="control-position"]');
+    await field.setValue('Regler auf 2 Uhr');
+    expect(useAdjustStore().controlPosition).toBe('Regler auf 2 Uhr');
+    expect(wrapper.get('[data-testid="adjust-steps"]').text()).toContain(
+      'Mit dem Abschluss entsteht das Profil; es übernimmt diese Angabe.',
+    );
+    await wrapper.get('[data-testid="goto-profile-note"]').trigger('click');
+    expect(wrapper.emitted('goto')).toEqual([['profil']]);
   });
 
   it('shows the advice where it cannot name a change of the control', async () => {

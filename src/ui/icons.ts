@@ -1,6 +1,9 @@
 // Paths of the line icons (see LineIcon.vue) that more than one place draws, or that have a name
 // worth keeping. Drawn on 24 × 24 with round strokes of 1.8.
 
+// Cross: closes a message.
+export const CROSS_PATH = 'M6 6l12 12M18 6 6 18';
+
 // Chevron pointing down: opens a list or a section; turned for "close".
 export const CHEVRON_PATH = 'M6 9l6 6 6-6';
 
