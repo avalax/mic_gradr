@@ -50,6 +50,10 @@ const DOT: Readonly<Record<RoundVerdict, string>> = {
   retake: 'bg-[#c9962a]',
 };
 const TICKS = [-60, -36, -24, -12, -6, 0] as const;
+// The columns of a row and of the axis below: the scale keeps at least 6rem, its width in the mockup
+// at a window of 1280 px; where the stage is narrower, the name and the judgment give way and wrap.
+const ROW_COLUMNS =
+  'grid-cols-[26px_minmax(6.5rem,10.5rem)_minmax(6rem,1fr)_6rem_minmax(6rem,10rem)]';
 const percent = (value: number): string => `${String(value)}%`;
 
 const view = computed(() => {
@@ -168,7 +172,8 @@ const view = computed(() => {
       <div
         v-for="row in view.rows"
         :key="row.loudness"
-        class="grid grid-cols-[26px_10.5rem_minmax(0,1fr)_6rem_10rem] items-center gap-2.5 text-[13px]"
+        class="grid items-center gap-2.5 text-[13px]"
+        :class="ROW_COLUMNS"
         :data-testid="`row-${row.loudness}`"
       >
         <IconButton
@@ -207,10 +212,7 @@ const view = computed(() => {
           {{ row.judgment }}
         </span>
       </div>
-      <div
-        class="grid grid-cols-[26px_10.5rem_minmax(0,1fr)_6rem_10rem] gap-2.5 text-[10px] text-zinc-500"
-        aria-hidden="true"
-      >
+      <div class="grid gap-2.5 text-[10px] text-zinc-500" :class="ROW_COLUMNS" aria-hidden="true">
         <span class="relative col-start-3 h-3.5">
           <span
             v-for="tick in TICKS"
