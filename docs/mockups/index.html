@@ -14,9 +14,10 @@
       <nav>
         <a class="link" href="index.html">Übersicht</a>
         <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>
         <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
-        <a class="link" href="pegel.html">Pegel</a>
-        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="pegel.html">Prüfen</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Prüfen</a>
         <a class="link" href="profil.html">Profil</a>
         <a class="link" href="einstellungen.html">Einstellungen</a>
       </nav>
@@ -41,9 +42,11 @@
         <h2>Entscheidungen des Entwurfs</h2>
         <ul class="spec" style="padding-left: 1.2rem">
           <li>
-            Neuer erster Reiter „Aussteuern“: ein Bildschirm, auf dem die Messung durchgehend läuft
-            und eine Anweisung nennt, welcher Regler in welche Richtung zu ändern ist. Eine Eingabe
-            ist nicht erforderlich.
+            Erster Reiter „Aussteuern“ als Schleife aus zwei Schritten, gleich gestaltet:
+            <b>Aufnahme</b> (derselbe Text dreimal, leise, normal und laut, je 5 s, in drei Kacheln
+            mit Pegelsäule) und <b>Ergebnis</b> (jede Aufnahme mit Pegel, Urteil und Wiedergabe,
+            dazu die Empfehlung für den Regler). Sie wiederholt sich, bis der Pegel im Zielbereich
+            liegt.
           </li>
           <li>
             Der Ort des Reglers ist wählbar: im Betriebssystem oder am Audiointerface oder Mikrofon.
@@ -51,10 +54,15 @@
             Stellgröße genannt.
           </li>
           <li>
-            Entfallen sind der Eintrag der Stellung mit eigener Messung, der Richtwert auf der Skala
-            des Reglers und der Reiter „Einmessen“.
+            Der Richtwert für die Stellung des Reglers kommt aus den Runden: Die Stellung wird mit
+            jeder Runde vermerkt, und ab zwei Runden mit verschiedener Stellung nennt das Ergebnis
+            sie (nur für den Regler des Betriebssystems). Ein eigener Reiter „Einmessen“ und ein
+            Eintrag mit eigener Messung entfallen; das Einmessen steckt in der Aufnahme.
           </li>
-          <li>Der Reiter „Pegel“ ist der zweite Reiter und zeigt die Messwerte ohne Eingabe.</li>
+          <li>
+            Der zweite Reiter heißt „Prüfen“ (bisher „Pegel“): Hier wird die fertige Aussteuerung
+            getestet, mit freiem Sprechen und allen Messwerten, ohne Eingabe.
+          </li>
           <li>
             Neuer dritter Reiter „Profil“: Es gibt genau ein Profil. Es hält fest, mit welcher
             Einstellung das Mikrofon im Zielbereich lag, und wird als Projekt gespeichert und
@@ -74,8 +82,19 @@
           <tr>
             <td><a class="link" href="aussteuern.html">Reiter „Aussteuern“</a></td>
             <td>
-              Die Wahl des Reglers, Urteil und Spitzenpegel mit Zielbereich, darunter die Anweisung.
-              Die beiden Karten sind wählbar und wechseln den Wortlaut der Anweisung.
+              Schritt 1, die Aufnahme der zweiten Runde: der Text zum Einspielen mit der Zeitleiste
+              der laufenden Aufnahme, darunter drei Kacheln leise, normal, laut mit Pegelsäule. Die
+              Bühne spielt eine Runde ab.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a class="link" href="aussteuern-ergebnis.html">Reiter „Aussteuern“, Ergebnis</a>
+            </td>
+            <td>
+              Schritt 2, das Ergebnis der zweiten Runde: Urteil, Empfehlung mit Richtwert und die
+              drei Aufnahmen mit Wiedergabe. Die beiden Karten sind wählbar und wechseln den
+              Wortlaut der Empfehlung.
             </td>
           </tr>
           <tr>
@@ -83,12 +102,13 @@
               <a class="link" href="aussteuern-zustaende.html">Zustände des Reiters „Aussteuern“</a>
             </td>
             <td>
-              Die Bühne in jedem Zustand, je einmal für den Regler im Betriebssystem und für den
-              Regler am Gerät: kein Signal, zu niedrig, zu hoch, Übersteuerung, im Zielbereich.
+              Die Schleife in jedem Zustand: die Aufnahme mit jeder Kachel bereit, laufend und ohne
+              Sprache, jedes Ergebnis, der Abschluss, die Seitenspalte „Ablauf“ und die Hilfe in der
+              Textspalte.
             </td>
           </tr>
           <tr>
-            <td><a class="link" href="pegel.html">Reiter „Pegel“</a></td>
+            <td><a class="link" href="pegel.html">Reiter „Prüfen“</a></td>
             <td>
               Die laufende Messung mit allen Werten: Spitzenpegel, Mittelwert, Verlauf, in der
               Seitenspalte Grundrauschen, Rauschabstand, Übersteuerungen und Reserve. Der Balken
@@ -96,7 +116,7 @@
             </td>
           </tr>
           <tr>
-            <td><a class="link" href="pegel-zustaende.html">Zustände des Reiters „Pegel“</a></td>
+            <td><a class="link" href="pegel-zustaende.html">Zustände des Reiters „Prüfen“</a></td>
             <td>
               Die Bühne in jedem Zustand, auch „Rauschabstand zu gering“ und „Messung nicht
               verlässlich“.
@@ -130,12 +150,12 @@
           <tr>
             <td>Spitzenpegel, Mittelwert, Übersteuerung, Verlauf</td>
             <td>Ja, aus dem Signal berechnet</td>
-            <td>Reiter „Aussteuern“ und „Pegel“</td>
+            <td>Reiter „Aussteuern“ und „Prüfen“</td>
           </tr>
           <tr>
             <td>Grundrauschen, Rauschabstand</td>
             <td>Ja, aus den Pausen zwischen dem Sprechen</td>
-            <td>Reiter „Pegel“, Seitenspalte</td>
+            <td>Reiter „Prüfen“, Seitenspalte</td>
           </tr>
           <tr>
             <td>Name des Mikrofons, Abtastrate, Kanäle</td>
@@ -161,16 +181,6 @@
             <td>Der Mensch wählt im Reiter „Aussteuern“, wo eingestellt wird.</td>
           </tr>
         </table>
-      </section>
-
-      <section>
-        <h2>Vor dem Bau zu entscheiden</h2>
-        <ol class="spec" style="padding-left: 1.2rem">
-          <li>
-            Entfall von „Einmessen“ und Richtwert: Der Reiter „Aussteuern“ ersetzt beide. Soll es
-            dabei bleiben?
-          </li>
-        </ol>
       </section>
     </div>
   </body>

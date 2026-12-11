@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mic_gradr – Pegel</title>
+    <title>mic_gradr – Prüfen</title>
     <link rel="stylesheet" href="mockup.css" />
     <link rel="stylesheet" href="mic.css" />
     <script src="mockup.js" defer></script>
@@ -11,13 +11,14 @@
   </head>
   <body>
     <div class="mock-bar">
-      <strong>mic_gradr · Mockup: Reiter „Pegel“</strong>
+      <strong>mic_gradr · Mockup: Reiter „Prüfen“</strong>
       <nav>
         <a class="link" href="index.html">Übersicht</a>
         <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>
         <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
-        <a class="link" href="pegel.html">Pegel</a>
-        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="pegel.html">Prüfen</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Prüfen</a>
         <a class="link" href="profil.html">Profil</a>
         <a class="link" href="einstellungen.html">Einstellungen</a>
       </nav>
@@ -43,7 +44,7 @@
               <span class="gauge ok" aria-hidden="true"
                 ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
               ></span>
-              <span><span>Pegel</span><small>Spitze −8 dBFS · im Zielbereich</small></span>
+              <span><span>Prüfen</span><small>Spitze −8 dBFS · im Zielbereich</small></span>
             </a>
             <a class="tab" role="tab" aria-selected="false" href="profil.html">
               <span><span>Profil</span><small>Profil, Projekt</small></span>
@@ -59,17 +60,18 @@
           <div class="tab-columns">
             <aside>
               <p class="text">
-                Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert, mit allen
-                Messwerten. Für Sprache liegen die Spitzen im Zielbereich zwischen −12 und −6 dBFS,
-                der Mittelwert zwischen −24 und −16 dBFS.
+                Hier wird die fertige Aussteuerung geprüft. Sprich frei, wie im Gespräch oder bei
+                der Aufnahme: Die Anzeige nennt den Pegel, den das Mikrofon an den Browser liefert,
+                mit allen Messwerten. Für Sprache liegen die Spitzen im Zielbereich zwischen −12 und
+                −6 dBFS, der Mittelwert zwischen −24 und −16 dBFS.
               </p>
               <p class="text">
                 Liegt der Pegel außerhalb, führt der Reiter
                 <a class="link" href="aussteuern.html">Aussteuern</a> zur richtigen Einstellung.
               </p>
               <p class="small muted">
-                Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die letzten 10 s vor
-                dem Abschluss der Aussteuerung, für das Profil.
+                Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die drei Aufnahmen
+                im Reiter „Aussteuern“; die der letzten Runde behält das Profil.
               </p>
             </aside>
 
@@ -156,11 +158,11 @@
                     <dl class="facts">
                       <div>
                         <dt>Spitze (gehalten)</dt>
-                        <dd>−8,4 dBFS</dd>
+                        <dd><span data-value="peak">−8,4</span> dBFS</dd>
                       </div>
                       <div>
                         <dt>Mittelwert</dt>
-                        <dd>−19,2 dBFS</dd>
+                        <dd><span data-value="mean">−19,2</span> dBFS</dd>
                       </div>
                       <div>
                         <dt>Grundrauschen</dt>
@@ -195,9 +197,10 @@
       </footer>
 
       <p class="mock-note">
-        <strong>Regeln dieses Bildschirms:</strong> Der zweite Reiter, für alle Messwerte. Das
-        Urteil steht als Text über der Anzeige; die Farbe wiederholt es nur. Der Balken zeigt den
-        Pegel des Augenblicks, der Strich die gehaltene Spitze, die gestrichelten Kanten den
+        <strong>Regeln dieses Bildschirms:</strong> Der zweite Reiter. Der Name sagt, wofür er da
+        ist: Hier wird die fertige Aussteuerung mit freiem Sprechen geprüft, mit allen Messwerten.
+        Das Urteil steht als Text über der Anzeige; die Farbe wiederholt es nur. Der Balken zeigt
+        den Pegel des Augenblicks, der Strich die gehaltene Spitze, die gestrichelten Kanten den
         Zielbereich. Was am Regler zu ändern ist, steht im Reiter „Aussteuern“; hier gibt es keine
         Eingabe zur Eingangslautstärke. Der Balken bewegt sich in diesem Mockup mit einem erfundenen
         Signal; bei „Bewegung reduzieren“ steht er still.

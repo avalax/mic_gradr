@@ -11,13 +11,14 @@
   </head>
   <body>
     <div class="mock-bar">
-      <strong>mic_gradr · Mockup: Reiter „Aussteuern“</strong>
+      <strong>mic_gradr · Mockup: Reiter „Aussteuern“, Schritt 1: Aufnahme</strong>
       <nav>
         <a class="link" href="index.html">Übersicht</a>
         <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>
         <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
-        <a class="link" href="pegel.html">Pegel</a>
-        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="pegel.html">Prüfen</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Prüfen</a>
         <a class="link" href="profil.html">Profil</a>
         <a class="link" href="einstellungen.html">Einstellungen</a>
       </nav>
@@ -37,13 +38,13 @@
               <span class="gauge warn" aria-hidden="true"
                 ><i class="on"></i><i class="on"></i><i></i><i></i
               ></span>
-              <span><span>Aussteuern</span><small>Regler um etwa 6 dB senken</small></span>
+              <span><span>Aussteuern</span><small>Runde 2 · Aufnahme läuft</small></span>
             </a>
             <a class="tab" role="tab" aria-selected="false" href="pegel.html">
               <span class="gauge warn" aria-hidden="true"
                 ><i class="on"></i><i class="on"></i><i></i><i></i
               ></span>
-              <span><span>Pegel</span><small>Spitze −3 dBFS · zu hoch</small></span>
+              <span><span>Prüfen</span><small>Spitze −4 dBFS · zu hoch</small></span>
             </a>
             <a class="tab" role="tab" aria-selected="false" href="profil.html">
               <span><span>Profil</span><small>Profil, Projekt</small></span>
@@ -59,23 +60,18 @@
           <div class="tab-columns">
             <aside>
               <p class="text">
-                Wähle, wo die Eingangslautstärke eingestellt wird, und lies den Text vor. Die
-                Anzeige nennt, in welche Richtung der Regler zu ändern ist, und folgt der Änderung
-                sofort.
+                Wähle, wo die Eingangslautstärke eingestellt wird, und nimm den Text dreimal auf:
+                leise, normal und laut. Das Ergebnis nennt für jede Aufnahme den Pegel und, um wie
+                viel der Regler zu ändern ist.
               </p>
               <p class="text">
-                Ändere den Regler, bis das Urteil „Pegel im Zielbereich“ lautet. Damit ist die
-                Aussteuerung abgeschlossen und das Profil entsteht.
-              </p>
-              <p class="sample">
-                <b>Text zum Einspielen</b>
-                Einst stritten sich Nordwind und Sonne, wer von ihnen beiden wohl der Stärkere wäre,
-                als ein Wanderer, der in einen warmen Mantel gehüllt war, des Weges daherkam.
+                Ändere den Regler und nimm erneut auf, bis das Ergebnis „Pegel im Zielbereich“
+                lautet. Damit ist die Aussteuerung abgeschlossen und das Profil entsteht.
               </p>
               <div class="stack" style="gap: 8px" data-os-help="windows"></div>
               <p class="small muted">
-                Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die letzten 10 s vor
-                dem Abschluss der Aussteuerung, für das Profil.
+                Der Ton verlässt den Browser nicht. Aufgezeichnet werden allein die drei Aufnahmen;
+                die der letzten Runde behält das Profil.
               </p>
             </aside>
 
@@ -117,63 +113,152 @@
               </div>
 
               <div class="stage-row" style="--side-column: 15rem">
-                <div class="stage">
-                  <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+                <div class="stage" data-round>
+                  <div class="band">
+                    <span>Aufnahme · Runde 2 · Mikrofon (USB Audio Device)</span>
+                  </div>
                   <div class="stage-image mic">
-                    <div class="mic-stage">
-                      <div class="verdict warn">
-                        <b>Pegel zu hoch</b>
-                        <span class="value">−2,6 <small>dBFS Spitze</small></span>
-                      </div>
-
-                      <div class="meter warn" style="--level: 91; --hold: 95.7">
-                        <div class="meter-zone-name">
-                          <span style="--at: 85">Zielbereich</span>
+                    <div class="mic-stage tiles">
+                      <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                        <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                          <b data-say-title>Text zum Einspielen · 2. Mal: normal</b>
+                          <p class="say normal" data-text>
+                            <span class="w read warn">Einst</span>
+                            <span class="w read warn">stritten</span>
+                            <span class="w read warn">sich</span>
+                            <span class="w read warn">Nordwind</span>
+                            <span class="w read warn">und</span>
+                            <span class="w read warn">Sonne,</span>
+                            <span class="w read warn">wer</span>
+                            <span class="w read warn">von</span>
+                            <span class="w read warn">ihnen</span>
+                            <span class="w read warn">beiden</span>
+                            <span class="w read warn">wohl</span> <span class="w">der</span>
+                            <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                            <span class="w">als</span> <span class="w">ein</span>
+                            <span class="w">Wanderer,</span> <span class="w">der</span>
+                            <span class="w">in</span> <span class="w">einen</span>
+                            <span class="w">warmen</span> <span class="w">Mantel</span>
+                            <span class="w">gehüllt</span> <span class="w">war,</span>
+                            <span class="w">des</span> <span class="w">Weges</span>
+                            <span class="w">daherkam.</span>
+                          </p>
+                          <div class="say-time">
+                            <div class="say-bar" data-bar style="--fill: 40"><i></i></div>
+                            <span data-time>Aufnahme · noch 3 s</span>
+                          </div>
+                        </div>
+                        <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                          <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                          ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                          ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                          ><span style="--at: 0">−60</span>
                         </div>
                         <div
-                          class="meter-track"
-                          role="meter"
-                          aria-label="Spitzenpegel"
-                          aria-valuemin="-60"
-                          aria-valuemax="0"
-                          aria-valuenow="-2.6"
-                          aria-valuetext="−2,6 dBFS, zu hoch"
+                          class="desk-card"
+                          data-card="0"
+                          style="grid-column: 2; grid-row: 2 / -1"
+                        ></div>
+                        <div
+                          class="tile-head done"
+                          data-head="0"
+                          style="grid-column: 2; grid-row: 2"
                         >
-                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                          <div class="meter-fill"></div>
-                          <div class="meter-hold"></div>
+                          <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                            <path d="M2 7h4l5-4v14l-5-4H2z" />
+                            <path d="M15 8a3 3 0 0 1 0 4" />
+                          </svg>
+                          Leise <small>✓ aufgenommen</small>
                         </div>
-                        <div class="meter-scale" aria-hidden="true">
-                          <span style="--at: 0">−60</span>
-                          <span style="--at: 20">−48</span>
-                          <span style="--at: 40">−36</span>
-                          <span style="--at: 60">−24</span>
-                          <span style="--at: 70">−18</span>
-                          <span style="--at: 80">−12</span>
-                          <span style="--at: 90">−6</span>
-                          <span style="--at: 100">0 dBFS</span>
+                        <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                          <div class="vzone" style="--from: 40; --to: 80"></div>
+                          <div class="vfill" style="--level: 71.7"></div>
+                          <div class="vhold" style="--hold: 71.7"></div>
                         </div>
-                      </div>
-
-                      <div class="todo" data-gain-show="os">
-                        <b>Regler im Betriebssystem senken</b>
-                        <p>
-                          Um etwa 6 dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter.
-                          <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
-                        </p>
-                      </div>
-                      <div class="todo" data-gain-show="device" hidden>
-                        <b>Regler am Gerät zurückdrehen</b>
-                        <p>
-                          Um etwa 6 dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter.
-                          Die Eingangslautstärke des Betriebssystems bleibt unverändert.
-                        </p>
+                        <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                          >−17,0 dBFS</span
+                        >
+                        <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                          >Ziel −36 bis −12 dBFS</span
+                        >
+                        <span data-action="0" style="grid-column: 2; grid-row: 6"
+                          ><button
+                            class="icon-btn sm"
+                            type="button"
+                            aria-label="Aufnahme abspielen"
+                          >
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M8 5v14l11-7z" />
+                            </svg></button
+                        ></span>
+                        <div
+                          class="desk-card is-selected"
+                          data-card="1"
+                          style="grid-column: 3; grid-row: 2 / -1"
+                        ></div>
+                        <div
+                          class="tile-head now"
+                          data-head="1"
+                          style="grid-column: 3; grid-row: 2"
+                        >
+                          <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                            <path d="M2 7h4l5-4v14l-5-4H2z" />
+                            <path d="M15 8a3 3 0 0 1 0 4" />
+                            <path d="M18 5.5a7 7 0 0 1 0 9" />
+                          </svg>
+                          Normal <small>● nimmt auf</small>
+                        </div>
+                        <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                          <div class="vzone" style="--from: 80; --to: 90"></div>
+                          <div class="vfill warn" style="--level: 91"></div>
+                          <div class="vhold" style="--hold: 93.3"></div>
+                        </div>
+                        <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                          >−4,0 dBFS</span
+                        >
+                        <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                          >Ziel −12 bis −6 dBFS</span
+                        >
+                        <span data-action="1" style="grid-column: 3; grid-row: 6"
+                          ><button class="btn" type="button">
+                            <span class="rec-dot"></span>Abbrechen
+                          </button></span
+                        >
+                        <div
+                          class="desk-card open"
+                          data-card="2"
+                          style="grid-column: 4; grid-row: 2 / -1"
+                        ></div>
+                        <div
+                          class="tile-head open"
+                          data-head="2"
+                          style="grid-column: 4; grid-row: 2"
+                        >
+                          <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                            <path d="M2 7h4l5-4v14l-5-4H2z" />
+                            <path d="M15 8a3 3 0 0 1 0 4" />
+                            <path d="M18 5.5a7 7 0 0 1 0 9" />
+                            <path d="M21 3a11 11 0 0 1 0 14" />
+                          </svg>
+                          Laut <small>als Nächstes</small>
+                        </div>
+                        <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                          <div class="vzone" style="--from: 90; --to: 95"></div>
+                          <div class="vfill" style="--level: 0"></div>
+                          <div class="vhold" hidden></div>
+                        </div>
+                        <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                          >–</span
+                        >
+                        <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                          >Ziel −6 bis −3 dBFS</span
+                        >
+                        <span data-action="2" style="grid-column: 4; grid-row: 6"></span>
                       </div>
                     </div>
                     <div class="on-image">
-                      <p class="on-image-hint">
-                        Lies den Text zum Einspielen in üblicher Lautstärke und im üblichen Abstand
-                        zum Mikrofon.
+                      <p class="on-image-hint" data-hint>
+                        Lies den Text in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.
                       </p>
                     </div>
                   </div>
@@ -185,26 +270,38 @@
                     <ol class="steps">
                       <li class="done">
                         <b>Ort des Reglers wählen</b>
-                        <span data-gain-show="os">Im Betriebssystem</span>
-                        <span data-gain-show="device" hidden>Am Audiointerface oder Mikrofon</span>
+                        <span>Im Betriebssystem</span>
                       </li>
-                      <li class="done">
-                        <b>Text vorlesen</b>
-                        <span>Spitze −2,6 dBFS</span>
+                      <li class="now">
+                        <b>Aufnahme</b>
+                        <span>leise, normal, laut, je 5 s</span>
                       </li>
                       <li>
-                        <b>Regler ändern</b>
+                        <b>Ergebnis</b>
                         <span>bis der Pegel im Zielbereich liegt</span>
                       </li>
                     </ol>
                     <label class="label" style="margin-top: auto">
-                      Stellung des Reglers (freiwillig)
-                      <input class="field" type="text" value="80" />
+                      Stellung des Reglers
+                      <input
+                        class="field"
+                        type="number"
+                        min="0"
+                        max="100"
+                        value="80"
+                        style="width: 6rem"
+                      />
                     </label>
                     <p class="small muted">
-                      Mit dem Abschluss entsteht das <a class="link" href="profil.html">Profil</a>;
-                      es übernimmt diese Angabe.
+                      Skala 0 bis 100. Ab zwei Runden mit verschiedener Stellung nennt das Ergebnis
+                      einen Richtwert.
                     </p>
+                    <dl class="facts">
+                      <div>
+                        <dt>Runde 1: 100</dt>
+                        <dd>normal −1,0 dBFS</dd>
+                      </div>
+                    </dl>
                   </div>
                 </div>
               </div>
@@ -218,17 +315,26 @@
       </footer>
 
       <p class="mock-note">
-        <strong>Regeln dieses Bildschirms:</strong> Ein Bildschirm, keine Pflichteingabe: Die
-        Stellung des Reglers lässt sich freiwillig eintragen, etwa „47“ oder „Regler auf 2 Uhr“, und
-        steht danach im Profil. Die Messung läuft durchgehend, das Urteil folgt den Spitzen der
-        letzten Sekunden mit Sprache, und die Hand bleibt am Regler. Die beiden Karten bestimmen nur
-        den Wortlaut der Anweisung; die Wahl wird zum Mikrofon gespeichert, „Im Betriebssystem“ ist
-        vorgewählt. Liegt der Regler am Audiointerface oder am Mikrofon, nennt die App den Regler
-        des Betriebssystems nicht als Stellgröße. Bleiben die Spitzen 10 s lang im Zielbereich,
-        lautet das Ergebnis des Reiters „Aussteuerung abgeschlossen“. Die Hilfe steht in der
-        Textspalte, unter dem Text zum Einspielen: Sie nennt je Betriebssystem, wo der Regler liegt.
-        Sie ist keine Einstellung und steht deshalb nicht hinter dem Zahnrad. Die Karten und das
-        Betriebssystem sind in diesem Mockup wählbar.
+        <strong>Regeln dieses Bildschirms:</strong> Schritt 1 der Schleife. Oben steht der Text zum
+        Einspielen, darunter die Zeitleiste der laufenden Aufnahme: Sie läuft 5 s (Dauer in den
+        Einstellungen) und beginnt mit jeder Lautstärke von vorn. Die Überschrift nennt, zum
+        wievielten Mal und wie laut gelesen wird, und die Schrift zeigt es: leise klein und hell,
+        normal, laut groß und fett; beim Aufnehmen werden die gelesenen Wörter markiert. Darunter
+        drei Kacheln, je eine Lautstärke, deren Kopf den Zustand trägt: dunkel mit ✓, wenn sie
+        aufgenommen ist, umrandet, wenn sie gewählt ist, gestrichelt, wenn sie noch offen ist. Jede
+        Säule zeigt ihr Ziel als grünen Bereich (leise −36 bis −12, normal −12 bis −6, laut −6 bis
+        −3 dBFS) mit schwarz gestrichelten Kanten und ist grün darin, gelb darüber und grau
+        darunter. Die gewählte Säule läuft live mit, damit der Regler sofort Wirkung zeigt; der
+        Strich der Spitze fällt wieder ab wie im Reiter „Prüfen“. ● nimmt auf, ■ bricht ab. Ein
+        Klick auf eine Kachel wählt sie, auch um neu aufzunehmen; nach jeder Aufnahme ist die
+        nächste fehlende gewählt. Fertige Kacheln zeigen ihre Spitze in Grau, noch ohne Urteil, und
+        lassen sich mit ▷ abspielen. Ohne Sprache bleibt die Kachel gewählt. Sind alle drei
+        aufgenommen, folgt das <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>. Die
+        Kacheln sind eine Gruppe von Optionsfeldern: Tab erreicht die gewählte, die Pfeiltasten
+        wählen die nächste. Die Bühne spielt in diesem Mockup eine Runde ab; mit „Bewegung
+        reduzieren“ steht sie still. Alle Zustände stehen auf der Seite
+        <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>; die Karten oben
+        sind wählbar.
       </p>
     </main>
   </body>

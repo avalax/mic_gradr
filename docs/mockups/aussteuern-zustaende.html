@@ -15,9 +15,10 @@
       <nav>
         <a class="link" href="index.html">Übersicht</a>
         <a class="link" href="aussteuern.html">Aussteuern</a>
+        <a class="link" href="aussteuern-ergebnis.html">Ergebnis</a>
         <a class="link" href="aussteuern-zustaende.html">Zustände Aussteuern</a>
-        <a class="link" href="pegel.html">Pegel</a>
-        <a class="link" href="pegel-zustaende.html">Zustände Pegel</a>
+        <a class="link" href="pegel.html">Prüfen</a>
+        <a class="link" href="pegel-zustaende.html">Zustände Prüfen</a>
         <a class="link" href="profil.html">Profil</a>
         <a class="link" href="einstellungen.html">Einstellungen</a>
       </nav>
@@ -32,9 +33,9 @@
       <div>
         <h1>Zustände des Reiters „Aussteuern“</h1>
         <p class="spec">
-          Die Bühne des Reiters in jedem Zustand, einmal für jeden Ort des Reglers. Urteil, Anzeige
-          und Zielbereich sind in beiden Fällen dieselben; es wechselt allein die Anweisung
-          darunter. Sie nennt den Regler, die Richtung und den ungefähren Betrag.
+          Die Bühne des Reiters in jedem Zustand der Schleife aus Aufnahme und Ergebnis, dazu die
+          Seitenspalte „Ablauf“. Liegt der Regler am Gerät, wechselt allein der Wortlaut der
+          Empfehlung, und es gibt keinen Richtwert.
         </p>
       </div>
 
@@ -70,186 +71,929 @@
       </section>
 
       <section>
-        <h2>Regler im Betriebssystem</h2>
+        <h2>1. Aufnahme</h2>
         <p class="spec">
-          Vorgewählt. Die Anweisung nennt den Regler der Soundeinstellungen und verweist, wo das
-          Betriebssystem es zulässt, unmittelbar dorthin.
+          Oben der Text mit der Zeitleiste der laufenden Aufnahme; sie beginnt mit jeder Lautstärke
+          von vorn. Darunter drei Kacheln, deren Kopf den Zustand trägt. Die gewählte läuft live
+          mit, damit der Regler sofort Wirkung zeigt, und nimmt mit ● 5 s auf; danach ist die
+          nächste fehlende gewählt. Jede Kachel lässt sich wählen und neu aufnehmen, solange keine
+          Aufnahme läuft. Ohne Sprache bleibt sie gewählt.
         </p>
-        <div class="state-grid">
+        <div
+          class="state-grid"
+          style="grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr))"
+        >
           <div>
-            <h3>Kein Signal</h3>
+            <h3>Vor der ersten Aufnahme</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
               <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict bad">
-                    <b>Kein Signal</b>
-                    <span class="value">−∞ <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter low" style="--level: 0; --hold: 0">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · 1. Mal: leise</b>
+                      <p class="say quiet" data-text>
+                        <span class="w">Einst</span> <span class="w">stritten</span>
+                        <span class="w">sich</span> <span class="w">Nordwind</span>
+                        <span class="w">und</span> <span class="w">Sonne,</span>
+                        <span class="w">wer</span> <span class="w">von</span>
+                        <span class="w">ihnen</span> <span class="w">beiden</span>
+                        <span class="w">wohl</span> <span class="w">der</span>
+                        <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                        <span class="w">als</span> <span class="w">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 0"><i></i></div>
+                        <span data-time>5 s</span>
+                      </div>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
                     </div>
+                    <div
+                      class="desk-card is-selected"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head now" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>bereit</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 63.3"></div>
+                      <div class="vhold" style="--hold: 70"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−22,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="btn" type="button">
+                        <span class="rec-dot round"></span>Aufnehmen
+                      </button></span
+                    >
+                    <div
+                      class="desk-card open"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>als Nächstes</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"></span>
+                    <div
+                      class="desk-card open"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>offen</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"></span>
                   </div>
-                  <div class="todo">
-                    <b>Stummschaltung prüfen</b>
-                    <p>
-                      Das Mikrofon liefert Stille. Prüfe, ob es am Gerät oder im Betriebssystem
-                      stummgeschaltet ist und ob der Regler über 0 steht.
-                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
-                    </p>
-                  </div>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>
+                    Lies den Text so leise, wie du beim Sprechen werden kannst.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <h3>Pegel zu niedrig</h3>
+            <h3>Aufnahme läuft: leise</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
               <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict warn">
-                    <b>Pegel zu niedrig</b>
-                    <span class="value">−23,0 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter low" style="--level: 54; --hold: 61.7">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · 1. Mal: leise</b>
+                      <p class="say quiet" data-text>
+                        <span class="w read ok">Einst</span> <span class="w read ok">stritten</span>
+                        <span class="w read ok">sich</span> <span class="w read ok">Nordwind</span>
+                        <span class="w read ok">und</span> <span class="w read ok">Sonne,</span>
+                        <span class="w read ok">wer</span> <span class="w read ok">von</span>
+                        <span class="w read ok">ihnen</span> <span class="w read ok">beiden</span>
+                        <span class="w read ok">wohl</span> <span class="w read ok">der</span>
+                        <span class="w read ok">Stärkere</span> <span class="w read ok">wäre,</span>
+                        <span class="w read ok">als</span> <span class="w read ok">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 60"><i></i></div>
+                        <span data-time>Aufnahme · noch 2 s</span>
+                      </div>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
                     </div>
+                    <div
+                      class="desk-card is-selected"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head now" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>● nimmt auf</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 73.3"></div>
+                      <div class="vhold" style="--hold: 76.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−14,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="btn" type="button">
+                        <span class="rec-dot"></span>Abbrechen
+                      </button></span
+                    >
+                    <div
+                      class="desk-card open"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>als Nächstes</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"></span>
+                    <div
+                      class="desk-card open"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>offen</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"></span>
                   </div>
-                  <div class="todo">
-                    <b>Regler im Betriebssystem erhöhen</b>
-                    <p>
-                      Um etwa 14 dB, bis die Spitzen im Zielbereich liegen. Steht der Regler bereits
-                      auf 100, verringere den Abstand zum Mikrofon.
-                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
-                    </p>
-                  </div>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>
+                    Lies den Text so leise, wie du beim Sprechen werden kannst.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <h3>Pegel zu hoch</h3>
+            <h3>Nächste Lautstärke bereit, Leiste von vorn</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
               <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict warn">
-                    <b>Pegel zu hoch</b>
-                    <span class="value">−2,6 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter warn" style="--level: 91; --hold: 95.7">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · 2. Mal: normal</b>
+                      <p class="say normal" data-text>
+                        <span class="w">Einst</span> <span class="w">stritten</span>
+                        <span class="w">sich</span> <span class="w">Nordwind</span>
+                        <span class="w">und</span> <span class="w">Sonne,</span>
+                        <span class="w">wer</span> <span class="w">von</span>
+                        <span class="w">ihnen</span> <span class="w">beiden</span>
+                        <span class="w">wohl</span> <span class="w">der</span>
+                        <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                        <span class="w">als</span> <span class="w">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 0"><i></i></div>
+                        <span data-time>5 s</span>
+                      </div>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
                     </div>
+                    <div
+                      class="desk-card"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 76.7"></div>
+                      <div class="vhold" style="--hold: 76.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−14,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card is-selected"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head now" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>bereit</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill" style="--level: 90"></div>
+                      <div class="vhold" style="--hold: 95"></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >−3,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"
+                      ><button class="btn" type="button">
+                        <span class="rec-dot round"></span>Aufnehmen
+                      </button></span
+                    >
+                    <div
+                      class="desk-card open"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>als Nächstes</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"></span>
                   </div>
-                  <div class="todo">
-                    <b>Regler im Betriebssystem senken</b>
-                    <p>
-                      Um etwa 6 dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter.
-                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
-                    </p>
-                  </div>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>
+                    Lies den Text in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <h3>Übersteuerung</h3>
+            <h3>Aufnahme läuft: normal</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
               <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict bad">
-                    <b>Übersteuerung</b>
-                    <span class="value">0,0 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter bad" style="--level: 97; --hold: 100">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · 2. Mal: normal</b>
+                      <p class="say normal" data-text>
+                        <span class="w read warn">Einst</span>
+                        <span class="w read warn">stritten</span>
+                        <span class="w read warn">sich</span>
+                        <span class="w read warn">Nordwind</span>
+                        <span class="w read warn">und</span> <span class="w">Sonne,</span>
+                        <span class="w">wer</span> <span class="w">von</span>
+                        <span class="w">ihnen</span> <span class="w">beiden</span>
+                        <span class="w">wohl</span> <span class="w">der</span>
+                        <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                        <span class="w">als</span> <span class="w">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 20"><i></i></div>
+                        <span data-time>Aufnahme · noch 4 s</span>
+                      </div>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
                     </div>
+                    <div
+                      class="desk-card"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 76.7"></div>
+                      <div class="vhold" style="--hold: 76.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−14,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card is-selected"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head now" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>● nimmt auf</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill warn" style="--level: 96"></div>
+                      <div class="vhold" style="--hold: 98.3"></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >−1,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"
+                      ><button class="btn" type="button">
+                        <span class="rec-dot"></span>Abbrechen
+                      </button></span
+                    >
+                    <div
+                      class="desk-card open"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>als Nächstes</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"></span>
                   </div>
-                  <div class="todo">
-                    <b>Regler im Betriebssystem deutlich senken</b>
-                    <p>
-                      3 Übersteuerungen in den letzten 10 s: Das Signal ist abgeschnitten. Senke um
-                      mindestens 6 dB.
-                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
-                    </p>
-                  </div>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>
+                    Lies den Text in üblicher Lautstärke und im üblichen Abstand zum Mikrofon.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <h3>Pegel im Zielbereich</h3>
+            <h3>Aufnahme ohne Sprache</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
               <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict ok">
-                    <b>Pegel im Zielbereich</b>
-                    <span class="value">−8,4 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter" style="--level: 78; --hold: 86">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · 3. Mal: laut</b>
+                      <p class="say loud" data-text>
+                        <span class="w">Einst</span> <span class="w">stritten</span>
+                        <span class="w">sich</span> <span class="w">Nordwind</span>
+                        <span class="w">und</span> <span class="w">Sonne,</span>
+                        <span class="w">wer</span> <span class="w">von</span>
+                        <span class="w">ihnen</span> <span class="w">beiden</span>
+                        <span class="w">wohl</span> <span class="w">der</span>
+                        <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                        <span class="w">als</span> <span class="w">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 0"><i></i></div>
+                        <span data-time>5 s</span>
+                      </div>
+                      <p class="error-text">
+                        Während der Aufnahme „laut“ lag kein Sprachsignal an. Nimm sie erneut auf
+                        und lies dabei den Text.
+                      </p>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
                     </div>
+                    <div
+                      class="desk-card"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 76.7"></div>
+                      <div class="vhold" style="--hold: 76.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−14,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill warn" style="--level: 98.3"></div>
+                      <div class="vhold" style="--hold: 98.3"></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >−1,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card is-selected"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head now" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>keine Sprache</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill low" style="--level: 13.3"></div>
+                      <div class="vhold" style="--hold: 16.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >−52,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"
+                      ><button class="btn" type="button">
+                        <span class="rec-dot round"></span>Aufnehmen
+                      </button></span
+                    >
                   </div>
-                  <div class="todo">
-                    <b>Aussteuerung abgeschlossen</b>
-                    <p>
-                      Keine Änderung erforderlich. Reserve bis 0 dBFS: 8,4 dB.
-                      <a class="link" href="profil.html">Zum Profil</a>
-                    </p>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>
+                    Lies den Text so laut, wie du beim Sprechen höchstens wirst.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Andere Lautstärke gewählt</h3>
+            <div class="stage">
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · 1. Mal: leise</b>
+                      <p class="say quiet" data-text>
+                        <span class="w">Einst</span> <span class="w">stritten</span>
+                        <span class="w">sich</span> <span class="w">Nordwind</span>
+                        <span class="w">und</span> <span class="w">Sonne,</span>
+                        <span class="w">wer</span> <span class="w">von</span>
+                        <span class="w">ihnen</span> <span class="w">beiden</span>
+                        <span class="w">wohl</span> <span class="w">der</span>
+                        <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                        <span class="w">als</span> <span class="w">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 0"><i></i></div>
+                        <span data-time>5 s</span>
+                      </div>
+                    </div>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
+                    </div>
+                    <div
+                      class="desk-card is-selected"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head now" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>neu aufnehmen</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 72"></div>
+                      <div class="vhold" style="--hold: 76.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−15,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="btn" type="button">
+                        <span class="rec-dot round"></span>Aufnehmen
+                      </button></span
+                    >
+                    <div
+                      class="desk-card"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill warn" style="--level: 98.3"></div>
+                      <div class="vhold" style="--hold: 98.3"></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >−1,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card open"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head open" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>als Nächstes</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill" style="--level: 0"></div>
+                      <div class="vhold" hidden></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >–</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"></span>
                   </div>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>
+                    Lies den Text so leise, wie du beim Sprechen werden kannst.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Alle drei aufgenommen</h3>
+            <div class="stage">
+              <div class="band"><span>Aufnahme · Runde 1</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage tiles">
+                  <div class="desk" role="radiogroup" aria-label="Lautstärke der Aufnahme">
+                    <div class="say-card" style="grid-column: 2 / 5; grid-row: 1">
+                      <b data-say-title>Text zum Einspielen · dreimal gelesen</b>
+                      <p class="say normal" data-text>
+                        <span class="w">Einst</span> <span class="w">stritten</span>
+                        <span class="w">sich</span> <span class="w">Nordwind</span>
+                        <span class="w">und</span> <span class="w">Sonne,</span>
+                        <span class="w">wer</span> <span class="w">von</span>
+                        <span class="w">ihnen</span> <span class="w">beiden</span>
+                        <span class="w">wohl</span> <span class="w">der</span>
+                        <span class="w">Stärkere</span> <span class="w">wäre,</span>
+                        <span class="w">als</span> <span class="w">ein</span>
+                        <span class="w">Wanderer,</span> <span class="w">der</span>
+                        <span class="w">in</span> <span class="w">einen</span>
+                        <span class="w">warmen</span> <span class="w">Mantel</span>
+                        <span class="w">gehüllt</span> <span class="w">war,</span>
+                        <span class="w">des</span> <span class="w">Weges</span>
+                        <span class="w">daherkam.</span>
+                      </p>
+                      <div class="say-time">
+                        <div class="say-bar" data-bar style="--fill: 100"><i></i></div>
+                        <span data-time>alle drei aufgenommen</span>
+                      </div>
+                    </div>
+                    <div class="vaxis" style="grid-column: 1; grid-row: 3">
+                      <span style="--at: 100">0</span><span style="--at: 90">−6</span
+                      ><span style="--at: 80">−12</span><span style="--at: 60">−24</span
+                      ><span style="--at: 40">−36</span><span style="--at: 20">−48</span
+                      ><span style="--at: 0">−60</span>
+                    </div>
+                    <div
+                      class="desk-card"
+                      data-card="0"
+                      style="grid-column: 2; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="0" style="grid-column: 2; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                      </svg>
+                      Leise <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="0" style="grid-column: 2; grid-row: 3">
+                      <div class="vzone" style="--from: 40; --to: 80"></div>
+                      <div class="vfill" style="--level: 76.7"></div>
+                      <div class="vhold" style="--hold: 76.7"></div>
+                    </div>
+                    <span class="tile-num" data-value="0" style="grid-column: 2; grid-row: 4"
+                      >−14,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 2; grid-row: 5"
+                      >Ziel −36 bis −12 dBFS</span
+                    >
+                    <span data-action="0" style="grid-column: 2; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card"
+                      data-card="1"
+                      style="grid-column: 3; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="1" style="grid-column: 3; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                      </svg>
+                      Normal <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="1" style="grid-column: 3; grid-row: 3">
+                      <div class="vzone" style="--from: 80; --to: 90"></div>
+                      <div class="vfill warn" style="--level: 98.3"></div>
+                      <div class="vhold" style="--hold: 98.3"></div>
+                    </div>
+                    <span class="tile-num" data-value="1" style="grid-column: 3; grid-row: 4"
+                      >−1,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 3; grid-row: 5"
+                      >Ziel −12 bis −6 dBFS</span
+                    >
+                    <span data-action="1" style="grid-column: 3; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                    <div
+                      class="desk-card"
+                      data-card="2"
+                      style="grid-column: 4; grid-row: 2 / -1"
+                    ></div>
+                    <div class="tile-head done" data-head="2" style="grid-column: 4; grid-row: 2">
+                      <svg class="speaker" viewBox="0 0 26 20" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" />
+                        <path d="M15 8a3 3 0 0 1 0 4" />
+                        <path d="M18 5.5a7 7 0 0 1 0 9" />
+                        <path d="M21 3a11 11 0 0 1 0 14" />
+                      </svg>
+                      Laut <small>✓ aufgenommen</small>
+                    </div>
+                    <div class="vtrack" data-track="2" style="grid-column: 4; grid-row: 3">
+                      <div class="vzone" style="--from: 90; --to: 95"></div>
+                      <div class="vfill bad" style="--level: 100"></div>
+                      <div class="vhold" style="--hold: 100"></div>
+                    </div>
+                    <span class="tile-num" data-value="2" style="grid-column: 4; grid-row: 4"
+                      >0,0 dBFS</span
+                    >
+                    <span class="tile-goal" style="grid-column: 4; grid-row: 5"
+                      >Ziel −6 bis −3 dBFS</span
+                    >
+                    <span data-action="2" style="grid-column: 4; grid-row: 6"
+                      ><button class="icon-btn sm" type="button" aria-label="Aufnahme abspielen">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg></button
+                    ></span>
+                  </div>
+                </div>
+                <div class="on-image">
+                  <p class="on-image-hint" data-hint>Alle drei aufgenommen. Das Ergebnis folgt.</p>
                 </div>
               </div>
             </div>
@@ -258,44 +1002,241 @@
       </section>
 
       <section>
-        <h2>Regler am Audiointerface oder Mikrofon</h2>
+        <h2>2. Ergebnis</h2>
         <p class="spec">
-          Die Eingangslautstärke des Betriebssystems steht fest und wird nicht als Stellgröße
-          genannt. Die Anweisung nennt den Drehregler am Gerät. Eine Übersteuerung entsteht hier vor
-          dem Rechner; das sagt die Anweisung ausdrücklich.
+          Jede Aufnahme mit ihrer Spitze auf der Skala der Anzeige, ihrem Urteil und einer Taste zum
+          Abspielen (gefüllt, solange sie spielt). Darüber das Urteil der Runde und die Empfehlung;
+          ab der zweiten Runde mit anderer Stellung der Richtwert auf der Skala des Reglers.
         </p>
-        <div class="state-grid">
+        <div
+          class="state-grid"
+          style="grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr))"
+        >
           <div>
-            <h3>Kein Signal</h3>
+            <h3>Runde 1: Übersteuerung</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Ergebnis · Runde 1</span></div>
               <div class="stage-image mic">
                 <div class="mic-stage">
                   <div class="verdict bad">
-                    <b>Kein Signal</b>
-                    <span class="value">−∞ <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter low" style="--level: 0; --hold: 0">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
-                    </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
-                    </div>
+                    <b>Übersteuerung</b>
+                    <span class="value">−1,0 <small>dBFS normal</small></span>
                   </div>
                   <div class="todo">
-                    <b>Anschluss und Regler prüfen</b>
+                    <b>Regler im Betriebssystem deutlich senken</b>
                     <p>
-                      Das Mikrofon liefert Stille. Prüfe das Kabel, die Stummschaltung am Gerät und,
-                      bei einem Kondensatormikrofon, die Phantomspeisung (48 V).
+                      Die laute Aufnahme ist abgeschnitten (2 Übersteuerungen). Senke um mindestens
+                      8 dB, trage die neue Stellung ein und nimm erneut auf.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
                     </p>
                   </div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="76.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 76.7">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 6.7"></div>
+                          <div class="meter-zone" style="--from: 40; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−14,0 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>Rauschabstand 42 dB</b></span>
+                    </div>
+                    <div class="take" data-row="1" data-peak="98.3">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin warn" style="--level: 98.3">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−1,0 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>zu hoch</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="100.0">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin bad" style="--level: 100">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">0,0 dBFS</span>
+                      <span class="verdict sm bad" data-judgment><b>übersteuert</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Runde 2: mit Richtwert</h3>
+            <div class="stage">
+              <div class="band"><span>Ergebnis · Runde 2</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Pegel zu hoch</b>
+                    <span class="value">−4,0 <small>dBFS normal</small></span>
+                  </div>
+                  <div class="todo">
+                    <b>Regler im Betriebssystem senken</b>
+                    <p>
+                      Um etwa 5 dB, auf Stellung etwa 47. Normal liegt dann im Zielbereich, laut
+                      unter −3 dBFS. Nimm danach erneut auf.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                    </p>
+                    <div class="meter thin" style="--hold: 80">
+                      <div class="meter-zone-name"><span style="--at: 47">Richtwert 47</span></div>
+                      <div
+                        class="meter-track"
+                        role="img"
+                        aria-label="Regler von 0 bis 100, eingetragene Stellung 80, Richtwert 47, Zielbereich bei Stellung 27 bis 67"
+                      >
+                        <div class="meter-zone" style="--from: 27; --to: 67"></div>
+                        <div class="meter-hold"></div>
+                      </div>
+                      <div class="meter-scale" aria-hidden="true">
+                        <span style="--at: 0">0</span><span style="--at: 80">80</span
+                        ><span style="--at: 100">100</span>
+                      </div>
+                    </div>
+                    <p class="small">
+                      <strong>Richtwert: Stellung etwa 47.</strong> Stellungen von etwa 27 bis 67
+                      führen voraussichtlich in den Zielbereich.
+                    </p>
+                  </div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="71.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 71.7">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 6.7"></div>
+                          <div class="meter-zone" style="--from: 40; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−17,0 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>Rauschabstand 39 dB</b></span>
+                    </div>
+                    <div class="take" data-row="1" data-peak="93.3">
+                      <button
+                        class="icon-btn sm is-on"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ anhalten"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M7 7h10v10H7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin warn" style="--level: 93.3">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−4,0 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>zu hoch</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="98.0">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin warn" style="--level: 98">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−1,2 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>über −3 dBFS</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
                 </div>
               </div>
             </div>
@@ -303,154 +1244,758 @@
           <div>
             <h3>Pegel zu niedrig</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Ergebnis · Runde 1</span></div>
               <div class="stage-image mic">
                 <div class="mic-stage">
-                  <div class="verdict warn">
+                  <div class="verdict">
                     <b>Pegel zu niedrig</b>
-                    <span class="value">−23,0 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter low" style="--level: 54; --hold: 61.7">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
-                    </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
-                    </div>
+                    <span class="value">−20,0 <small>dBFS normal</small></span>
                   </div>
                   <div class="todo">
-                    <b>Regler am Gerät aufdrehen</b>
+                    <b>Regler im Betriebssystem erhöhen</b>
                     <p>
-                      Um etwa 14 dB, bis die Spitzen im Zielbereich liegen. Reicht der Regler nicht
-                      aus, verringere den Abstand zum Mikrofon. Die Eingangslautstärke des
-                      Betriebssystems bleibt unverändert.
+                      Um etwa 8 dB, bis normal im Zielbereich liegt. Laut bleibt dann unter −3 dBFS.
+                      Nimm danach erneut auf.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
                     </p>
                   </div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="48.3">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 48.3">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 6.7"></div>
+                          <div class="meter-zone" style="--from: 40; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−31,0 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>Rauschabstand 25 dB</b></span>
+                    </div>
+                    <div class="take" data-row="1" data-peak="66.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin low" style="--level: 66.7">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−20,0 dBFS</span>
+                      <span class="verdict sm" data-judgment><b>zu niedrig</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="75.8">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin low" style="--level: 75.8">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−14,5 dBFS</span>
+                      <span class="verdict sm" data-judgment><b>unter −6 dBFS</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <h3>Pegel zu hoch</h3>
+            <h3>Leise zu nah am Rauschen</h3>
             <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
+              <div class="band"><span>Ergebnis · Runde 1</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Rauschabstand zu gering</b>
+                    <span class="value">−8,2 <small>dBFS normal</small></span>
+                  </div>
+                  <div class="todo">
+                    <b>Abstand zum Mikrofon verringern</b>
+                    <p>
+                      Die leise Aufnahme liegt nur 14 dB über dem Grundrauschen (−40 dBFS).
+                      Verringere den Abstand zum Mikrofon, senke danach den Regler und nimm erneut
+                      auf.
+                    </p>
+                  </div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="56.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −20 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin low" style="--level: 56.7">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 33.3"></div>
+                          <div class="meter-zone" style="--from: 66.7; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−26,0 dBFS</span>
+                      <span class="verdict sm" data-judgment><b>Rauschabstand 14 dB</b></span>
+                    </div>
+                    <div class="take" data-row="1" data-peak="86.3">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 86.3">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−8,2 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>im Zielbereich</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="92.5">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin" style="--level: 92.5">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−4,5 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>im Ziel</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Stellungen zu nah beieinander</h3>
+            <div class="stage">
+              <div class="band"><span>Ergebnis · Runde 2</span></div>
               <div class="stage-image mic">
                 <div class="mic-stage">
                   <div class="verdict warn">
                     <b>Pegel zu hoch</b>
-                    <span class="value">−2,6 <small>dBFS Spitze</small></span>
+                    <span class="value">−1,6 <small>dBFS normal</small></span>
                   </div>
-                  <div class="meter warn" style="--level: 91; --hold: 95.7">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                  <div class="todo">
+                    <b>Regler im Betriebssystem senken</b>
+                    <p>
+                      Um etwa 7 dB. Für einen Richtwert liegen die Stellungen 100 und 95 zu nah
+                      beieinander; ändere den Regler um mindestens 10.
+                      <a class="link" href="ms-settings:sound">Soundeinstellungen öffnen</a>
+                    </p>
+                    <div class="meter thin" style="--hold: 95">
+                      <div class="meter-zone-name"></div>
+                      <div
+                        class="meter-track"
+                        role="img"
+                        aria-label="Regler von 0 bis 100, eingetragene Stellung 95"
+                      >
+                        <div class="meter-hold"></div>
+                      </div>
+                      <div class="meter-scale" aria-hidden="true">
+                        <span style="--at: 0">0</span><span style="--at: 100">100</span>
+                      </div>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                  </div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="75.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 75.7">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 6.7"></div>
+                          <div class="meter-zone" style="--from: 40; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−14,6 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>Rauschabstand 41 dB</b></span>
                     </div>
+                    <div class="take" data-row="1" data-peak="97.3">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin warn" style="--level: 97.3">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−1,6 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>zu hoch</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="99.3">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin warn" style="--level: 99.3">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−0,4 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>über −3 dBFS</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Regler am Gerät</h3>
+            <div class="stage">
+              <div class="band"><span>Ergebnis · Runde 2</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict warn">
+                    <b>Pegel zu hoch</b>
+                    <span class="value">−4,0 <small>dBFS normal</small></span>
                   </div>
                   <div class="todo">
                     <b>Regler am Gerät zurückdrehen</b>
                     <p>
-                      Um etwa 6 dB, bis die Spitzen im Zielbereich liegen. Sprich dabei weiter. Die
-                      Eingangslautstärke des Betriebssystems bleibt unverändert.
+                      Um etwa 5 dB. Normal liegt dann im Zielbereich, laut unter −3 dBFS. Die
+                      Eingangslautstärke des Betriebssystems bleibt unverändert. Nimm danach erneut
+                      auf.
                     </p>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h3>Übersteuerung</h3>
-            <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
-              <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict bad">
-                    <b>Übersteuerung</b>
-                    <span class="value">0,0 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter bad" style="--level: 97; --hold: 100">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="71.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 71.7">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 6.7"></div>
+                          <div class="meter-zone" style="--from: 40; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−17,0 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>Rauschabstand 39 dB</b></span>
                     </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
+                    <div class="take" data-row="1" data-peak="93.3">
+                      <button
+                        class="icon-btn sm is-on"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ anhalten"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M7 7h10v10H7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin warn" style="--level: 93.3">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−4,0 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>zu hoch</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="98.0">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin warn" style="--level: 98">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−1,2 dBFS</span>
+                      <span class="verdict sm warn" data-judgment><b>über −3 dBFS</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
                     </div>
                   </div>
-                  <div class="todo">
-                    <b>Regler am Gerät deutlich zurückdrehen</b>
-                    <p>
-                      3 Übersteuerungen in den letzten 10 s: Das Signal ist abgeschnitten, bevor es
-                      den Rechner erreicht. Der Regler des Betriebssystems behebt das nicht.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h3>Pegel im Zielbereich</h3>
-            <div class="stage">
-              <div class="band"><span>Messung läuft · Mikrofon (USB Audio Device)</span></div>
-              <div class="stage-image mic">
-                <div class="mic-stage">
-                  <div class="verdict ok">
-                    <b>Pegel im Zielbereich</b>
-                    <span class="value">−8,4 <small>dBFS Spitze</small></span>
-                  </div>
-                  <div class="meter" style="--level: 78; --hold: 86">
-                    <div class="meter-track">
-                      <div class="meter-zone" style="--from: 80; --to: 90"></div>
-                      <div class="meter-fill"></div>
-                      <div class="meter-hold"></div>
-                    </div>
-                    <div class="meter-scale" aria-hidden="true">
-                      <span style="--at: 0">−60</span>
-                      <span style="--at: 60">−24</span>
-                      <span style="--at: 80">−12</span>
-                      <span style="--at: 90">−6</span>
-                      <span style="--at: 100">0 dBFS</span>
-                    </div>
-                  </div>
-                  <div class="todo">
-                    <b>Aussteuerung abgeschlossen</b>
-                    <p>
-                      Keine Änderung erforderlich. Reserve bis 0 dBFS: 8,4 dB.
-                      <a class="link" href="profil.html">Zum Profil</a>
-                    </p>
-                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
         <p class="mock-note">
-          <strong>Regeln der Anweisung:</strong> Der Betrag in dB folgt aus dem Abstand der Spitzen
-          zur Mitte des Zielbereichs (−9 dBFS) und ist ein Richtwert: Weder die Regler der
-          Betriebssysteme noch die Drehregler der Geräte sind in dB beschriftet. Maßgeblich ist die
-          Anzeige; sie folgt jeder Änderung sofort. Ist die Messung nicht verlässlich, weil der
-          Browser die Verstärkung selbsttätig regelt, zeigt die Bühne denselben Zustand wie im
-          Reiter „Pegel“.
+          <strong>Regeln des Ergebnisses:</strong> Jede Lautstärke hat einen Bereich: leise von 20
+          dB über dem Grundrauschen der Sprechpausen bis −12 dBFS, normal von −12 bis −6 dBFS (der
+          Zielbereich), laut von −6 bis −3 dBFS. Grün im Bereich, gelb darüber, grau darunter, rot
+          bei Übersteuerung. Für den Regler zählen normal und die beiden Grenzen (leise nicht zu nah
+          am Rauschen, laut unter −3 dBFS); liegen leise oder laut auf der anderen Seite ihres
+          Bereichs, wurde zu laut oder zu leise gelesen, und die Aufnahme lässt sich wiederholen.
+          Das Urteil der Runde nennt den dringendsten Mangel: Übersteuerung, zu hoch, zu niedrig,
+          Rauschabstand zu gering. Die Empfehlung bringt normal in die Mitte des Zielbereichs (−9
+          dBFS), aber nur so weit, dass laut unter −3 dBFS bleibt; der Betrag in dB ist ein
+          Richtwert. Der Richtwert der Stellung nimmt an, dass der Regler zwischen zwei Runden
+          gleichmäßig in dB geteilt ist; er braucht zwei Runden mit mindestens 10 Stellungen Abstand
+          und gilt nur für den Regler des Betriebssystems. Ein Wechsel des Mikrofons beginnt wieder
+          mit Runde 1.
         </p>
       </section>
+
+      <section>
+        <h2>Abschluss</h2>
+        <p class="spec">
+          Bestehen alle drei Aufnahmen, ist die Aussteuerung abgeschlossen. Das Profil entsteht mit
+          der Stellung und den drei Aufnahmen dieser Runde; eine weitere Runde ist möglich und
+          ersetzt es beim nächsten Abschluss.
+        </p>
+        <div
+          class="state-grid"
+          style="grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr))"
+        >
+          <div>
+            <h3>Pegel im Zielbereich</h3>
+            <div class="stage">
+              <div class="band"><span>Ergebnis · Runde 3</span></div>
+              <div class="stage-image mic">
+                <div class="mic-stage">
+                  <div class="verdict ok">
+                    <b>Pegel im Zielbereich</b>
+                    <span class="value">−8,6 <small>dBFS normal</small></span>
+                  </div>
+                  <div class="todo">
+                    <b>Aussteuerung abgeschlossen</b>
+                    <p>
+                      Keine Änderung erforderlich. Das Profil hält die Stellung 47 und die drei
+                      Aufnahmen fest. Testen lässt sie sich mit freiem Sprechen im Reiter
+                      <a class="link" href="pegel.html">Prüfen</a>.
+                      <a class="link" href="profil.html">Zum Profil</a>
+                    </p>
+                  </div>
+                  <div class="takes" role="group" aria-label="Aufnahmen der Runde">
+                    <div class="take" data-row="0" data-peak="64.2">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „leise“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Leise</b><small>Ziel −36 bis −12 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 64.2">
+                        <div class="meter-track">
+                          <div class="meter-floor" style="--to: 5.8"></div>
+                          <div class="meter-zone" style="--from: 39.2; --to: 80"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−21,5 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>Rauschabstand 35 dB</b></span>
+                    </div>
+                    <div class="take" data-row="1" data-peak="85.7">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „normal“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"
+                        ><b>Normal</b><small>Ziel −12 bis −6 dBFS</small></span
+                      >
+                      <div class="meter thin" style="--level: 85.7">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 80; --to: 90"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−8,6 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>im Zielbereich</b></span>
+                    </div>
+                    <div class="take" data-row="2" data-peak="92.0">
+                      <button
+                        class="icon-btn sm"
+                        type="button"
+                        data-play
+                        aria-label="Aufnahme „laut“ abspielen"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                      <span class="take-name"><b>Laut</b><small>Ziel −6 bis −3 dBFS</small></span>
+                      <div class="meter thin" style="--level: 92">
+                        <div class="meter-track">
+                          <div class="meter-zone" style="--from: 90; --to: 95"></div>
+                          <div class="meter-fill"></div>
+                        </div>
+                      </div>
+                      <span class="take-value">−4,8 dBFS</span>
+                      <span class="verdict sm ok" data-judgment><b>im Ziel</b></span>
+                    </div>
+                    <div class="take take-scale" aria-hidden="true">
+                      <span></span><span></span>
+                      <div class="meter-scale">
+                        <span style="--at: 0">−60</span>
+                        <span style="--at: 40">−36</span>
+                        <span style="--at: 60">−24</span>
+                        <span style="--at: 80">−12</span>
+                        <span style="--at: 90">−6</span>
+                        <span style="--at: 100">0</span>
+                      </div>
+                      <span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="row"><button class="btn" type="button">Erneut aufnehmen</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Seitenspalte „Ablauf“</h2>
+        <div class="side-grid">
+          <div>
+            <h3>Während der Aufnahme, Runde 2</h3>
+            <div class="side">
+              <div class="band"><span>Ablauf</span></div>
+              <div class="side-body">
+                <ol class="steps">
+                  <li class="done">
+                    <b>Ort des Reglers wählen</b>
+                    <span>Im Betriebssystem</span>
+                  </li>
+                  <li class="now">
+                    <b>Aufnahme</b>
+                    <span>leise, normal, laut, je 5 s</span>
+                  </li>
+                  <li>
+                    <b>Ergebnis</b>
+                    <span>bis der Pegel im Zielbereich liegt</span>
+                  </li>
+                </ol>
+                <label class="label" style="margin-top: auto">
+                  Stellung des Reglers
+                  <input
+                    class="field"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="80"
+                    style="width: 6rem"
+                  />
+                </label>
+                <p class="small muted">
+                  Skala 0 bis 100. Ab zwei Runden mit verschiedener Stellung nennt das Ergebnis
+                  einen Richtwert.
+                </p>
+                <dl class="facts">
+                  <div>
+                    <dt>Runde 1: 100</dt>
+                    <dd>normal −1,0 dBFS</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Ergebnis, Runde 2</h3>
+            <div class="side">
+              <div class="band"><span>Ablauf</span></div>
+              <div class="side-body">
+                <ol class="steps">
+                  <li class="done">
+                    <b>Ort des Reglers wählen</b>
+                    <span>Im Betriebssystem</span>
+                  </li>
+                  <li class="done">
+                    <b>Aufnahme</b>
+                    <span>leise, normal, laut, je 5 s</span>
+                  </li>
+                  <li class="now">
+                    <b>Ergebnis</b>
+                    <span>bis der Pegel im Zielbereich liegt</span>
+                  </li>
+                </ol>
+                <label class="label" style="margin-top: auto">
+                  Stellung des Reglers
+                  <input
+                    class="field"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="80"
+                    style="width: 6rem"
+                  />
+                </label>
+                <p class="small muted">
+                  Skala 0 bis 100. Ab zwei Runden mit verschiedener Stellung nennt das Ergebnis
+                  einen Richtwert.
+                </p>
+                <dl class="facts">
+                  <div>
+                    <dt>Runde 1: 100</dt>
+                    <dd>normal −1,0 dBFS</dd>
+                  </div>
+                  <div>
+                    <dt>Runde 2: 80</dt>
+                    <dd>normal −4,0 dBFS</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Abgeschlossen, Runde 3</h3>
+            <div class="side">
+              <div class="band"><span>Ablauf</span></div>
+              <div class="side-body">
+                <ol class="steps">
+                  <li class="done">
+                    <b>Ort des Reglers wählen</b>
+                    <span>Im Betriebssystem</span>
+                  </li>
+                  <li class="done">
+                    <b>Aufnahme</b>
+                    <span>leise, normal, laut, je 5 s</span>
+                  </li>
+                  <li class="done">
+                    <b>Ergebnis</b>
+                    <span>bis der Pegel im Zielbereich liegt</span>
+                  </li>
+                </ol>
+                <label class="label" style="margin-top: auto">
+                  Stellung des Reglers
+                  <input
+                    class="field"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="47"
+                    style="width: 6rem"
+                  />
+                </label>
+                <p class="small muted">
+                  Skala 0 bis 100. Ab zwei Runden mit verschiedener Stellung nennt das Ergebnis
+                  einen Richtwert.
+                </p>
+                <dl class="facts">
+                  <div>
+                    <dt>Runde 1: 100</dt>
+                    <dd>normal −1,0 dBFS</dd>
+                  </div>
+                  <div>
+                    <dt>Runde 2: 80</dt>
+                    <dd>normal −4,0 dBFS</dd>
+                  </div>
+                  <div>
+                    <dt>Runde 3: 47</dt>
+                    <dd>normal −8,6 dBFS</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Regler am Gerät</h3>
+            <div class="side">
+              <div class="band"><span>Ablauf</span></div>
+              <div class="side-body">
+                <ol class="steps">
+                  <li class="done">
+                    <b>Ort des Reglers wählen</b>
+                    <span>Am Audiointerface oder Mikrofon</span>
+                  </li>
+                  <li class="done">
+                    <b>Aufnahme</b>
+                    <span>leise, normal, laut, je 5 s</span>
+                  </li>
+                  <li class="now">
+                    <b>Ergebnis</b>
+                    <span>bis der Pegel im Zielbereich liegt</span>
+                  </li>
+                </ol>
+                <label class="label" style="margin-top: auto">
+                  Stellung des Reglers
+                  <input class="field" type="text" value="1 Uhr" />
+                </label>
+                <p class="small muted">Wird mit jeder Runde vermerkt und steht im Profil.</p>
+                <dl class="facts">
+                  <div>
+                    <dt>Runde 1: 3 Uhr</dt>
+                    <dd>normal −1,0 dBFS</dd>
+                  </div>
+                  <div>
+                    <dt>Runde 2: 1 Uhr</dt>
+                    <dd>normal −4,0 dBFS</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section>
         <h2>Hilfe in der Textspalte</h2>
         <p class="spec">

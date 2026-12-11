@@ -15,7 +15,9 @@ direction. It is meant for anyone who speaks into a microphone (calls, recording
 level right before it counts. The sound never leaves the browser.
 
 The design is in the mockups in [`docs/mockups/`](docs/mockups/index.html); they are the
-specification until the tabs are built.
+specification until the tabs are built. The tab "Aussteuern" is being rebuilt as a loop of
+recordings and results, planned step by step in
+[`docs/plan-adjusting-in-rounds.md`](docs/plan-adjusting-in-rounds.md).
 
 ## 2. User interface
 
