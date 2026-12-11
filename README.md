@@ -4,7 +4,7 @@
 measures the level the microphone delivers to the browser, judges it against the target range for
 speech and shows the peak, the mean and the noise.
 
-![The tab "Adjust level" of mic_gradr while measuring speech in the target range](docs/preview.png)
+![The tab "Adjust level" of mic_gradr after the level of the speech was adjusted](docs/preview.png)
 
 **Open the app: <https://avalax.github.io/mic_gradr/>**
 
@@ -19,11 +19,15 @@ Everything runs in your browser. The sound never leaves your computer.
 
 1. **Start the measurement** with the switch at the top right and allow the browser to use the
    microphone.
-2. **Speak** in your usual volume and at your usual distance from the microphone. The tab "Adjust
-   level" names the verdict: level in the target range, too high, too low or clipped.
-3. **Change the input volume** of your operating system or the gain of your audio interface until the
-   verdict reads "Level in the target range". The display follows every change at once.
-4. The tab **"Level"** shows all measured values: the held peak, the mean, the noise floor, the
+2. **Choose where the input volume is set:** in the operating system, or on the audio interface or
+   the microphone. The app remembers the choice for each microphone.
+3. **Read the text aloud** that the tab "Adjust level" shows, in your usual volume and at your usual
+   distance from the microphone. The tab names the verdict and which control to change, in which
+   direction and by about how much.
+4. **Change the control** until the verdict reads "Level in the target range". The display follows
+   every change at once. When the peaks stay in the target range for 10 s, the tab reads "Level
+   adjusted".
+5. The tab **"Level"** shows all measured values: the held peak, the mean, the noise floor, the
    signal-to-noise ratio, the clippings and the headroom to 0 dBFS.
 
 The target range for speech: peaks between −12 and −6 dBFS, the mean between −24 and −16 dBFS.
@@ -32,6 +36,9 @@ The target range for speech: peaks between −12 and −6 dBFS, the mean between
 
 **Why does the app not read the input volume of my operating system?** A browser can neither read
 nor change it. The app measures its effect on the level instead.
+
+**Where is the control of my operating system?** The tab "Adjust level" names the way to it for
+Windows, macOS and Linux. On Windows a link opens the sound settings.
 
 **What does "Measurement not reliable" mean?** The browser processes the signal (automatic gain
 control, noise or echo suppression) although the app asked for the signal as it is. The level shown
@@ -48,7 +55,7 @@ adds its number.
 ## Known limits
 
 - The guide values in dB are approximate: neither the controls of the operating systems nor the knobs
-  of audio interfaces are marked in dB.
+  of audio interfaces are marked in dB. The display decides.
 
 ## License
 

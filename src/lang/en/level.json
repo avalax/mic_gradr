@@ -10,6 +10,7 @@
     "inTarget": "Level in the target range"
   },
   "peakUnit": "dBFS peak",
+  "snrUnit": "dB",
   "meter": {
     "label": "Peak level",
     "target": "Target range",
@@ -43,5 +44,17 @@
     "db": "{value} dB",
     "none": "–",
     "reset": "Reset values"
+  },
+  "clipsInWindow": {
+    "one": "1 clipping in the last {seconds} s",
+    "other": "{count} clippings in the last {seconds} s"
+  },
+  "advice": {
+    "noSignal": "The microphone delivers silence. Check whether it is muted on the device or in the operating system.",
+    "tooLow": "The peaks lie {value} dB below the target range. Raise the input volume or move closer to the microphone.",
+    "tooHigh": "The peaks lie {value} dB above the target range; loud passages clip. Lower the input volume.",
+    "clipping": "{clips}: the signal is cut off. Lower the input volume by at least {value} dB.",
+    "noiseTooHigh": "The peaks lie in the target range, but the noise floor at {value} dBFS. Move closer to the microphone and then lower the input volume.",
+    "unreliable": "The browser processes the signal by itself (gain control, noise or echo suppression) and cannot be switched off here. The level shown is not the one of the microphone input."
   }
 }

@@ -4,8 +4,8 @@ import { computed, ref, shallowRef } from 'vue';
 import { t } from '../lang';
 import { addBlock, emptyMeter, historyOf, readMeter } from '../level/meter';
 import type { Meter } from '../level/meter';
-import { judge, SPEECH_TARGET } from '../level/verdict';
-import type { Verdict } from '../level/verdict';
+import { adjustment, judge, SPEECH_TARGET } from '../level/verdict';
+import type { Adjustment, Signal, Verdict } from '../level/verdict';
 
 import { createBrowserMicrophone } from './browser-microphone';
 import { browserAudio, createAudioTap } from './level-tap';
@@ -32,6 +32,9 @@ export type MeasureStatus = 'idle' | 'starting' | 'live' | 'error';
 
 const HISTORY_SLOTS = 100;
 
+// The level is adjusted once the verdict stayed "in the target range" this long without a break.
+export const ADJUSTED_AFTER_SECONDS = 10;
+
 function isProcessed(facts: TrackFacts | null): boolean {
   return (
     facts !== null &&
@@ -52,12 +55,25 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   const readings = computed(() => readMeter(meter.value));
   // The peaks of the last 10 s, in slots of 100 ms.
   const history = computed(() => historyOf(meter.value, HISTORY_SLOTS));
+  const signal = computed<Signal>(() => (isProcessed(facts.value) ? 'processed' : 'raw'));
   // The verdict on the running measurement; null while nothing is measured.
   const verdict = computed<Verdict | null>(() =>
-    status.value === 'live'
-      ? judge(readings.value, SPEECH_TARGET, isProcessed(facts.value) ? 'processed' : 'raw')
-      : null,
+    status.value === 'live' ? judge(readings.value, SPEECH_TARGET, signal.value) : null,
   );
+  // What to change at the control, as a guide value.
+  const change = computed<Adjustment>(() =>
+    adjustment(readings.value, SPEECH_TARGET, signal.value),
+  );
+  // Audio time since the verdict last turned to "in the target range"; 0 outside of it.
+  const secondsInTarget = ref(0);
+  const adjusted = computed(
+    () => verdict.value === 'inTarget' && secondsInTarget.value >= ADJUSTED_AFTER_SECONDS,
+  );
+  // The measured microphone; null while none is measured or the browser does not tell it.
+  const deviceId = computed(() => {
+    const id = facts.value?.deviceId ?? '';
+    return id === '' ? null : id;
+  });
   // The name of the measured microphone; empty while the browser does not tell it.
   const deviceLabel = computed(
     () => devices.value.find((device) => device.id === facts.value?.deviceId)?.label ?? '',
@@ -115,7 +131,7 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     const isCurrent = (): boolean => current === attempt;
     status.value = 'starting';
     errorCode.value = null;
-    meter.value = emptyMeter();
+    resetValues();
     try {
       const opened = await holder.api.open(null, () => {
         if (isCurrent()) {
@@ -130,6 +146,7 @@ export const useMicrophoneStore = defineStore('microphone', () => {
       facts.value = opened.facts;
       const reading = await holder.tap(opened.stream, (levels, seconds) => {
         meter.value = addBlock(meter.value, levels, seconds);
+        secondsInTarget.value = verdict.value === 'inTarget' ? secondsInTarget.value + seconds : 0;
       });
       if (!isCurrent()) {
         reading.stop();
@@ -149,6 +166,7 @@ export const useMicrophoneStore = defineStore('microphone', () => {
   // Forgets what was measured so far; a running measurement goes on from now.
   function resetValues(): void {
     meter.value = emptyMeter();
+    secondsInTarget.value = 0;
   }
 
   // A measurement that is off has nothing to report: the error of a failed start goes with it.
@@ -166,6 +184,9 @@ export const useMicrophoneStore = defineStore('microphone', () => {
     readings,
     history,
     verdict,
+    adjustment: change,
+    adjusted,
+    deviceId,
     deviceLabel,
     start,
     stop,

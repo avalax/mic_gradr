@@ -5,10 +5,13 @@ import type { Locator, Page } from '@playwright/test';
 export class AppPage {
   readonly measureToggle: Locator;
   readonly verdict: Locator;
+  // The title of the instruction under the meter of the tab "Adjust level".
+  readonly instruction: Locator;
 
   constructor(readonly page: Page) {
     this.measureToggle = page.getByTestId('measure-toggle');
     this.verdict = page.getByTestId('verdict');
+    this.instruction = page.getByTestId('instruction-title');
   }
 
   async open(): Promise<void> {

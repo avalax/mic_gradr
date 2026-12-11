@@ -51,6 +51,46 @@ describe('useMicrophoneStore', () => {
     expect(store.verdict).toBe('unreliable');
   });
 
+  it('names the change at the control as a guide value', async () => {
+    const { store, tap } = setup();
+    await store.start();
+    tap.speak(3, -2, -14);
+    expect(store.adjustment).toEqual({ direction: 'lower', decibels: 7, atLeast: false });
+  });
+
+  it('counts the level as adjusted after 10 s in the target range without a break', async () => {
+    const { store, tap } = setup();
+    await store.start();
+    tap.speak(9.8, -8, -20);
+    expect(store.verdict).toBe('inTarget');
+    expect(store.adjusted).toBe(false);
+    tap.speak(0.4, -8, -20);
+    expect(store.adjusted).toBe(true);
+    // Leaving the target range starts the count afresh.
+    tap.speak(4, -2, -14);
+    expect(store.adjusted).toBe(false);
+    tap.speak(4, -8, -20);
+    expect(store.verdict).toBe('inTarget');
+    expect(store.adjusted).toBe(false);
+    tap.speak(10, -8, -20);
+    store.resetValues();
+    tap.speak(3, -8, -20);
+    expect(store.adjusted).toBe(false);
+  });
+
+  it('names the measured microphone only while it is measured and the browser tells it', async () => {
+    const { store } = setup();
+    expect(store.deviceId).toBeNull();
+    await store.start();
+    expect(store.deviceId).toBe('usb');
+    store.stop();
+    expect(store.deviceId).toBeNull();
+    setActivePinia(createPinia());
+    const hidden = setup({ deviceId: '' }).store;
+    await hidden.start();
+    expect(hidden.deviceId).toBeNull();
+  });
+
   it('keeps the peaks of the last 10 s as a history and forgets the values on request', async () => {
     const { store, tap } = setup();
     await store.start();

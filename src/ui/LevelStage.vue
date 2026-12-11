@@ -8,7 +8,11 @@ import { useMicrophoneStore } from '../microphone/microphone-store';
 // The stage of the tabs that show the level: the band names the state of the measurement and is
 // always there, so that the stage never moves when the measurement starts. Below it the running
 // measurement (the slot), or before it and after an error a dashed placeholder with the state or
-// the error. It is as large as the height of the window allows, and the same on every tab.
+// the error. It is as large as the height of the window allows, and the same on every tab. While
+// measuring, a hint over the bottom edge says how to speak; the content leaves room for it. Before
+// the measurement the placeholder names what the tab needs the microphone for.
+defineProps<{ hint: string; placeholder: string }>();
+
 const { t } = useI18n();
 const { status, errorCode, errorMessage, verdict, deviceLabel } = storeToRefs(useMicrophoneStore());
 
@@ -40,10 +44,18 @@ const band = computed(() => {
     </div>
     <div
       v-if="verdict !== null"
-      class="flex aspect-video flex-col justify-center gap-5 rounded-b border border-t-0 border-zinc-300 bg-zinc-50 px-8 py-6"
+      class="relative flex aspect-video flex-col justify-center gap-5 rounded-b border border-t-0 border-zinc-300 bg-zinc-50 px-8 pb-16 pt-6"
       data-testid="stage-live"
     >
       <slot :verdict="verdict"></slot>
+      <div class="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center text-center">
+        <p
+          class="max-w-xl rounded-md bg-zinc-950/75 px-3 py-1.5 text-xs leading-snug text-white"
+          data-testid="stage-hint"
+        >
+          {{ hint }}
+        </p>
+      </div>
     </div>
     <div
       v-else
@@ -58,7 +70,7 @@ const band = computed(() => {
       >
         {{ errorMessage }}
       </p>
-      <p v-else>{{ t('microphone.placeholder') }}</p>
+      <p v-else>{{ placeholder }}</p>
     </div>
   </div>
 </template>

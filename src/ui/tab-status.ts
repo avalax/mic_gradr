@@ -1,6 +1,6 @@
 import { t } from '../lang';
 import { formatDecimal } from '../lang/format';
-import type { Verdict } from '../level/verdict';
+import type { Adjustment, Verdict } from '../level/verdict';
 
 export type StatusLevel = 'off' | 'bad' | 'warn' | 'ok';
 
@@ -27,19 +27,40 @@ const VERDICT_STATUS: Readonly<Record<Verdict, { level: StatusLevel; fill: numbe
   noSpeech: { level: 'off', fill: 0 },
 };
 
-// The tab "Adjust level": the verdict of the running measurement, or that nothing is measured.
-export function adjustStatus(verdict: Verdict | null): TabStatus {
+// The quality of a verdict on the mini scale and beside it.
+export function verdictStatus(verdict: Verdict): { level: StatusLevel; fill: number } {
+  return VERDICT_STATUS[verdict];
+}
+
+// The tab "Adjust level": what to change at the control, once the verdict says so, and that the
+// level is adjusted; otherwise the verdict, or that nothing is measured.
+export function adjustStatus(
+  verdict: Verdict | null,
+  change: Adjustment,
+  adjusted: boolean,
+): TabStatus {
   if (verdict === null) {
     return { level: 'off', fill: 0, text: t('app.status.noMeasurement') };
   }
-  return { ...VERDICT_STATUS[verdict], text: t(`level.verdicts.${verdict}`) };
+  const status = verdictStatus(verdict);
+  if (adjusted) {
+    return { ...status, text: t('app.status.adjusted') };
+  }
+  if (change.direction === 'none') {
+    return { ...status, text: t(`level.verdicts.${verdict}`) };
+  }
+  const key = change.direction === 'raise' ? 'raise' : change.atLeast ? 'lowerAtLeast' : 'lower';
+  return { ...status, text: t(`app.status.${key}`, { value: change.decibels }) };
 }
 
 // The tab "Level": the peak the verdict is about and the verdict in short, once there is speech.
 export function levelStatus(verdict: Verdict | null, peak: number | null): TabStatus {
-  const status = adjustStatus(verdict);
-  if (verdict === null || peak === null) {
-    return status;
+  if (verdict === null) {
+    return { level: 'off', fill: 0, text: t('app.status.noMeasurement') };
+  }
+  const status = verdictStatus(verdict);
+  if (peak === null) {
+    return { ...status, text: t(`level.verdicts.${verdict}`) };
   }
   const text = t('app.status.peak', {
     value: formatDecimal(peak, 0),

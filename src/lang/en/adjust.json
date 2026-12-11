@@ -1,7 +1,99 @@
 {
   "intro": {
-    "purpose": "The display names the level the microphone delivers to the browser. For speech the peaks lie in the target range between −12 and −6 dBFS.",
-    "howTo": "Speak in your usual volume and at your usual distance from the microphone. The display follows every change at once."
+    "choose": "Choose where the input volume is set, and read the text aloud. The display names in which direction to change the control, and follows the change at once.",
+    "finish": "Change the control until the verdict reads “Level in the target range”. The level is then adjusted."
   },
-  "privacy": "The sound does not leave the browser."
+  "sample": {
+    "title": "Text to read aloud",
+    "text": "The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak."
+  },
+  "hint": "Read the text aloud in your usual volume and at your usual distance from the microphone.",
+  "placeholder": "Adjusting the level needs access to the microphone.",
+  "privacy": "The sound does not leave the browser.",
+  "place": {
+    "question": "Where is the input volume set?",
+    "os": {
+      "label": "In the operating system",
+      "detail": "Control in the sound settings",
+      "hint": "Built-in microphone, headset, USB microphone without a control of its own"
+    },
+    "device": {
+      "label": "On the audio interface or microphone",
+      "detail": "Knob on the device",
+      "hint": "The input volume of the operating system stays as it is."
+    }
+  },
+  "steps": {
+    "band": "Steps",
+    "place": "Choose the place of the control",
+    "read": "Read the text aloud",
+    "noSpeech": "no speech yet",
+    "peak": "Peak {value} dBFS",
+    "change": "Change the control",
+    "untilTarget": "until the level lies in the target range"
+  },
+  "instruction": {
+    "openSettings": "Open the sound settings",
+    "os": {
+      "noSignal": {
+        "title": "Check the muting",
+        "text": "The microphone delivers silence. Check whether it is muted on the device or in the operating system, and whether the control stands above 0."
+      },
+      "tooLow": {
+        "title": "Raise the control in the operating system",
+        "text": "By about {value} dB, until the peaks lie in the target range. If the control already stands at 100, move closer to the microphone."
+      },
+      "tooHigh": {
+        "title": "Lower the control in the operating system",
+        "text": "By about {value} dB, until the peaks lie in the target range. Keep speaking meanwhile."
+      },
+      "clipping": {
+        "title": "Lower the control in the operating system clearly",
+        "text": "{clips}: the signal is cut off. Lower it by at least {value} dB."
+      }
+    },
+    "device": {
+      "noSignal": {
+        "title": "Check the connection and the control",
+        "text": "The microphone delivers silence. Check the cable, the muting on the device and, for a condenser microphone, the phantom power (48 V)."
+      },
+      "tooLow": {
+        "title": "Turn up the knob on the device",
+        "text": "By about {value} dB, until the peaks lie in the target range. If the knob does not reach, move closer to the microphone. The input volume of the operating system stays as it is."
+      },
+      "tooHigh": {
+        "title": "Turn down the knob on the device",
+        "text": "By about {value} dB, until the peaks lie in the target range. Keep speaking meanwhile. The input volume of the operating system stays as it is."
+      },
+      "clipping": {
+        "title": "Turn down the knob on the device clearly",
+        "text": "{clips}: the signal is cut off before it reaches the computer. The control of the operating system does not mend that."
+      }
+    },
+    "holding": {
+      "title": "No change needed",
+      "text": "Keep speaking. When the peaks stay in the target range for {seconds} s, the level is adjusted."
+    },
+    "adjusted": {
+      "title": "Level adjusted",
+      "text": "No change needed. Headroom to 0 dBFS: {value} dB."
+    }
+  },
+  "help": {
+    "title": "Where the control of the operating system is",
+    "systems": "Operating system",
+    "device": "The level is set with the knob on the device, mostly labelled “Gain”. The control of the operating system stays as it is; where it is stands here for checking.",
+    "names": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "paths": {
+      "windows": "Settings › System › Sound › Input › choose the microphone › Input volume.",
+      "macos": "System Settings › Sound › Input › choose the microphone › Input volume.",
+      "linux": "Settings › Sound › Input › choose the microphone › Volume (GNOME); otherwise in the volume control of the desktop under “Input devices”."
+    },
+    "noAccess": "A browser can neither read nor change this control.",
+    "conference": "Conferencing programs may change the control by themselves. If the level changes without your doing, switch off the automatic adjustment of the microphone there."
+  }
 }
