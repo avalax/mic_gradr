@@ -95,7 +95,7 @@ export const useProfileStore = defineStore('profile', () => {
       peak: usual.peak,
       mean: usual.mean,
       snr: snrOf(usual),
-      controlPosition: adjust.controlPosition.trim(),
+      controlPosition: completion.position,
       adjustedAt: new Date().toISOString(),
       recordings: { quiet: quiet.recording, usual: usual.recording, loud: loud.recording },
     });

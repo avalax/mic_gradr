@@ -5,10 +5,11 @@ import { useI18n } from 'vue-i18n';
 
 import { useAdjustStore } from '../adjust/adjust-store';
 import { useRoundStore } from '../adjust/round-store';
+import type { ShownRound } from '../adjust/round-store';
 import { formatDecimal } from '../lang/format';
 import { scalePosition } from '../level/decibel';
 import { LOUDNESSES, QUIET_ABOVE_NOISE_DB } from '../level/round';
-import type { RoundResult, RoundVerdict, Takes } from '../level/round';
+import type { RoundVerdict } from '../level/round';
 import { peakAt } from '../level/sample-tail';
 
 import { LINK_BUTTON, TEXT_BUTTON } from './control-styles';
@@ -24,12 +25,14 @@ import {
   roundInstructionOf,
 } from './round-view';
 import { usePlayback } from './playback';
+import PositionScale from './PositionScale.vue';
 
-// Step 2 of a round: the verdict of the round and what to do, then one row per recording with its
+// Step 2 of a round: the verdict of the round and what to do, with the estimate of the position of
+// the control on its scale once two rounds give one; then one row per recording with its
 // peak against its own range and its judgment. ▷ plays a recording; while it plays, its bar follows
 // the sound. "Record again" starts the next round; a recording read too loud or too quiet is recorded
 // anew on its own.
-const props = defineProps<{ takes: Takes; result: RoundResult }>();
+const props = defineProps<{ round: ShownRound }>();
 defineEmits<{ goto: ['pegel' | 'profil'] }>();
 
 const { t } = useI18n();
@@ -50,7 +53,7 @@ const TICKS = [-60, -36, -24, -12, -6, 0] as const;
 const percent = (value: number): string => `${String(value)}%`;
 
 const view = computed(() => {
-  const { takes, result: judged } = props;
+  const { takes, result: judged, position: noted, estimate } = props.round;
   const rows = LOUDNESSES.map((loudness) => {
     const take = takes[loudness];
     const range = judged.ranges[loudness];
@@ -76,7 +79,9 @@ const view = computed(() => {
   return {
     verdict: judged.verdict,
     peak: formatDecimal(takes.usual.peak),
-    instruction: roundInstructionOf(judged, takes, gainPlace.value, system),
+    instruction: roundInstructionOf(judged, takes, gainPlace.value, system, estimate),
+    estimate,
+    position: noted,
     retake: judged.retake,
     rows,
   };
@@ -113,12 +118,30 @@ const view = computed(() => {
             {{ t('adjust.help.openSettings') }}
           </a>
         </p>
+        <template v-if="view.estimate !== null">
+          <PositionScale class="mt-2" :estimate="view.estimate" />
+          <p v-if="view.estimate.kind === 'estimate'" class="text-xs" data-testid="estimate-text">
+            <b class="font-semibold">{{
+              t('adjust.estimate.title', { estimate: view.estimate.estimate })
+            }}</b>
+            {{ t('adjust.estimate.range', { from: view.estimate.from, to: view.estimate.to }) }}
+          </p>
+        </template>
       </template>
       <template v-else>
         <b class="mb-0.5 block text-lg font-semibold text-zinc-900" data-testid="instruction-title">
           {{ t('adjust.result.instruction.doneTitle') }}
         </b>
-        <i18n-t keypath="adjust.result.instruction.done" tag="p" scope="global">
+        <i18n-t
+          :keypath="
+            view.position === ''
+              ? 'adjust.result.instruction.done'
+              : 'adjust.result.instruction.donePosition'
+          "
+          tag="p"
+          scope="global"
+        >
+          <template #position>{{ view.position }}</template>
           <template #check>
             <button
               type="button"

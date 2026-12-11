@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { judgeRound } from '../level/round';
 import type { Takes } from '../level/round';
+import type { Estimate } from '../adjust/estimate';
 import { SPEECH_TARGET } from '../level/verdict';
 import { sampleTake, sampleTakes } from '../test-support/takes';
 
@@ -46,7 +47,7 @@ describe('judgmentOf', () => {
 
 describe('roundInstructionOf', () => {
   const instruction = (takes: Takes, place: 'os' | 'device' = 'os') =>
-    roundInstructionOf(judgeRound(takes, SPEECH_TARGET), takes, place, 'windows');
+    roundInstructionOf(judgeRound(takes, SPEECH_TARGET), takes, place, 'windows', null);
 
   it('names the control, the direction and the amount, and opens the settings on Windows', () => {
     expect(instruction(sampleTakes(-17, -4, -1.2))).toEqual({
@@ -63,10 +64,34 @@ describe('roundInstructionOf', () => {
     });
   });
 
+  it('names the position the estimate leads to, or the positions too close for one', () => {
+    const takes = sampleTakes(-17, -4, -1.2);
+    const estimated = (estimate: Estimate) =>
+      roundInstructionOf(judgeRound(takes, SPEECH_TARGET), takes, 'os', 'windows', estimate)?.text;
+    expect(estimated({ kind: 'estimate', position: 80, estimate: 47, from: 27, to: 67 })).toBe(
+      'Um etwa 5 dB, auf Stellung etwa 47. Normal liegt dann im Zielbereich, laut unter −3 dBFS. Nimm danach erneut auf.',
+    );
+    expect(estimated({ kind: 'tooClose', position: 95, other: 100 })).toBe(
+      'Um etwa 5 dB. Für einen Richtwert liegen die Stellungen 100 und 95 zu nah beieinander; ändere den Regler um mindestens 10.',
+    );
+    const low = sampleTakes(-31, -20, -14.5);
+    expect(
+      roundInstructionOf(judgeRound(low, SPEECH_TARGET), low, 'os', 'linux', {
+        kind: 'estimate',
+        position: 30,
+        estimate: 85,
+        from: 75,
+        to: 95,
+      })?.text,
+    ).toBe(
+      'Um etwa 11 dB, auf Stellung etwa 85. Normal liegt dann im Zielbereich, laut bleibt unter −3 dBFS. Nimm danach erneut auf.',
+    );
+  });
+
   it('counts the clippings of the round', () => {
     const one = { ...sampleTakes(-20, -9, 0), loud: sampleTake(0, { clips: 1 }) };
     expect(instruction(one)?.text).toBe(
-      '1 Übersteuerung beim Aufnehmen: Das Signal ist abgeschnitten. Senke um mindestens 3 dB und nimm erneut auf.',
+      '1 Übersteuerung beim Aufnehmen: Das Signal ist abgeschnitten. Senke um mindestens 3 dB, trage die neue Stellung ein und nimm erneut auf.',
     );
     const two = { ...one, usual: sampleTake(-1, { clips: 1 }) };
     expect(instruction(two, 'device')).toMatchObject({

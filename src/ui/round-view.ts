@@ -1,8 +1,11 @@
 import type { GainPlace } from '../adjust/adjust-store';
+import { MIN_APART } from '../adjust/estimate';
+import type { Estimate } from '../adjust/estimate';
 import { t } from '../lang';
 import { formatDecimal } from '../lang/format';
 import { LOUD_LIMIT_DB, QUIET_ABOVE_NOISE_DB } from '../level/round';
 import type { Loudness, Place, Range, RoundResult, Takes } from '../level/round';
+import type { Adjustment } from '../level/verdict';
 
 import type { OperatingSystem } from './operating-system';
 
@@ -73,6 +76,25 @@ function clipsText(count: number): string {
   return count === 1 ? t('adjust.result.clips.one') : t('adjust.result.clips.other', { count });
 }
 
+// The change at the control in words: with the position the estimate leads to, or with the two
+// positions too close for an estimate.
+function changeText(change: Adjustment, estimate: Estimate | null): string {
+  const limit = whole(LOUD_LIMIT_DB);
+  const value = change.decibels;
+  if (estimate === null) {
+    return t(`adjust.result.instruction.${change.direction as 'lower' | 'raise'}`, {
+      value,
+      limit,
+    });
+  }
+  if (estimate.kind === 'tooClose') {
+    const { position, other } = estimate;
+    return t('adjust.result.instruction.tooClose', { value, position, other, apart: MIN_APART });
+  }
+  const key = change.direction === 'raise' ? 'raiseTo' : 'lowerTo';
+  return t(`adjust.result.instruction.${key}`, { value, limit, position: estimate.estimate });
+}
+
 // What to do after a round, in the words of the place of the control. The completed adjustment has
 // a text of its own with its links, which the result view writes.
 export function roundInstructionOf(
@@ -80,6 +102,7 @@ export function roundInstructionOf(
   takes: Takes,
   place: GainPlace,
   system: OperatingSystem,
+  estimate: Estimate | null,
 ): RoundInstruction | null {
   const { verdict, change, ranges, retake } = result;
   const settingsLink = place === 'os' && system === 'windows';
@@ -104,12 +127,9 @@ export function roundInstructionOf(
         settingsLink: false,
       };
     }
-    const limit = whole(LOUD_LIMIT_DB);
     return {
       title: t(`adjust.result.instruction.${place}.${change.direction}`),
-      text:
-        t(`adjust.result.instruction.${change.direction}`, { value: change.decibels, limit }) +
-        note,
+      text: changeText(change, estimate) + note,
       settingsLink,
     };
   }

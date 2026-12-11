@@ -28,9 +28,12 @@
     "recordDetail": "quiet, usual, loud, {seconds} s each",
     "result": "Result",
     "untilTarget": "until the level lies in the target range",
-    "position": "Position of the control (optional)",
-    "positionNote": "With the completion the {profile} comes into being; it takes over this entry.",
-    "profileLink": "profile"
+    "position": "Position of the control",
+    "positionOs": "Scale 0 to 100. From two rounds whose positions lie at least {apart} apart, the result names a guide position.",
+    "positionDevice": "Noted with each round and kept in the profile.",
+    "notes": "Rounds",
+    "note": "Round {round}: {position}",
+    "notePeak": "usual {value} dBFS"
   },
   "band": {
     "recording": "Recording · round {round} · {device}",
@@ -108,7 +111,7 @@
       },
       "lower": "By about {value} dB. Usual then lies in the target range, loud below {limit} dBFS. Record again afterwards.",
       "raise": "By about {value} dB, until usual lies in the target range. Loud then stays below {limit} dBFS. Record again afterwards.",
-      "clipping": "{clips} while recording: the signal is cut off. Lower it by at least {value} dB and record again.",
+      "clipping": "{clips} while recording: the signal is cut off. Lower it by at least {value} dB, enter the new position and record again.",
       "deviceNote": "The input volume of the operating system stays as it is.",
       "spreadTitle": "Read loud a little quieter",
       "spread": "Usual and loud lie too far apart to bring both into their range. Read loud a little quieter and record again.",
@@ -120,7 +123,11 @@
       "doneTitle": "Level adjusted",
       "done": "No change needed. The profile keeps the three recordings. Test them by speaking freely in the tab {check}.",
       "checkLink": "Check level",
-      "toProfile": "To the profile"
+      "toProfile": "To the profile",
+      "lowerTo": "By about {value} dB, to position about {position}. Usual then lies in the target range, loud below {limit} dBFS. Record again afterwards.",
+      "raiseTo": "By about {value} dB, to position about {position}. Usual then lies in the target range, loud stays below {limit} dBFS. Record again afterwards.",
+      "tooClose": "By about {value} dB. For a guide position the positions {other} and {position} lie too close together; change the control by at least {apart}.",
+      "donePosition": "No change needed. The profile keeps the position {position} and the three recordings. Test them by speaking freely in the tab {check}."
     },
     "clips": {
       "one": "1 clipping",
@@ -150,5 +157,12 @@
   "play": {
     "start": "Play the recording “{loudness}”",
     "stop": "Stop the recording “{loudness}”"
+  },
+  "estimate": {
+    "mark": "Guide {estimate}",
+    "scale": "Control from 0 to 100, entered position {position}",
+    "scaleEstimate": "Control from 0 to 100, entered position {position}, guide position {estimate}, target range at positions {from} to {to}",
+    "title": "Guide position: about {estimate}.",
+    "range": "Positions from about {from} to {to} are expected to lead into the target range."
   }
 }

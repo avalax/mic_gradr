@@ -35,7 +35,7 @@ test.describe('Profile', () => {
 
     await app.openTab('Aussteuern');
     await app.chooseRecordingSeconds('3 s');
-    await app.page.getByTestId('control-position').fill('Regler auf 2 Uhr');
+    await app.page.getByTestId('control-position').fill('47');
     await app.startMeasurement();
     await app.record('quiet');
     await setSyntheticPeak(app.page, -8);
@@ -48,7 +48,7 @@ test.describe('Profile', () => {
     const position = app.page.locator(
       '[data-testid="profile-facts"] [data-fact="controlPosition"]',
     );
-    await expect(position).toHaveText('Regler auf 2 Uhr');
+    await expect(position).toHaveText('47');
     await expect(app.page.locator('[data-fact="peak"]')).toContainText('im Zielbereich');
     // The profile keeps the three recordings of the round, and the file takes them.
     const recording = app.page.locator('[data-testid="project-facts"] [data-fact="recording"]');
@@ -71,13 +71,13 @@ test.describe('Profile', () => {
     // The profile stays in the browser, with its sound.
     await app.page.reload();
     await app.openTab('Profil');
-    await expect(position).toHaveText('Regler auf 2 Uhr');
+    await expect(position).toHaveText('47');
     await expect(recording).toHaveText(included);
 
     // A loaded project replaces it.
-    const changed = text.replace('Regler auf 2 Uhr', '47');
+    const changed = text.replace('"controlPosition": "47"', '"controlPosition": "52"');
     await app.loadProject(changed, 'mein-projekt.json');
-    await expect(position).toHaveText('47');
+    await expect(position).toHaveText('52');
     await expect(recording).toHaveText(included);
     await expect(app.page.getByTestId('project-message')).toHaveCount(0);
 
