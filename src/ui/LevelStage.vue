@@ -8,9 +8,10 @@ import { useMicrophoneStore } from '../microphone/microphone-store';
 // The stage of the tabs that show the level: the band names the state of the measurement and is
 // always there, so that the stage never moves when the measurement starts. Below it the running
 // measurement (the slot), or before it and after an error a dashed placeholder with the state or
-// the error. It is as large as the height of the window allows, and the same on every tab. While
-// measuring, a hint over the bottom edge says how to speak; the content leaves room for it. Before
-// the measurement the placeholder names what the tab needs the microphone for.
+// the error. It is as wide as the height of the window allows at 16:9, never wider than its track,
+// and the same on every tab; the tab gives its work area that width and the text column the rest.
+// While measuring, a hint over the bottom edge says how to speak; the content leaves room for it.
+// Before the measurement the placeholder names what the tab needs the microphone for.
 // A tab may name the measurement in the band its own way (`liveBand`), and may go without a hint.
 const props = defineProps<{ hint?: string | undefined; placeholder: string; liveBand?: string }>();
 
@@ -36,7 +37,7 @@ const band = computed(() => {
 </script>
 
 <template>
-  <div class="w-full min-w-0 max-w-[calc((100vh-15rem)*16/9)]">
+  <div class="w-[calc((100vh-15rem)*16/9)] min-w-0 max-w-full">
     <div
       class="rounded-t border-b-(length:--band-line) border-zinc-700 bg-zinc-200 px-1 py-1.5 text-center text-[11px] font-semibold leading-tight text-zinc-800"
       data-testid="stage-band"

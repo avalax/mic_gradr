@@ -28,7 +28,11 @@ them; where the app goes beyond them, the sections below say so.
   bars where the result has a quality (`src/ui/tab-status.ts`). Each tab is as wide as its longest
   text, so the tabs do not move when a text changes; the arrow keys move between them (WAI-ARIA
   tabs), as they do in every row of chips.
-- **Same frame on every tab:** the work area on the left and the text column on the right. Controls
+- **Same frame on every tab:** the work area on the left and the text column on the right. As in the
+  mockups, the work area is as wide as its stage, which is as wide as the height of the window
+  allows at 16:9, and the text column takes the rest, at least 16rem; the profile has two cards
+  instead. A text column of up to 24rem, as the starter had, left the stage at a window of 1280 px
+  so narrow that the rows of the result lost their scale. Controls
   share one look: one icon button, one text button, one link, one focus ring (`src/style.css`) and
   one gray scale that keeps its order in the dark appearance, with one surface color (`bg-surface`).
   An action whose control goes away with it hands the focus to a control that stays.

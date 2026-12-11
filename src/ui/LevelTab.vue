@@ -23,7 +23,9 @@ const { readings, history, target } = storeToRefs(useMicrophoneStore());
 </script>
 
 <template>
-  <section class="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] lg:items-start lg:gap-6">
+  <section
+    class="lg:grid lg:grid-cols-[minmax(0,max-content)_minmax(16rem,1fr)] lg:items-start lg:gap-6"
+  >
     <aside class="space-y-3 pb-4 lg:col-start-2 lg:row-start-1 lg:pb-0">
       <p class="text-sm text-zinc-700">{{ t('pegel.intro.purpose', targetValues(target)) }}</p>
       <i18n-t keypath="pegel.intro.toAdjust" tag="p" class="text-sm text-zinc-700" scope="global">
