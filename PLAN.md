@@ -65,7 +65,11 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
     an address), and one row per recording with ▷, its peak against its own range and its
     judgment; while a recording plays, its bar follows the sound. "Record again" starts the next
     round; a recording read too loud or too quiet is recorded anew on its own. A completed
-    adjustment links to "Check level" and to the profile.
+    adjustment links to "Check level" and to the profile. The result appears as in the mockup: the
+    peaks grow one after the other, each judgment follows its peak, then the verdict and the
+    instruction, 3.6 s in all, with reduced motion at once (CSS transitions from `@starting-style`,
+    without timers). Below the rows the dB scale names its marks; where it is narrower than
+    9.5rem, the label −6 is left out, which would run into −12 and 0.
 
   **Playing** (`playback.ts`, `src/microphone/sound-output.ts`): a recording plays once through an
   audio context of its own, which closes at the end, so that the measurement goes on undisturbed.
@@ -81,8 +85,10 @@ As in the mockups (`docs/mockups/`), without the sample tabs of the starter:
   the stage the side column "Steps" marks what is done and takes the position of the control: a
   number from 0 to 100 for the operating system, free text for a knob on the device (kept as long
   as the page). Below the field it lists the rounds so far, each with its position and its usual
-  peak. The text column says how the tab goes and where the control of the operating system lies,
-  with the system of the browser chosen first (`operating-system.ts`, after the user agent).
+  peak. The column is 14rem wide, as "Values" in "Check level", so that the stage keeps its size
+  between the tabs; the mockup gave it 15rem. The text column says how the tab goes and where the
+  control of the operating system lies, with the system of the browser chosen first
+  (`operating-system.ts`, after the user agent).
 
 - **Check level** ("Prüfen", `src/ui/LevelTab.vue`, id `pegel`): where the finished adjustment is
   tested by speaking freely; the name says so, since "Level" alone did not. The same stage with the
@@ -120,7 +126,10 @@ them all.
 
 **Position and estimate** (`src/adjust/estimate.ts`): when the result of a round appears, the
 position in the field is noted with the round; afterwards the field belongs to the next round, since
-the instruction asks to change the control and enter the new position before recording again. For
+the instruction asks to change the control and enter the new position before recording again. A
+round that completes the adjustment asks for no change: while its result is shown, the field stays
+with it, so that a position entered late or corrected reaches the round and the profile, which is
+made anew with it. For
 the control of the operating system the result estimates the position from the newest round and the
 newest earlier one at least 10 positions away, assuming that the control is linear in dB between
 them: the position the recommended change leads to ("Richtwert") and the positions that put the

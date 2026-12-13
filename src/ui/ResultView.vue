@@ -54,7 +54,28 @@ const TICKS = [-60, -36, -24, -12, -6, 0] as const;
 // at a window of 1280 px; where the stage is narrower, the name and the judgment give way and wrap.
 const ROW_COLUMNS =
   'grid-cols-[26px_minmax(6.5rem,10.5rem)_minmax(6rem,1fr)_6rem_minmax(6rem,10rem)]';
+// Where the scale is narrower than 9.5rem, the label −6 would run into −12 and 0; it is left out.
+const CROWDED_TICK = -6;
 const percent = (value: number): string => `${String(value)}%`;
+
+// The result appears as in the mockup: the peaks grow one after the other, each judgment follows its
+// peak, then the verdict and the instruction, 3.6 s in all; with reduced motion it stands at once,
+// without delays too, since a delay alone already holds the starting style. The delays of the rows
+// follow the order of LOUDNESSES.
+const GROW =
+  'origin-left motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-out starting:scale-x-0';
+const FADE = 'motion-safe:transition-opacity motion-safe:duration-400 starting:opacity-0';
+const PEAK_DELAYS = [
+  'motion-safe:delay-400',
+  'motion-safe:delay-1200',
+  'motion-safe:delay-2000',
+] as const;
+const JUDGMENT_DELAYS = [
+  'motion-safe:delay-1000',
+  'motion-safe:delay-1800',
+  'motion-safe:delay-2600',
+] as const;
+const HEAD_DELAY = 'motion-safe:delay-3200';
 
 const view = computed(() => {
   const { takes, result: judged, position: noted, estimate } = props.round;
@@ -94,7 +115,7 @@ const view = computed(() => {
 
 <template>
   <div class="flex flex-col gap-4" data-testid="result-view">
-    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1" :class="[FADE, HEAD_DELAY]">
       <b class="flex items-center gap-2.5 text-2xl font-semibold" data-testid="round-verdict">
         <span class="size-3.5 rounded-sm" :class="DOT[view.verdict]"></span>
         {{ t(`adjust.result.verdicts.${view.verdict}`) }}
@@ -106,6 +127,7 @@ const view = computed(() => {
 
     <div
       class="rounded-lg border border-zinc-400 bg-surface px-4 py-3 text-sm text-zinc-700"
+      :class="[FADE, HEAD_DELAY]"
       data-testid="instruction"
     >
       <template v-if="view.instruction !== null">
@@ -170,7 +192,7 @@ const view = computed(() => {
 
     <div class="grid gap-1.5" role="group" :aria-label="t('adjust.result.group')">
       <div
-        v-for="row in view.rows"
+        v-for="(row, index) in view.rows"
         :key="row.loudness"
         class="grid items-center gap-2.5 text-[13px]"
         :class="ROW_COLUMNS"
@@ -201,23 +223,28 @@ const view = computed(() => {
           ></div>
           <div
             class="absolute inset-y-0 left-0"
-            :class="row.fill"
+            :class="[row.fill, GROW, PEAK_DELAYS[index]]"
             :style="{ width: row.level }"
             data-testid="row-fill"
           ></div>
         </div>
         <span class="text-right font-mono tabular-nums">{{ row.value }}</span>
-        <span class="flex items-center gap-2 text-xs font-semibold" data-testid="row-judgment">
+        <span
+          class="flex items-center gap-2 text-xs font-semibold"
+          :class="[FADE, JUDGMENT_DELAYS[index]]"
+          data-testid="row-judgment"
+        >
           <span class="size-2.5 shrink-0 rounded-sm" :class="row.fill"></span>
           {{ row.judgment }}
         </span>
       </div>
       <div class="grid gap-2.5 text-[10px] text-zinc-500" :class="ROW_COLUMNS" aria-hidden="true">
-        <span class="relative col-start-3 h-3.5">
+        <span class="@container relative col-start-3 h-3.5">
           <span
             v-for="tick in TICKS"
             :key="tick"
             class="absolute -translate-x-1/2 tabular-nums first:translate-x-0 last:-translate-x-full"
+            :class="{ '@max-[9.5rem]:hidden': tick === CROWDED_TICK }"
             :style="{ left: percent(scalePosition(tick)) }"
             >{{ formatDecimal(tick, 0) }}</span
           >

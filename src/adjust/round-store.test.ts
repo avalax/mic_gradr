@@ -71,6 +71,18 @@ describe('useRoundStore', () => {
     expect(rounds.completedRound).toBe(1);
     expect(completions).toHaveLength(1);
     expect(completions[0]?.takes.usual.peak).toBeCloseTo(-9, 6);
+    expect(completions[0]?.position).toBe('');
+    // The completion asks for no change, so a position entered now is that of the completed round.
+    useAdjustStore().noteControlPosition(' 47 ');
+    expect(completions).toHaveLength(2);
+    expect(completions[1]).toMatchObject({ round: 1, position: '47' });
+    expect(rounds.notes).toMatchObject([{ round: 1, position: '47' }]);
+    expect(rounds.shown?.position).toBe('47');
+    // In the next round the field belongs to that round again.
+    rounds.again();
+    useAdjustStore().noteControlPosition('50');
+    expect(completions).toHaveLength(2);
+    expect(rounds.notes).toMatchObject([{ round: 1, position: '47' }]);
   });
 
   it('judges a round outside the target, and the next round begins empty', async () => {

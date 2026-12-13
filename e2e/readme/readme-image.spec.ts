@@ -36,5 +36,6 @@ test('README picture', async ({ app }) => {
   await expect(app.tab('Check level')).toContainText('in the target range');
   // The focus ring of the button is no part of the picture.
   await app.page.locator('h1').click();
-  await app.page.screenshot({ path: 'docs/preview.png' });
+  // The result appears with an animation; the picture shows its end.
+  await app.page.screenshot({ path: 'docs/preview.png', animations: 'disabled' });
 });
