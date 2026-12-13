@@ -33,7 +33,8 @@ export interface Completion {
 // then the next round, until the level lies in the target range. A recording lasts as long as the
 // settings say, in audio time of the running measurement. When the result of a round appears, the
 // position of the control the user entered is noted with it; afterwards the field belongs to the
-// next round.
+// next round. A round that completes the adjustment asks for no change: while its result is shown,
+// the field stays with it, so that a position entered late reaches its note and the profile.
 export const useRoundStore = defineStore('round', () => {
   const microphone = useMicrophoneStore();
   const adjust = useAdjustStore();
@@ -122,18 +123,39 @@ export const useRoundStore = defineStore('round', () => {
     }
     step.value = 'result';
     const all = takes.value as Takes;
+    const completes = judgeRound(all, microphone.target).verdict === 'inTarget';
+    if (completes) {
+      completedRound.value = round.value;
+    }
+    note(all, completes);
+  }
+
+  // Notes the position in the field with the round whose result is shown; a round that completes the
+  // adjustment goes to the profile with it.
+  function note(all: Takes, completes: boolean): void {
     noted.value = adjust.controlPosition.trim();
     notes.value = [
-      ...notes.value.filter((note) => note.round !== round.value),
+      ...notes.value.filter((each) => each.round !== round.value),
       { round: round.value, position: noted.value, peak: all.usual.peak },
     ];
-    if (judgeRound(all, microphone.target).verdict === 'inTarget') {
-      completedRound.value = round.value;
+    if (completes) {
       for (const listener of listeners) {
         listener({ round: round.value, takes: all, position: noted.value });
       }
     }
   }
+
+  // A position entered while the result of a completing round is shown belongs to that round.
+  watch(
+    () => adjust.controlPosition,
+    () => {
+      const current = shown.value;
+      if (current?.result.verdict === 'inTarget') {
+        note(current.takes, true);
+      }
+    },
+    { flush: 'sync' },
+  );
 
   // The block that reaches the length ends the recording, so that it belongs to it.
   watch(

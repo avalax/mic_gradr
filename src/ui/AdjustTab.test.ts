@@ -325,6 +325,12 @@ describe('AdjustTab', () => {
     expect(wrapper.get('[data-testid="instruction"] p').text()).toContain(
       'Das Profil hält die Stellung 47 und die drei Aufnahmen fest.',
     );
+    // The completion asks for no change: a position corrected now belongs to the completed round.
+    await wrapper.get('[data-testid="control-position"]').setValue('48');
+    expect(wrapper.get('[data-testid="instruction"] p').text()).toContain(
+      'Das Profil hält die Stellung 48 und die drei Aufnahmen fest.',
+    );
+    expect(wrapper.get('[data-testid="round-notes"]').text()).toContain('Runde 2: 48');
   });
 
   it('names a processed signal below the tiles', async () => {
